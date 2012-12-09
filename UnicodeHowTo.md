@@ -2,33 +2,27 @@
 
 _Note: This document was written with DOMPDF 0.6.0 beta 2 in mind. An update that takes into account new features in 0.6.0 beta 3 will be released in the future._
 
-## What you need to do:
-
- * [CPDFUnicode#Install_DOMPDF_0.6.0_or_greater Install DOMPDF 0.6.0 or greater]
- * [CPDFUnicode#Enable_the_MBString_PHP_extension Enable the MBString PHP extension]
- * [CPDFUnicode#Load_a_font_supporting_your_characters_into_DOMPDF Load a font supporting your characters into DOMPDF]
- * [CPDFUnicode#Configure_DOMPDF_for_Unicode_support Configure DOMPDF for Unicode support]
- * [CPDFUnicode#Create_a_compatible_HTML_document Create a compatible HTML document]
-
-To ensure maximum compatibility you should follow all of the above steps. You can check some of the requirements from the Setup/Configuration page included with the sample site (found in the DOMPDF installation directory at dompdf/www/setup.php).
+To ensure maximum compatibility you should follow all of the above steps.
+You can check some of the requirements from the Setup/Configuration page included with the sample site (found in the DOMPDF installation directory at dompdf/www/setup.php).
 
 ## Detailed Instructions:
 
 ### Install DOMPDF 0.6.0 or greater
 
-Find the [http://code.google.com/p/dompdf/downloads/list latest release of DOMPDF] on Google Code, or [http://eclecticgeek.com/dompdf download a nightly] (code that has not been fully tested). You will need DOMPDF 0.6.0 (currently in beta) or greater because earlier releases do not support character encodings other than Windows ANSI.
+Find the [latest release of DOMPDF](https://github.com/dompdf/dompdf/downloads) on Google Code, or [download a nightly](http://eclecticgeek.com/dompdf) (code that has not been fully tested).
+You will need DOMPDF 0.6.0 (currently in beta) or greater because earlier releases do not support character encodings other than Windows ANSI.
 
 ### Enable the MBString PHP extension
 
-This extension is necessary for dompdf to parse your text correctly. Without it characters may be corrupted, words split randomly, and lines wrapped in the wrong place. Installation instructions can be found in the [http://www.php.net/manual/en/mbstring.installation.php PHP documentation].
+This extension is necessary for dompdf to parse your text correctly. Without it characters may be corrupted, words split randomly, and lines wrapped in the wrong place. Installation instructions can be found in the [PHP documentation](http://www.php.net/manual/en/mbstring.installation.php).
 
 ### Load a font supporting your characters into DOMPDF
 
-In order to display your text correctly the PDF needs access to a font that supports the characters used in the document. The next release of DOMPDF will include the [http://dejavu-fonts.org/wiki/Main_Page DejaVu fonts], which support a wide range of characters (this font pack is now included in the nightly release). You can find some language-specific fonts at the following locations:
+In order to display your text correctly the PDF needs access to a font that supports the characters used in the document. The next release of DOMPDF will include the [DejaVu fonts](http://dejavu-fonts.org/wiki/Main_Page), which support a wide range of characters (this font pack is now included in the nightly release). You can find some language-specific fonts at the following locations:
 
- * [http://www.study-area.org/apt/firefly-font/ Firefly] (Simplified and Traditional Chinese)
+ * [Firefly](http://www.study-area.org/apt/firefly-font/) (Simplified and Traditional Chinese)
 
-Please leave a comment if you know of any good-looking, free fonts not listed here and we will add them to the list. If you don?t see a font that supports your character set, [http://www.google.com/search?q=unicode+fonts Google is your friend].
+Please leave a comment if you know of any good-looking, free fonts not listed here and we will add them to the list. If you don?t see a font that supports your character set, [Google is your friend](http://www.google.com/search?q=unicode+fonts).
 
 Now that you have a font you need to load it into DOMPDF. There are currently two methods available for loading a font:
 
@@ -67,7 +61,7 @@ Finished - font files created
 
 This option is provided for users who are unable to set up the ttf2ufm application. This tool produces an archive containing the necessary font metrics file(s), the original font file(s), and a sample dompdf_font_family_cache that you should be able to use with your DOMPDF installation. Simply provide a font name and the TTF file(s) (at a minimum you must provide a font file for the base variant); select the font parser (the PHP-based parser is recommended for larger fonts); and choose the version of DOMPDF you are using. After you submit the form the tool should return an archive containing the necessary files. Extract the contents of this archive into your DOMPDF font directory (typically dompdf/lib/fonts). If you have not previously installed other fonts you can rename dompdf_font_family_cache.sample to dompdf_font_family_cache. If you have already installed other fonts you will need to manually add the entries for your font to the dompdf_font_family_cache.
 
-Find the web-based font prep tool at [http://eclecticgeek.com/dompdf/load_font.php].
+Find the web-based font prep tool at http://eclecticgeek.com/dompdf/load_font.php.
 
 ### Configure DOMPDF for Unicode support
 
