@@ -1,9 +1,9 @@
-* Usage
-  * Using the dompdf class directly
-  * dompdf class reference
-  * Invoking dompdf via the web
-  * Invoking dompdf via the command line
-* Inline PHP support
+* [Usage](#usage)
+  * [Using the dompdf class directly](#using-the-dompdf-class-directly)
+  * [dompdf class reference](#dompdf class reference)
+  * [Invoking dompdf via the web](#Invoking dompdf via the web)
+  * [Invoking dompdf via the command line](#Invoking dompdf via the command line)
+* [Inline PHP support](#Inline PHP support)
 
 # Usage
 ## Using the dompdf class directly
