@@ -1,10 +1,10 @@
 * [Using the dompdf class directly](#using-the-dompdf-class-directly)
-* [dompdf class reference](#dompdf-class-reference)
+* [Method summary](#method-summary)
 * [Invoking dompdf via the web](#invoking-dompdf-via-the-web)
 * [Invoking dompdf via the command line](#invoking-dompdf-via-the-command-line)
 * [Inline PHP support](#inline-php-support)
 
-## Using the dompdf class directly
+## <a name="using-the-dompdf-class-directly"/> Using the dompdf class directly
 Using the dompdf class directly is fairly straightforward:
 
 ```php
@@ -26,7 +26,7 @@ $dompdf->stream("sample.pdf");
 ```
 Below is a summary of the methods available in the dompdf class.
 
-## Method summary
+## <a name="method-summary"/> Method summary
 The methods available in the instances of the DOMPDF class are :
 
 ### load_html
@@ -75,7 +75,7 @@ array $options: accepted options are:
 'compress' = > 1 or 0 - apply content stream compression, this is on (1) by default
 'Attachment' => 1 or 0 - if 1, force the browser to open a download dialog, on (1) by default
 
-### Invoking dompdf via the web
+### <a name="invoking-dompdf-via-the-web"/> Invoking dompdf via the web
 
 The dompdf.php script is not intended to be an interactive page. It receives input parameters via $_GET and can stream a PDF directly to the browser. This makes it possible to embed links to the script in a page that look like static PDF links, but are actually dynamically generated. This method is also useful as a redirection target.
 
@@ -107,7 +107,7 @@ header("Location: http://" . $_SERVER["HTTP_HOST"] . "/$url");
 ```
 If you use any stylesheets, you may need to provide the base_path option to tell dompdf where to look for them, as they are not likely relative to /tmp ;).
 
-### Invoking dompdf via the command line
+### <a name="invoking-dompdf-via-the-command-line"/> Invoking dompdf via the command line
 
 You can execute dompdf.php using the following command:
 
@@ -136,7 +136,7 @@ Examples:
     $ ./dompdf.php -b /var/www/ ./web_stuff/index.html
     $ echo '<html><body>Hello world!</body></html>' | ./dompdf.php -
 
-## Inline PHP support
+## <a name="inline-php-support"/> Inline PHP support
 
 dompdf supports two varieties of inline PHP code. All PHP evaluation is controlled by the DOMPDF_ENABLE_PHP configuration option. If it is set to false, then no PHP code is executed. Otherwise, PHP is evaluated in two passes:
 
