@@ -91,28 +91,28 @@ One technique for generating dynamic PDFs is to generate dynamic HTML as you nor
 
 If you use a templating engine like Smarty, you can simply do:
 
-<?php
-$tmpfile = tempnam("/tmp", "dompdf_");
-file_put_contents($tmpfile, $smarty->fetch()); // Replace $smarty->fetch()
-                                               // with your HTML string
+    <?php
+    $tmpfile = tempnam("/tmp", "dompdf_");
+    file_put_contents($tmpfile, $smarty->fetch()); // Replace $smarty->fetch()
+                                                   // with your HTML string
 
-$url = "dompdf.php?input_file=" . rawurlencode($tmpfile) . 
-       "&paper=letter&output_file=" . rawurlencode("My Fancy PDF.pdf");
+    $url = "dompdf.php?input_file=" . rawurlencode($tmpfile) . 
+           "&paper=letter&output_file=" . rawurlencode("My Fancy PDF.pdf");
 
-header("Location: http://" . $_SERVER["HTTP_HOST"] . "/$url");
-?>
+    header("Location: http://" . $_SERVER["HTTP_HOST"] . "/$url");
+    ?>
 If you use any stylesheets, you may need to provide the base_path option to tell dompdf where to look for them, as they are not likely relative to /tmp ;).
 
 ### Invoking dompdf via the command line
 
 You can execute dompdf.php using the following command:
 
-$ php -f dompdf.php -- [options]
+    $ php -f dompdf.php -- [options]
 (If you find yourself using only the cli interface, you can add #!/usr/bin/php as the first line of dompdf.php to invoke dompdf.php directly.)
 
 dompdf.php is invoked as follows:
 
-$ ./dompdf.php [options] html_file
+    $ ./dompdf.php [options] html_file
 html_file can be a filename, a url if fopen_wrappers are enabled, or the '-' character to read from standard input.
 
 -h	 Show a brief help message
@@ -125,9 +125,9 @@ html_file can be a filename, a url if fopen_wrappers are enabled, or the '-' cha
 -d	 very verbose: display oodles of debugging output; every frame in the tree is printed to stdout.
 Examples:
 
-$ php -f dompdf.php -- my_resume.html
-$ ./dompdf.php -b /var/www/ ./web_stuff/index.html
-$ echo '<html><body>Hello world!</body></html>' | ./dompdf.php -
+    $ php -f dompdf.php -- my_resume.html
+    $ ./dompdf.php -b /var/www/ ./web_stuff/index.html
+    $ echo '<html><body>Hello world!</body></html>' | ./dompdf.php -
 
 ## Inline PHP support
 
