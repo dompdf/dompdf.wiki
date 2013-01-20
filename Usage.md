@@ -83,12 +83,15 @@ The dompdf.php script is not intended to be an interactive page. It receives inp
 
 dompdf.php accepts the following $_GET variables:
 
-input_file	 required	 a rawurlencoded() path to the HTML file to process. Remote files (http/ftp) are supported if fopen wrappers are enabled.
-paper	 optional	 the paper size. Defaults to 'letter' (unless the default has been changed in dompdf_config.inc.php). See include/pdf_adapter.cls.php, or invoke dompdf.php on the command line with the -l switch for accepted paper sizes.
-orientation	 optional	 'portrait' or 'landscape'. Defaults to 'portrait'.
-base_path	 optional	 the base path to use when resolving relative links (images or CSS files). Defaults to the directory containing the file being accessed. (This option is useful for pointing dompdf at your CSS files even though the HTML file may be elsewhere.)
-output_file	 optional	 the rawurlencoded() name of the output file. Defaults to 'dompdf_out.pdf'. Deprecated in 0.6, forced to "dompdf_out.pdf"
-save_file	 optional	 If present (i.e. isset($_GET["save_file"])), output_file is saved locally, Otherwise the file is streamed directly to the client. Deprecated in 0.6, forced to false
+Variables |         | Description
+--------- | ------- | ----------------------------
+input_file | required | a rawurlencoded() path to the HTML file to process. Remote files (http/ftp) are supported if fopen wrappers are enabled.
+paper | optional | the paper size. Defaults to 'letter' (unless the default has been changed in dompdf_config.inc.php). See include/pdf_adapter.cls.php, or invoke dompdf.php on the command line with the -l switch for accepted paper sizes.
+orientation | optional | 'portrait' or 'landscape'. Defaults to 'portrait'.
+base_path | optional | the base path to use when resolving relative links (images or CSS files). Defaults to the directory containing the file being accessed. (This option is useful for pointing dompdf at your CSS files even though the HTML file may be elsewhere.)
+output_file | optional | the rawurlencoded() name of the output file. Defaults to 'dompdf_out.pdf'. **Deprecated in 0.6, forced to "dompdf_out.pdf"**.
+save_file | optional | If present (i.e. isset($_GET["save_file"])), output_file is saved locally, Otherwise the file is streamed directly to the client. **Deprecated in 0.6, forced to false**.
+
 One technique for generating dynamic PDFs is to generate dynamic HTML as you normally would, except instead of displaying the output to the browser, you use output buffering and write the output to a temporary file. Once this file is saved, you redirect to the dompdf.php script.
 
 If you use a templating engine like Smarty, you can simply do:
