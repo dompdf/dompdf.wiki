@@ -9,21 +9,21 @@
 ## Using the dompdf class directly
 Using the dompdf class directly is fairly straightforward:
 
-<?php
-require_once("dompdf_config.inc.php");
+    <?php
+    require_once("dompdf_config.inc.php");
 
-$html =
-  '<html><body>'.
-  '<p>Put your html here, or generate it with your favourite '.
-  'templating system.</p>'.
-  '</body></html>';
+    $html =
+      '<html><body>'.
+      '<p>Put your html here, or generate it with your favourite '.
+      'templating system.</p>'.
+      '</body></html>';
 
-$dompdf = new DOMPDF();
-$dompdf->load_html($html);
-$dompdf->render();
-$dompdf->stream("sample.pdf");
+    $dompdf = new DOMPDF();
+    $dompdf->load_html($html);
+    $dompdf->render();
+    $dompdf->stream("sample.pdf");
 
-?>
+    ?>
 Below is a summary of the methods available in the dompdf class.
 
 ## Method summary
