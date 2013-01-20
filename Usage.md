@@ -48,7 +48,7 @@ _string $file_: a filename or url to load
 Returns the PDF as a string. The file will open a download dialog by default. The options parameter controls the output.
 Arguments:
 _array $options_: accepted options are:
-_compress_ => 1 or 0 - apply content stream compression, this is on (1) by default
+* _compress_ => 1 or 0 - apply content stream compression, this is on (1) by default
 
 ### render
 
