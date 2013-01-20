@@ -1,11 +1,9 @@
-* [Usage](#usage)
-  * [Using the dompdf class directly](#using-the-dompdf-class-directly)
-  * [dompdf class reference](#dompdf-class-reference)
-  * [Invoking dompdf via the web](#invoking-dompdf-via-the-web)
-  * [Invoking dompdf via the command line](#invoking-dompdf-via-the-command-line)
+* [Using the dompdf class directly](#using-the-dompdf-class-directly)
+* [dompdf class reference](#dompdf-class-reference)
+* [Invoking dompdf via the web](#invoking-dompdf-via-the-web)
+* [Invoking dompdf via the command line](#invoking-dompdf-via-the-command-line)
 * [Inline PHP support](#inline-php-support)
 
-# Usage
 ## Using the dompdf class directly
 Using the dompdf class directly is fairly straightforward:
 
