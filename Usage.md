@@ -1,29 +1,31 @@
 * Usage
-* * Using the dompdf class directly
-* * dompdf class reference
-* * Invoking dompdf via the web
-* * Invoking dompdf via the command line
+  * Using the dompdf class directly
+  * dompdf class reference
+  * Invoking dompdf via the web
+  * Invoking dompdf via the command line
 * Inline PHP support
 
 # Usage
 ## Using the dompdf class directly
 Using the dompdf class directly is fairly straightforward:
 
-    <?php
-    require_once("dompdf_config.inc.php");
+```php
+<?php
+require_once("dompdf_config.inc.php");
 
-    $html =
-      '<html><body>'.
-      '<p>Put your html here, or generate it with your favourite '.
-      'templating system.</p>'.
-      '</body></html>';
+$html =
+ '<html><body>'.
+ '<p>Put your html here, or generate it with your favourite '.
+ 'templating system.</p>'.
+ '</body></html>';
 
-    $dompdf = new DOMPDF();
-    $dompdf->load_html($html);
-    $dompdf->render();
-    $dompdf->stream("sample.pdf");
+$dompdf = new DOMPDF();
+$dompdf->load_html($html);
+$dompdf->render();
+$dompdf->stream("sample.pdf");
 
-    ?>
+?>
+```
 Below is a summary of the methods available in the dompdf class.
 
 ## Method summary
@@ -91,16 +93,17 @@ One technique for generating dynamic PDFs is to generate dynamic HTML as you nor
 
 If you use a templating engine like Smarty, you can simply do:
 
-    <?php
-    $tmpfile = tempnam("/tmp", "dompdf_");
-    file_put_contents($tmpfile, $smarty->fetch()); // Replace $smarty->fetch()
-                                                   // with your HTML string
+```php
+<?php
+$tmpfile = tempnam("/tmp", "dompdf_");
+file_put_contents($tmpfile, $smarty->fetch()); // Replace $smarty->fetch() with your HTML string
 
-    $url = "dompdf.php?input_file=" . rawurlencode($tmpfile) . 
-           "&paper=letter&output_file=" . rawurlencode("My Fancy PDF.pdf");
+$url = "dompdf.php?input_file=" . rawurlencode($tmpfile) . 
+       "&paper=letter&output_file=" . rawurlencode("My Fancy PDF.pdf");
 
-    header("Location: http://" . $_SERVER["HTTP_HOST"] . "/$url");
-    ?>
+header("Location: http://" . $_SERVER["HTTP_HOST"] . "/$url");
+?>
+```
 If you use any stylesheets, you may need to provide the base_path option to tell dompdf where to look for them, as they are not likely relative to /tmp ;).
 
 ### Invoking dompdf via the command line
