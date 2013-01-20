@@ -1,8 +1,8 @@
 * Usage
-** Using the dompdf class directly
-** dompdf class reference
-** Invoking dompdf via the web
-** Invoking dompdf via the command line
+* * Using the dompdf class directly
+* * dompdf class reference
+* * Invoking dompdf via the web
+* * Invoking dompdf via the command line
 * Inline PHP support
 
 # Usage
@@ -32,21 +32,21 @@ The methods available in the instances of the DOMPDF class are :
 ### load_html
 Loads an HTML string. Parse errors are stored in the global array $_dompdf_warnings.
 Arguments:
-* string $str: HTML text to load
-* string[optional] $encoding: encoding, if not provided, dompdf will try to find it.
+* _string $str_: HTML text to load
+* _string[optional] $encoding_: encoding, if not provided, dompdf will try to find it.
 
 ### load_html_file
 
 Loads an HTML file. Parse errors are stored in the global array $_dompdf_warnings.
 Arguments:
-string $file: a filename or url to load
+_string $file_: a filename or url to load
 
 ### output
 
 Returns the PDF as a string. The file will open a download dialog by default. The options parameter controls the output.
 Arguments:
-array $options: accepted options are:
-compress => 1 or 0 - apply content stream compression, this is on (1) by default
+_array $options_: accepted options are:
+_compress_ => 1 or 0 - apply content stream compression, this is on (1) by default
 
 ### render
 
@@ -115,14 +115,17 @@ dompdf.php is invoked as follows:
     $ ./dompdf.php [options] html_file
 html_file can be a filename, a url if fopen_wrappers are enabled, or the '-' character to read from standard input.
 
--h	 Show a brief help message
--l	 list available paper sizes
--p size	 paper size; something like 'letter', 'A4', 'legal', etc. Thee default is 'letter'
--o orientation	 either 'portrait' or 'landscape'. Default is 'portrait'.
--b path	 the base path to use when resolving relative links (images or CSS files). Default is the directory of html_file.
--f file	 the output filename. Default is the input [html_file].pdf.
--v	 verbose: display html parsing warnings and file not found errors.
--d	 very verbose: display oodles of debugging output; every frame in the tree is printed to stdout.
+Options | Result
+------- | ------------------------
+-h | Show a brief help message
+-l  | list available paper sizes
+-p size  | paper size; something like 'letter', 'A4', 'legal', etc. Thee default is 'letter'.
+-o orientation | either 'portrait' or 'landscape'. Default is 'portrait'.
+-b path | the base path to use when resolving relative links (images or CSS files). Default is the directory of html_file.
+-f file | the output filename. Default is the input [html_file].pdf.
+-v | verbose: display html parsing warnings and file not found errors.
+-d | very verbose: display oodles of debugging output; every frame in the tree is printed to stdout.
+
 Examples:
 
     $ php -f dompdf.php -- my_resume.html
@@ -139,7 +142,9 @@ The second pass is useful for performing drawing operations on the underlying PD
 
 The following variables are defined for you during the second pass of PHP execution:
 
-$pdf	 the current instance of Canvas
-$PAGE_NUM	 the current page number
-$PAGE_COUNT	 the total number of pages in the document
+name | usage
+---- | ----- 
+$pdf | the current instance of Canvas
+$PAGE_NUM | the current page number
+$PAGE_COUNT | the total number of pages in the document
 For more complete documentation of the Canvas API, see the API documentation.
