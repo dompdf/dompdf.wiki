@@ -4,7 +4,7 @@ PDF rendering is currently provided either by PDFLib (http://www.pdflib.com) or 
 
 Please note that dompdf works only with PHP 5. There are no plans for a PHP 4 port. If your web host does not offer PHP 5, I suggest either pestering them, or setting up your own PHP 5 box and using it to run dompdf. Your scripts on your web host can redirect PDF requests to your PHP 5 box.
 
- * [Features](Features)
+ * [Features](wiki/Features)
  * [CSS Compatibility](CSSCompatibility)
  * [Requirements](Requirements)
  * [Usage](Usage)
