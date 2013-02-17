@@ -31,6 +31,7 @@ The methods available in the instances of the DOMPDF class are :
 
 ### load_html
 Loads an HTML string. Parse errors are stored in the global array $_dompdf_warnings.
+
 Arguments:
 * _string $str_: HTML text to load
 * _string[optional] $encoding_: encoding, if not provided, dompdf will try to find it.
@@ -38,42 +39,48 @@ Arguments:
 ### load_html_file
 
 Loads an HTML file. Parse errors are stored in the global array $_dompdf_warnings.
+
 Arguments:
-_string $file_: a filename or url to load
+* _string $file_: a filename or url to load
 
 ### output
 
 Returns the PDF as a string. The file will open a download dialog by default. The options parameter controls the output.
+
 Arguments:
-_array $options_: accepted options are:
+* _array $options_: accepted options are:
 * _compress_ => 1 or 0 - apply content stream compression, this is on (1) by default
 
 ### render
 
 Renders the HTML to PDF.
+
 Arguments: none.
 
 ### set_base_path
 
 Sets the base path, used for external stylesheets and images.
+
 Arguments:
-string $path: The base path to be used when resolving external resources URLs.
+* _string $path_: The base path to be used when resolving external resources URLs.
 
 ### set_paper
 
 Sets the paper size & orientation
+
 Arguments:
-string|array $size: 'letter', 'legal', 'A4', etc. See CPDF_Adapter::$PAPER_SIZES
-string $orientation: 'portrait' or 'landscape'
+* _string|array $size_: 'letter', 'legal', 'A4', etc. See CPDF_Adapter::$PAPER_SIZES
+* _string $orientation_: 'portrait' or 'landscape'
 
 ### stream
 
 Streams the PDF to the client. The file will open a download dialog by default. The options parameter controls the output.
+
 Arguments:
-string $filename: the name of the streamed file
-array $options: accepted options are:
-'compress' = > 1 or 0 - apply content stream compression, this is on (1) by default
-'Attachment' => 1 or 0 - if 1, force the browser to open a download dialog, on (1) by default
+* _string $filename_: the name of the streamed file
+* _array $options_: accepted options are:
+  * 'compress' => 1 or 0 - apply content stream compression, this is on (1) by default
+  * 'Attachment' => 1 or 0 - if 1, force the browser to open a download dialog, on (1) by default
 
 ### <a name="invoking-dompdf-via-the-web"/> Invoking dompdf via the web
 
