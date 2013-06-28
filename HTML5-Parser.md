@@ -1,6 +1,6 @@
 <h1><a name="Introduction"></a>Introduction<a href="#Introduction" class="section_anchor"></a></h1>
 
-<p>dompdf includes an experimental HTML5 parser: <a href="http://code.google.com/p/html5lib/" rel="nofollow">html5lib</a>. It can be activated by setting <code>DOMPDF_ENABLE_HTML5PARSER</code> to <code>true</code>.</p>
+<p>dompdf includes an experimental HTML5 parser: <a href="https://github.com/html5lib/html5lib-php" rel="nofollow">html5lib</a>. It can be activated by setting <code>DOMPDF_ENABLE_HTML5PARSER</code> to <code>true</code>.</p>
 
 <h1><a name="What_is_an_HTML5_parser?"></a>What is an HTML5 parser?</h1>
 
