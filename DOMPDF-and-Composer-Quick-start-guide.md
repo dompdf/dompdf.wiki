@@ -28,8 +28,12 @@ define('DOMPDF_ENABLE_AUTOLOAD', false);
 //include the DOMPDF config file (required)
 require 'vendor/dompdf/dompdf/dompdf_config.inc.php';
 
+//if you get errors about missing classes please also add:
+require_once('vendor/dompdf/dompdf/include/autoload.inc.php');
+
+
 //generate some PDFs!
-$dompdf = new DOMPDF();
+$dompdf = new DOMPDF();     //if you use namespaces you may use new \DOMPDF()
 $dompdf->load_html($html);
 $dompdf->render();
 $dompdf->stream("sample.pdf", array("Attachment"=>0));
