@@ -85,7 +85,7 @@ In an earlier example we loaded the Firefly font into our DOMPDF installation. H
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
 </head>
 <body>
-    <p style="font-family: firefly, verdana, sans-serif;">献给母亲的爱</p>
+    <p style="font-family: firefly, DejaVu Sans, sans-serif;">献给母亲的爱</p>
 </body>
 </html>
 ```
