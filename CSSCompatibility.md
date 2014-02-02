@@ -34,7 +34,7 @@ E[foo~="warning"] | yes |
 E[foo$="warning"] | yes | Since 0.6 beta 2
 E[foo^="warning"] | yes | Since 0.6 beta 2
 E[foo*="warning"] | yes | Since 0.6 beta 2
-E[lang|="en"] | yes | 
+E[lang&#124;="en"] | yes | 
 
 ##Page selectors
 Page Selectors | Supported | Notes
@@ -66,6 +66,7 @@ background-repeat | yes |
 background | yes | 	
 border-collapse | yes | 	
 border-color | yes | 	
+border-radius | yes | 
 border-spacing | yes | 	
 border-style | yes | 
 border-top | yes | 
@@ -75,7 +76,7 @@ border-top-width | yes |
 border-width | yes | 
 border | yes | 
 bottom | no | 
-caption-side | no. Caption elements are moved before the table, as block elements. | 	
+caption-side | no | Caption elements are moved before the table, as block elements.  	
 clear | partial | Since 0.6 beta 3 (DOMPDF_ENABLE_CSS_FLOAT must be true)
 clip | no | 	
 color | yes | 	
@@ -172,7 +173,7 @@ Basic color keywords | yes |
 Extended color keywords | yes | 
 Numerical color values | yes | 
 CMYK color values | yes | 
-RGBA color values | no | 
+RGBA color values | partial | transparency value is ignored
 HSL color values | no | 
 HSLA color values | no | 
 CSS2 system colors | no | 
