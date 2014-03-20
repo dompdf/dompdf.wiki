@@ -30,7 +30,7 @@ Below is a summary of the methods available in the dompdf class.
 The methods available in the instances of the DOMPDF class are :
 
 ### load_html
-Loads an HTML string. Parse errors are stored in the global array $_dompdf_warnings.
+Loads an HTML string. Parse errors are stored in the global array `$_dompdf_warnings`.
 
 Arguments:
 * _string $str_: HTML text to load
@@ -38,7 +38,7 @@ Arguments:
 
 ### load_html_file
 
-Loads an HTML file. Parse errors are stored in the global array $_dompdf_warnings.
+Loads an HTML file. Parse errors are stored in the global array `$_dompdf_warnings`.
 
 Arguments:
 * _string $file_: a filename or url to load
@@ -84,18 +84,18 @@ Arguments:
 
 ### <a name="invoking-dompdf-via-the-web"/> Invoking dompdf via the web
 
-The dompdf.php script is not intended to be an interactive page. It receives input parameters via $_GET and can stream a PDF directly to the browser. This makes it possible to embed links to the script in a page that look like static PDF links, but are actually dynamically generated. This method is also useful as a redirection target.
+The dompdf.php script is not intended to be an interactive page. It receives input parameters via `$_GET` and can stream a PDF directly to the browser. This makes it possible to embed links to the script in a page that look like static PDF links, but are actually dynamically generated. This method is also useful as a redirection target.
 
-dompdf.php accepts the following $_GET variables:
+dompdf.php accepts the following `$_GET` variables:
 
 Variables |         | Description
 --------- | ------- | ----------------------------
-input_file | required | a rawurlencoded() path to the HTML file to process. Remote files (http/ftp) are supported if fopen wrappers are enabled.
+input_file | required | a `rawurlencode()`ed path to the HTML file to process. Remote files (http/ftp) are supported if fopen wrappers are enabled.
 paper | optional | the paper size. Defaults to 'letter' (unless the default has been changed in dompdf_config.inc.php). See include/pdf_adapter.cls.php, or invoke dompdf.php on the command line with the -l switch for accepted paper sizes.
 orientation | optional | 'portrait' or 'landscape'. Defaults to 'portrait'.
 base_path | optional | the base path to use when resolving relative links (images or CSS files). Defaults to the directory containing the file being accessed. (This option is useful for pointing dompdf at your CSS files even though the HTML file may be elsewhere.)
 output_file | optional | the rawurlencoded() name of the output file. Defaults to 'dompdf_out.pdf'. **Deprecated in 0.6, forced to "dompdf_out.pdf"**.
-save_file | optional | If present (i.e. isset($_GET["save_file"])), output_file is saved locally, Otherwise the file is streamed directly to the client. **Deprecated in 0.6, forced to false**.
+save_file | optional | If present (i.e. `isset($_GET["save_file"])`), output_file is saved locally, Otherwise the file is streamed directly to the client. **Deprecated in 0.6, forced to false**.
 
 One technique for generating dynamic PDFs is to generate dynamic HTML as you normally would, except instead of displaying the output to the browser, you use output buffering and write the output to a temporary file. Once this file is saved, you redirect to the dompdf.php script.
 
