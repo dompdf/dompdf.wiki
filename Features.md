@@ -1,4 +1,4 @@
-* handles most CSS2.1 and some CSS3 properties & selectors, including @import, @media & @page rules (see [Compatibility][])
+* handles most CSS2.1 and some CSS3 properties & selectors, including @import, @media & @page rules (see [[CSSCompatibility]])
 * supports most presentational HTML 4.0 attributes
 * supports external stylesheets, either on the local machine or through http/ftp (via fopen-wrappers)
 * supports complex tables, including row & column spans, separate & collapsed border models, individual cell styling, multi-page tables (limited support for nested tables)
