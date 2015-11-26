@@ -10,4 +10,5 @@ PDF rendering is currently provided either by PDFLib ([www.pdflib.com](http://ww
  * [Requirements](wiki/Requirements)
  * [Usage](wiki/Usage)
  * [Unicode How-to](wiki/UnicodeHowTo)
+ * [Securing dompdf](wiki/Securing-dompdf)
  * [Roadmap](wiki/Roadmap)
