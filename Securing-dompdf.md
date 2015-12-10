@@ -121,8 +121,8 @@ the [usage documentation](Usage) for more information.
 
 # Previously-disclosed vulnerabilities
 
-Vulnerability                                          | Reference                                                                                   | Type                   | Severity
--------------                                          | ---------                                                                                   | ----                   | --------
-Arbitrary file read in dompdf using PHP stream filters | [[CVE-2014-2383](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-2383)]               | Information Disclosure | Medium
-PHP remote file inclusion vulnerability in dompdf.php  | [[CVE-2010-4879](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-4879)]              | Remote File Inclusion  | Low; Critical (depending on configuration)
-Information disclosure due to directory traversal      | [[yehg](http://yehg.net/lab/pr0js/advisories/Apache%20Security%20Bypass%20Vul%20DomPDF.pdf)] | Information Disclosure | Medium
+Vulnerability                                          | Reference                                                                                  | Type                   | Severity
+-------------                                          | ---------                                                                                  | ----                   | --------
+Arbitrary file read in dompdf using PHP stream filters | [CVE-2014-2383](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-2383)               | Information Disclosure | Medium
+PHP remote file inclusion vulnerability in dompdf.php  | [CVE-2010-4879](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-4879)              | Remote File Inclusion  | Low; Critical (depending on configuration)
+Information disclosure due to directory traversal      | [yehg](http://yehg.net/lab/pr0js/advisories/Apache%20Security%20Bypass%20Vul%20DomPDF.pdf) | Information Disclosure | Medium
