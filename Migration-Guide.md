@@ -21,8 +21,11 @@ in-plac upgrade, but if you run into any bugs your first step should be to
 reset your font directory (i.e. remove custom font files, font metrics
 files, and dompdf_font_family_cache.php file).
 
-We no longer provide as part of the library the load_font.php script. You
-may continue to use the `@font-face` CSS rule to install fonts when your
+The command-line font loader script load_font.php is no longer provide as 
+part of the library. The script has been moved to the 
+[dompdf-utils](https://github.com/dompdf/utils) project. In lieu of using 
+an external script to load fonts you may use the `@font-face` CSS rule.
+Fonts referenced in an `@font-face` rule will be installed when your 
 document is rendered.
 
 ###FontMetrics is now instantiated
@@ -35,4 +38,3 @@ scripts.
 
 For example, `FontMetrics::get_font('helvetica')` would now be
 `$fontMetrics->getFont('helvetica')`.
-
