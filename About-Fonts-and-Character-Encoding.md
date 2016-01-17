@@ -1,5 +1,24 @@
-PDF documents internally support the following fonts: Helvetica, Times-Roman, Courier, Zapf-Dingbats, & Symbol. These fonts only support Windows ANSI encoding. In order for a PDF to display characters that are not available in Windows ANSI you must supply an external font. dompdf will embed any referenced font in the PDF so long as it has been pre-loaded or is accessible to dompdf and reference in CSS @font-face rules. See the font overview for more information on how to use fonts.
+The PDF specification requires that PDF readers support a core set of
+fonts. These fonts are as follows:
 
-dompdf supports the same fonts as the underlying R&OS PDF class: Type 1 (.pfb) and TrueType (.ttf) so long as the font metrics (.afm/.ufm) are available. The bundled, PHP-based php-font-lib provides support for loading and sub-setting fonts.
+ - Courier (Normal, Bold, Oblique, and BoldOblique variants)
+ - Helvetica (Normal, Bold, Oblique, and BoldOblique variants)
+ - Times (Normal, Bold, Oblique, and BoldOblique variants)
+ - Symbol
+ - ZapfDingbats
+ 
+These fonts only support Windows ANSI encoding. In order for a PDF to
+display characters that are not available in Windows ANSI you must
+supply an external font, which will be embedded in the PDF. dompdf will
+embed any referenced true-type font in the PDF that has been pre-loaded
+or is referenced in a CSS `@font-face` rule.
 
-The [DejaVu TrueType fonts](http://dejavu-fonts.org) have been pre-installed to give dompdf decent Unicode character coverage by default. To use the DejaVu fonts remember to reference the font in your stylesheet, e.g. `body { font-family: Deja Vu Sans; }` (for DejaVu Sans).
+dompdf supports the same fonts as the underlying R&OS PDF class:
+Type 1 (.pfb) and TrueType (.ttf) so long as the font metrics (.afm/.ufm)
+are available. The bundled, PHP-based php-font-lib provides support for
+loading and sub-setting fonts.
+
+The [DejaVu TrueType fonts](http://dejavu-fonts.org) have been
+pre-installed to give dompdf decent Unicode character coverage by default.
+To use the DejaVu fonts remember to reference the font in your stylesheet,
+e.g. `body { font-family: Deja Vu Sans; }` (for DejaVu Sans).

@@ -21,16 +21,9 @@ website's document root.
 
 ## 2. Remove non-library code
 
-Relevant to the first recommendation, a lot of the risk stems from
-non-library code. Non-library code includes the following files:
-
- - dompdf.php
- - load_font.php
- - everything under www
-
-Though the extras included with dompdf provide useful information and a
-way to get started quickly they are not required by dompdf during
-normal use.
+The most vulnerable code from earlier version of dompdf has been removed
+as of the 0.7.0 release. However, some additional code in the form of
+unit tests has been added.
 
 Removing this code is not strictly necessary if you place dompdf outside
 the publicly accessible directories of your server. But to avoid the
@@ -120,12 +113,12 @@ the [usage documentation](Usage) for more information.
 
 
 # Previously-disclosed vulnerabilities
-
-Vulnerability                                          | Reference                                                                                  | Type                   | Severity                                   | Version Addressed
--------------                                          | ---------                                                                                  | ----                   | --------                                   | -----------------
+Vulnerability                                          | Reference                                                                                  | Type                   | Severity                                   | Addressed In
+-------------                                          | ---------                                                                                  | ----                   | --------                                   | ------------
 Remote Code Execution (complement of CVE-2014-2383)    | [CVE-2014-5013](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-5013)               | Remote Code Execution  | Low; Critical (depending on configuration) | 0.6.2
 Denial Of Service Vector                               | [CVE-2014-5012](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-5012)               | Information Disclosure | Medium                                     | 0.6.2
 Information Disclosure                                 | [CVE-2014-5011](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-5011)               | Information Disclosure | Medium                                     | 0.6.2
 Arbitrary file read in dompdf using PHP stream filters | [CVE-2014-2383](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-2383)               | Information Disclosure | Medium                                     | 0.6.1 (partial), 0.6.2
 PHP remote file inclusion vulnerability in dompdf.php  | [CVE-2010-4879](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-4879)              | Remote File Inclusion  | Low; Critical (depending on configuration) | 0.6.1
 Information disclosure due to directory traversal      | [yehg](http://yehg.net/lab/pr0js/advisories/Apache%20Security%20Bypass%20Vul%20DomPDF.pdf) | Information Disclosure | Medium                                     | 0.5.2
+
