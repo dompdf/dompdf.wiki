@@ -25,6 +25,7 @@ Time to write some PHP! We'll use
 [Composer Autoloading](http://getcomposer.org/doc/01-basic-usage.md#autoloading).
 Here's some boilerplate to get you started:
 
+### dompdf 0.6 family
 ```php
 <?php
 
@@ -47,4 +48,17 @@ $dompdf->render();
 $dompdf->stream("sample.pdf", array("Attachment"=>0));
 ```
 
-That's it!
+### dompdf 0.7.0 or newer
+
+```php
+<?php
+
+// Composer's auto-loading functionality
+require "vendor/autoload.php";
+
+//generate some PDFs!
+$dompdf = new DOMPDF();  //if you use namespaces you may use new \DOMPDF()
+$dompdf->loadHtml($html);
+$dompdf->render();
+$dompdf->stream("sample.pdf", array("Attachment"=>0));
+```
