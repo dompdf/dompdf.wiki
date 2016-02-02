@@ -64,7 +64,12 @@ There are currently two methods available for loading a font:
  * Use CSS @font-face rules to load a font at run-time
  * Use the font management page included in the admin site (v0.6.x *only*)
 
-#### Use the load_font.php script included with DOMPDF
+#### Use the load_font.php script
+
+Note: The load_font.php script was distributed with dompdf 0.6.x and
+earlier. It was removed from the distribution as of version 0.7.0.
+Updated versions of the file are now maintained as part of the
+[dompdf-utils project](https://github.com/dompdf/utils).
 
 load_font.php relies on [php-font-lib](https://github.com/phenx/php-font-lib/)
 to extract the information dompdf needs to use a font. If you followed the
@@ -110,11 +115,6 @@ Generating .afm for /home/dompdf/fonts/firefly.ttf...
 ?
 Finished - font files created
 ```
-
-The load_font.php script was distributed with the dompdf 0.6.x family
-but it was removed from the distribution as of version 0.7.0. The file 
-is now maintained as part of the
-[dompdf-utils project](https://github.com/dompdf/utils).
 
 #### Use CSS @font-face rules to load a font at run-time
 
