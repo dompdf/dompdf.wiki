@@ -1,11 +1,13 @@
 #Using Dompdf
 
  - [Using the dompdf class](#using-the-dompdf-class)
- - [Inline PHP support](#inline-php-support)
+ - [Embedded PHP support](#embedded-php-support)
 
 
 ##Using the dompdf class
 Using the dompdf class directly is fairly straightforward:
+
+### Version 0.7.0 or newer
 
 ```php
 <?php
@@ -22,23 +24,39 @@ $dompdf->setPaper('A4', 'landscape');
 // Render the HTML as PDF
 $dompdf->render();
 
-// Get the generated PDF file contents
-$pdf = $dompdf->output();
+// Output the generated PDF to Browser
+$dompdf->stream();
+?>
+```
+
+### Version 0.6 or older
+
+```php
+<?php
+// instantiate and use the dompdf class
+$dompdf = new Dompdf();
+$dompdf->load_html('hello world');
+
+// (Optional) Setup the paper size and orientation
+$dompdf->set_paper('A4', 'landscape');
+
+// Render the HTML as PDF
+$dompdf->render();
 
 // Output the generated PDF to Browser
 $dompdf->stream();
 ?>
 ```
 
-Below is a summary of the methods available in the dompdf class.
-
-
 ##Method summary
-The methods available in the instances of the DOMPDF class are :
+**Please note:** The method summary indicates the applicable version (if necessary) and whether or not the specific method has been deprecated for removal in future releases.
 
-### loadHtml
+### `loadHtml`
+
 Loads an HTML string. Parse errors are stored in the global array
 `$_dompdf_warnings`.
+
+Versions prior to 0.7.0 use `load_html`.
 
 Arguments:
 
@@ -46,16 +64,18 @@ Arguments:
  - _string[optional] $encoding_: encoding, if not provided, dompdf will
    try to find it.
 
-### loadHtmlFile
+### `loadHtmlFile` [0.7.0]
 
 Loads an HTML file. Parse errors are stored in the global array
 `$_dompdf_warnings`.
+
+Versions prior to 0.7.0 use `load_html_file`.
 
 Arguments:
 
  - _string $file_: a filename or url to load
 
-### output
+### `output`
 
 Returns the PDF as a string. The file will open a download dialog by default. The options parameter controls the output.
 
@@ -65,32 +85,36 @@ Arguments:
    - _compress_ => 1 or 0 - apply content stream compression, this is on
      (1) by default
 
-### render
+### `render`
 
 Renders the HTML to PDF.
 
 Arguments: none.
 
-### setBasePath
+### `setBasePath`
 
-Sets the base path, used for external stylesheets and images.
+Sets the base path used for external stylesheets and images.
+
+Versions prior to 0.7.0 use `set_base_path`.
 
 Arguments:
 
  - _string $basePath_: The base path to be used when resolving external
    resources URLs.
 
-### setPaper
+### `setPaper`
 
 Sets the paper size & orientation
+
+Versions prior to 0.7.0 use `set_paper`.
 
 Arguments:
 
  - _string|array $size_: 'letter', 'legal', 'A4', etc.
-   See CPDF_Adapter::$PAPER_SIZES
+   See Dompdf\Adapter\CPDF::$PAPER_SIZES
  - _string $orientation_: 'portrait' or 'landscape'
 
-### stream
+### `stream`
 
 Streams the PDF to the client. The file will open a download dialog by
 default. The options parameter controls the output.
