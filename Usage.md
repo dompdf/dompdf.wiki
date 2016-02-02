@@ -142,18 +142,19 @@ evaluated during the rendering phase and you have access to a few
 internal objects and operations. In particular, the `$pdf` variable is
 the current instance of `Canvas`. Using this object, you can write and
 draw directly on the current page. Using the
-`\Dompdf\Canvas::open_object()`, `\Dompdf\Canvas::close_object()`, and
-`\Dompdf\Canvas::add_object()` methods, you can create text and drawing
+`Dompdf\Canvas::open_object()`, `Dompdf\Canvas::close_object()`, and
+`Dompdf\Canvas::add_object()` methods, you can create text and drawing
 objects that appear on every page of your PDF (useful for headers &
 footers).
 
 The following variables are defined for you during the second pass of
 PHP execution:
 
-Variable    | Description
---------    | ----- 
-$pdf        | the current instance of Canvas
-$PAGE_NUM   | the current page number
-$PAGE_COUNT | the total number of pages in the document
+Variable     | Description
+--------     | ----- 
+$pdf         | the current instance of Canvas
+$PAGE_NUM    | the current page number
+$PAGE_COUNT  | the total number of pages in the document
+$fontMetrics | the instance of Dompdf\FontMetrics in use by dompdf
 
 For more complete documentation of the Canvas API, see the API documentation.
