@@ -54,7 +54,8 @@ vulnerabilities.
 
 Embedded script (or inline script) is simply PHP code that dompdf
 evaluates during the rendering process. This feature can expose your
-system to arbitrary code execution.
+system to arbitrary code execution, if you pass user-generated HTML
+to dompdf.
 
 If you to use this functionality you can mitigate your risk by sanitizing
 user input or, preferably, replacing embedded script with calls to the
