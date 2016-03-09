@@ -21,4 +21,4 @@ loading and sub-setting fonts.
 As of dompdf 0.6.0 the [DejaVu TrueType fonts](http://dejavu-fonts.org)
 have been pre-installed to give dompdf decent Unicode character coverage
 by default. To use the DejaVu fonts remember to reference the font in your
-stylesheet, e.g. `body { font-family: Deja Vu Sans; }` (for DejaVu Sans).
+stylesheet, e.g. `body { font-family: DejaVu Sans; }` (for DejaVu Sans).
