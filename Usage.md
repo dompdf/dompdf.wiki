@@ -64,7 +64,7 @@ Arguments:
  - _string[optional] $encoding_: encoding, if not provided, dompdf will
    try to find it.
 
-### `loadHtmlFile` [0.7.0]
+### `loadHtmlFile`
 
 Loads an HTML file. Parse errors are stored in the global array
 `$_dompdf_warnings`.
