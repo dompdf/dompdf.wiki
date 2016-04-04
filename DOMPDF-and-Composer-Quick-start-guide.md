@@ -18,6 +18,8 @@
  3. From a shell, `cd` into your project folder and run `composer update`.
     This should install Dompdf and the dependencies
     [`php-font-lib`](https://packagist.org/packages/phenx/php-font-lib)
+    and (starting with version 0.7.0)
+    [`php-svg-lib`](https://packagist.org/packages/phenx/php-svg-lib)
     into the `vendor` directory.
 
 ## Sample PHP
