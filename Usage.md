@@ -128,6 +128,40 @@ Arguments:
    - 'Attachment' => 1 or 0 - if 1, force the browser to open a download
      dialog, on (1) by default
 
+### `setHttpContext`
+
+Applies a stream context to retrieval of assets used in the creation of the PDF. This is applied directly to the third parameter of [PHP's file_get_contents function](http://php.net/manual/en/function.file-get-contents.php).
+
+If you are trying to add images to a PDF and they will not display, and if those images are hosted on a server with a self-signed security certificate or other certificate problems, creating and setting a stream context will be necessary. 
+
+Arguments:
+
+ - _resource $httpContext_: the resource created by [stream_context_create](http://php.net/manual/en/function.stream-context-create.php)
+
+Example:
+
+```php
+<?php
+use Dompdf\Dompdf;
+use Dompdf\Options;
+require_once 'dompdf/autoload.inc.php';
+$options = new Options();
+$options->set('isRemoteEnabled', TRUE);
+$dompdf = new Dompdf($options);
+
+$context = stream_context_create([ 
+	'ssl' => [ 
+		'verify_peer' => FALSE, 
+		'verify_peer_name' => FALSE,
+		'allow_self_signed'=> TRUE 
+	] 
+]);
+$dompdf->setHttpContext($context);
+
+// ... Finish creating your PDF ...
+```
+
+
 
 ###Embedded PHP support
 
