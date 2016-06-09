@@ -121,7 +121,7 @@ default. The options parameter controls the output.
 
 Arguments:
 
- - _string $filename_: the name of the streamed file
+ - _string $filename_: the name of the streamed file (without the .pdf extension)
  - _array $options_: accepted options are:
    - 'compress' => 1 or 0 - apply content stream compression, this is on
      (1) by default
