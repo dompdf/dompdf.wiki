@@ -191,4 +191,3 @@ $PAGE_NUM    | the current page number
 $PAGE_COUNT  | the total number of pages in the document
 $fontMetrics | the instance of Dompdf\FontMetrics in use by dompdf
 
-For more complete documentation of the Canvas API, see the API documentation.
