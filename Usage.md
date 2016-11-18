@@ -1,26 +1,6 @@
 #Using Dompdf
 
- - [Using the dompdf class](#using-the-dompdf-class)
- - [Embedded PHP support](#embedded-php-support)
-
-
-##Using the dompdf class
-Using the dompdf class directly is fairly straightforward:
-
-### Version 0.7.0 or newer
-
-```php
-<?php
-// reference the Dompdf namespace
-use Dompdf\Dompdf;
-
-// instantiate and use the dompdf class
-$dompdf = new Dompdf();
-$dompdf->loadHtml('hello world');
-
-// (Optional) Setup the paper size and orientation
-$dompdf->setPaper('A4', 'landscape');
-
+ 
 // Render the HTML as PDF
 $dompdf->render();
 
