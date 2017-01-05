@@ -35,6 +35,8 @@ Here's some boilerplate to get you started:
 // Composer's auto-loading functionality
 require "vendor/autoload.php";
 
+use Dompdf\Dompdf;
+
 //generate some PDFs!
 $dompdf = new DOMPDF();  //if you use namespaces you may use new \DOMPDF()
 $dompdf->loadHtml($html);
