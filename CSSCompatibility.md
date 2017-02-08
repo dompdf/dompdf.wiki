@@ -42,7 +42,7 @@ Page Selectors | Supported | Version Added | Notes
 @page | yes | | 
 @page :left | yes | 0.6.0 | only margins are applied
 @page :right | yes | 0.6.0 | only margins are applied
-@page :off | yes | 0.6.0 | only margins are applied
+@page :odd | yes | 0.6.0 | only margins are applied
 @page :even | yes | 0.6.0 | only margins are applied
 @page :first | yes | 0.6.0 | only margins are applied
 
