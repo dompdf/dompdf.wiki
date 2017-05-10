@@ -207,11 +207,14 @@ $fontMetrics | the instance of Dompdf\FontMetrics in use by dompdf
 </html>
 <?php
 $html = ob_get_clean();
+
 $dompdf = new Dompdf();
 $dompdf->loadHtml($html);
 $dompdf->setPaper('A4', 'portrait');
 $dompdf->render();
+
 $pdf_gen = $dompdf->output();
+
 if(!file_put_contents($full_path, $pdf_gen)){
 echo 'Not OK!';
 }else{
