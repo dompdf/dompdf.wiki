@@ -193,7 +193,7 @@ $fontMetrics | the instance of Dompdf\FontMetrics in use by dompdf
 
 ###PHP exemple with ob_start();
 ```php
-ob_start();
+<?php ob_start();?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -205,6 +205,7 @@ ob_start();
 <h2>Hello</h2>
 </body>
 </html>
+<?php
 $html = ob_get_clean();
 $dompdf = new Dompdf();
 $dompdf->loadHtml($html);
@@ -215,5 +216,5 @@ if(!file_put_contents($full_path, $pdf_gen)){
 echo 'Not OK!';
 }else{
 echo 'OK';
-}
+}?>
 ```
