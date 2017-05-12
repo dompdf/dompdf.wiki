@@ -1,10 +1,10 @@
-#Introduction
+# Introduction
 
 dompdf includes an experimental HTML5 parser:
 [html5lib](https://github.com/html5lib/html5lib-php).
 It can be activated by setting `\Dompdf\Options::$isPhpEnabled` to `true`.
 
-##What is an HTML5 parser?
+## What is an HTML5 parser?
 
 An HTML parser is a library or software able to read an HTML source code
 and translate it into a
@@ -15,7 +15,7 @@ the latter knows how to deal with badly structured HTML code as all the
 cases are strictly defined in
 [W3C specifications](http://www.w3.org/TR/html5/parsing.html).
 
-##What does it mean for dompdf?
+## What does it mean for dompdf?
 
 Having an HTML5 parser, dompdf will be able to handle more poorly written
 HTML documents.
