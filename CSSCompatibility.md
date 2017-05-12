@@ -56,7 +56,8 @@ E:before | yes | | Only on block and inline elements
 E:after | yes | | Only on block and inline elements
 
 
-##Properties
+## Properties
+
 dompdf supports the majority of CSS 2.1 properties and some CSS 3 properties. Some notable properties are not supported however. See the following table for details on which properties are supported.
 
 Property | Supported | Version Added | Notes
