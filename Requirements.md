@@ -7,8 +7,8 @@
  - [MBString extension](http://us3.php.net/manual/en/book.mbstring.php).
    MBString is required for Unicode support.
  - read/write access to the directories specified by
-   \Dompdf\Options::$tempDir, \Dompdf\Options::$fontDir, and
-   \Dompdf\Options::$fontCache by the process running dompdf
+   `\Dompdf\Options::$tempDir`, `\Dompdf\Options::$fontDir`, and
+   `\Dompdf\Options::$fontCache` by the process running dompdf
    (typically your web server)
    
 ### Optional Configuration
