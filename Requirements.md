@@ -1,4 +1,4 @@
-##Requirements
+## Requirements
 
  - PHP 5.3+ (required)
  - [DOM extension](http://us3.php.net/manual/en/book.dom.php)
@@ -11,14 +11,14 @@
    \Dompdf\Options::$fontCache by the process running dompdf
    (typically your web server)
    
-###Optional Configuration
+### Optional Configuration
  - [allow_url_fopen](http://php.net/manual/en/filesystem.configuration.php#ini.allow-url-fopen)
    set to true if you need to access "remote" files (that would be file
    references using a URL with protocol and domain,
    e.g. http://example.com/image.png); this is sometimes disabled by
    hosting providers.
 
-###External libraries used by dompdf
+### External libraries used by dompdf
 
  - PDF Rendering
    - CPDF (included with dompdf)
