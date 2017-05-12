@@ -1,4 +1,4 @@
-#Selectors
+# Selectors
 
 dompdf supports the following CSS selector syntaxes. dompdf also supports elements with multiple class attributes (e.g. ` <p class="red bold">foo</p>` matches `p.red` and `p.bold`).
 
@@ -6,7 +6,7 @@ Note that the CSS selectors are case sensitive in dompdf (e.g. `.foo` will not m
 
 Selector | Supported | Version Added | Notes
 -------- | --------- | ------------- | -----
-* | yes | |
+| * | yes | |
 E | yes | |
 E F | yes | |
 E > F | yes | |
@@ -36,7 +36,8 @@ E[foo*="warning"] | yes | 0.6.0 |
 E[lang&#124;="en"] | yes | | 
 
 
-##Page selectors
+## Page selectors
+
 Page Selectors | Supported | Version Added | Notes
 -------------- | --------- | ------------- | -----
 @page | yes | | 
@@ -47,7 +48,7 @@ Page Selectors | Supported | Version Added | Notes
 @page :first | yes | 0.6.0 | only margins are applied
 
 
-##Pseudo elements
+## Pseudo elements
 
 Property | Supported | Version Added | Notes
 -------- | --------- | ------------- | -----
@@ -147,7 +148,7 @@ word-wrap | yes | |
 z-index | yes | | 
 
 
-##CSS Units
+## CSS Units
 
 Unit | Supported | Version Added | Notes
 ---- | --------- | ------------- | -----
@@ -165,7 +166,7 @@ rad | yes | 0.6.0 | for 2D transforms
 deg | yes | 0.6.0 | for 2D transforms
 
 
-##Colors
+## Colors
 
 Color | Supported | Version Added | Notes
 ----- | --------- | ------------- | -----
