@@ -1,8 +1,8 @@
-#Migration Guide
+# Migration Guide
 
-##0.6.2 (or earlier) => 0.7.0
+## 0.6.2 (or earlier) => 0.7.0
 
-###dompdf_config.inc.php
+### dompdf_config.inc.php
 
 The dompdf_config.inc.php file was removed from the library starting with
 dompdf 0.7.0. All dompdf options are now set at run time. To simplify
@@ -10,7 +10,7 @@ your in-code instantiation you can implement an intermediary script to
 set up dompdf and configure the options, using this intermediate script
 in your project.
 
-###Font Loading
+### Font Loading
 
 The code refactoring required a change to the dompdf_font_family_cache.php
 file. Though we have attempted to accommodate this change so that you can
@@ -28,7 +28,7 @@ an external script to load fonts you may use the `@font-face` CSS rule.
 Fonts referenced in an `@font-face` rule will be installed when your 
 document is rendered.
 
-###FontMetrics is now instantiated
+### FontMetrics is now instantiated
 
 The FontMetrics class is now instantiated instead of static. This means
 that how you access this object had to be modified. Any embedded scripts
