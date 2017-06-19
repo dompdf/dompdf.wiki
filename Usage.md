@@ -1,10 +1,10 @@
-#Using Dompdf
+# Using Dompdf
 
  - [Using the dompdf class](#using-the-dompdf-class)
  - [Embedded PHP support](#embedded-php-support)
 
 
-##Using the dompdf class
+## Using the dompdf class
 Using the dompdf class directly is fairly straightforward:
 
 ### Version 0.7.0 or newer
@@ -48,7 +48,7 @@ $dompdf->stream('document.pdf');
 ?>
 ```
 
-##Method summary
+## Method summary
 **Please note:** The method summary indicates the applicable version (if necessary) and whether or not the specific method has been deprecated for removal in future releases.
 
 ### `loadHtml`
@@ -163,7 +163,7 @@ $dompdf->setHttpContext($context);
 
 
 
-###Embedded PHP support
+### Embedded PHP support
 
 All PHP evaluation is controlled by the `\Dompdf\Options::$isPhpEnabled`
 configuration option. If it is set to false, then no PHP code is
@@ -191,7 +191,7 @@ $PAGE_NUM    | the current page number
 $PAGE_COUNT  | the total number of pages in the document
 $fontMetrics | the instance of Dompdf\FontMetrics in use by dompdf
 
-###PHP exemple with ob_start();
+### PHP exemple with ob_start();
 ```php
 <?php ob_start();?>
 <!DOCTYPE html>
