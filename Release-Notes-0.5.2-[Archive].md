@@ -1,4 +1,4 @@
-#DOMPDF 0.5.1 Release Notes
+# DOMPDF 0.5.1 Release Notes
 
 Table of Contents:
 
@@ -13,7 +13,7 @@ For installation instructions see INSTALL.
 
 ---
 
-##Overview
+## Overview
 
 dompdf is an HTML to PDF converter. At its heart, dompdf is (mostly)
 CSS2.1 compliant HTML layout and rendering engine written in PHP. It is
@@ -61,7 +61,7 @@ Once you have installed dompdf, point your browser at the www/ directory
 for HTML documentation and a quick demonstration.
 
 
-##Features
+## Features
 
  - handles most CSS2.1 properties, including `@import`, `@media`
    & `@page` rules
@@ -76,7 +76,7 @@ for HTML documentation and a quick demonstration.
  - inline PHP support. See below for details.
 
 
-##Requirements
+## Requirements
 
  - PHP 5.0.0+
  - Some fonts. PDFs internally support Helvetica, Times-Roman, Courier,
@@ -89,7 +89,7 @@ for HTML documentation and a quick demonstration.
    installation instructions.
 
 
-##Limitations (Known Issues)
+## Limitations (Known Issues)
 
  - tables can not be nested
  - not particularly tolerant to poorly-formed HTML input
@@ -97,12 +97,12 @@ for HTML documentation and a quick demonstration.
  - large files can take a while to render
  - ordered lists are currently not supported
 
-##Usage
+## Usage
 
 The included dompdf.php script can be used both from the command line or
 via a web browser.  Alternatively, the dompdf class can be used directly.
 
-###Invoking dompdf via the web:
+### Invoking dompdf via the web:
 
 The dompdf.php script is not intended to be an interactive page. It
 receives input parameters via $_GET and can stream a PDF directly to the
@@ -181,12 +181,12 @@ $ php -f dompdf.php -- -b /var/www/ ./web_stuff/index.html
 $ echo '<html><body>Hello world!</body>' | php -f dompdf.php -- -
 ```
 
-###Using the dompdf class directly:
+### Using the dompdf class directly:
 
 See the API documentation for the interface definition.
 
 
-##Inline PHP Support
+## Inline PHP Support
 
 dompdf supports two varieties of inline PHP code. All PHP evaluation is
 controlled by the DOMPDF_ENABLE_PHP configuration option. If it is set
@@ -226,5 +226,5 @@ include/cpdf_adapter.cls.php and include/canvas.cls.php directly.
 That's it!  Have fun!
 Benj Carson
 
-*Copyright (c) 2004-2005 Benj Carson*
-*R&OS PDF class (class.pdf.php) Copyright (c) 2001-04 Wayne Munro*
+**Copyright (c) 2004-2005 Benj Carson**
+**R&OS PDF class (class.pdf.php) Copyright (c) 2001-04 Wayne Munro**
