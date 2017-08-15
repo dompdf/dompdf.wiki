@@ -15,7 +15,7 @@ or is referenced in a CSS `@font-face` rule.
 
 Dompdf supports the same fonts as the underlying R&OS PDF class:
 Type 1 (.pfb) and TrueType (.ttf) so long as the font metrics (.afm/.ufm)
-are available. The bundled, PHP-based php-font-lib provides support for
+are available. The bundled, PHP-based [php-font-lib](https://github.com/PhenX/php-font-lib) provides support for
 loading and sub-setting fonts.
 
 As of dompdf 0.6.0 the [DejaVu TrueType fonts](http://dejavu-fonts.org)
