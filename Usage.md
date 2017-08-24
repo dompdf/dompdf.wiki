@@ -191,7 +191,7 @@ $PAGE_NUM    | the current page number
 $PAGE_COUNT  | the total number of pages in the document
 $fontMetrics | the instance of Dompdf\FontMetrics in use by dompdf
 
-### PHP exemple with ob_start();
+### PHP example with ob_start();
 ```php
 <?php ob_start();?>
 <!DOCTYPE html>
