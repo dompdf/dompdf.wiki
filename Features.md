@@ -1,5 +1,3 @@
-# Features
-
  - handles most CSS2.1 and some CSS3 properties & selectors, including
    `@import`, `@media` & `@page` rules (see [[CSSCompatibility]])
  - supports most presentational HTML 4.0 attributes
