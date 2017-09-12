@@ -1,4 +1,4 @@
-#Installing DOMPDF with Composer
+# Installing DOMPDF with Composer
 
  1. Ensure [Composer](http://getcomposer.org/) is
     [installed](http://getcomposer.org/doc/00-intro.md) on your system.
