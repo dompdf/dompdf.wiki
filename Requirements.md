@@ -25,11 +25,11 @@
    - PDFLib
  - Font handling  if using fonts other than the core PDF fonts
    (courier, helvetica, times)
-   - [php-font-lib](https://github.com/PhenX/php-font-lib) 0.4.x
+   - [php-font-lib](https://github.com/PhenX/php-font-lib) 0.5.x
  - Document parsing
    - html5lib (included with dompdf)
  - SVG rendering
-   - [php-svg-lib](https://github.com/PhenX/php-svg-lib) 0.1.x for SVG
+   - [php-svg-lib](https://github.com/PhenX/php-svg-lib) 0.3.x for SVG
    support
 
 *Note: These libraries are included in the release download.*
