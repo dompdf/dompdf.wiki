@@ -1,6 +1,6 @@
 ## Requirements
 
- - PHP 5.3+ (required)
+ - PHP 5.4+ (required)
  - [DOM extension](http://us3.php.net/manual/en/book.dom.php)
    (required, enabled by default)
  - [GD extension](http://php.net/manual/en/book.image.php)
