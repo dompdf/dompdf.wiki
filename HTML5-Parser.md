@@ -2,7 +2,7 @@
 
 dompdf includes an experimental HTML5 parser:
 [html5lib](https://github.com/html5lib/html5lib-php).
-It can be activated by setting `\Dompdf\Options::$isPhpEnabled` to `true`.
+It can be activated by setting `\Dompdf\Options::$isHtml5ParserEnabled` to `true`.
 
 ## What is an HTML5 parser?
 
