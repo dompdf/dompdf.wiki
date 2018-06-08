@@ -77,7 +77,7 @@ Arguments:
 
 ### `output`
 
-Returns the PDF as a string. The file will open a download dialog by default. The options parameter controls the output.
+Returns the PDF as a base64-encoded string. The file will open a download dialog by default. The options parameter controls the output.
 
 Arguments:
 
