@@ -70,7 +70,7 @@ background-repeat | yes | |
 background | yes | | 
 border-collapse | yes | | 
 border-color | yes | | 
-border-radius | yes | | 
+border-radius | partial | 0.6.0 | only supported on block elements
 border-spacing | yes | | 
 border-style | yes | | 
 border-top | yes | | 
