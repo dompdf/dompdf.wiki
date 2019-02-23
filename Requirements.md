@@ -3,7 +3,6 @@
  - PHP 5.4+ (required)
  - [DOM extension](http://us3.php.net/manual/en/book.dom.php)
    (required, enabled by default)
- - [GD extension](http://php.net/manual/en/book.image.php)
  - [MBString extension](http://us3.php.net/manual/en/book.mbstring.php).
    MBString is required for Unicode support.
  - read/write access to the directories specified by
@@ -11,6 +10,28 @@
    `\Dompdf\Options::$fontCache` by the process running dompdf
    (typically your web server)
    
+Note that some of the required dependencies may have further dependencies 
+(notably php-svg-lib requires sabberworm/php-css-parser).
+
+### Optional Dependencies
+
+The following dependencies can add support for additional functionality or 
+enhance existing functionality.
+
+ - [GD extension](http://php.net/manual/en/book.image.php): required for 
+   rendering image types other than JPEG. JPEG images can be placed into the 
+   rendered PDF as-is. Other image types require additional processing to 
+   support transparency and other features.
+ - [IMagick](http://php.net/manual/en/book.imagick.php) or 
+   [GMagick](http://php.net/manual/en/book.gmagick.php) PHP extension: 
+   improves image processing performance, used in combination with the GD 
+   library.
+ - html5lib: a HTML5 parser that can detect and correct structural issues 
+   with a document
+ - [OPcache](http://php.net/manual/en/book.opcache.php) 
+   (OPcache, XCache, APC, etc.): improves the overall performance of PHP 
+   code execution.
+
 ### Optional Configuration
  - [allow_url_fopen](http://php.net/manual/en/filesystem.configuration.php#ini.allow-url-fopen)
    set to true if you need to access "remote" files (that would be file
@@ -22,8 +43,8 @@
 
  - PDF Rendering
    - CPDF (included with dompdf)
-   - PDFLib
- - Font handling  if using fonts other than the core PDF fonts
+   - [PDFLib](https://www.pdflib.com)
+ - Font handling, if using fonts other than the core PDF fonts
    (courier, helvetica, times)
    - [php-font-lib](https://github.com/PhenX/php-font-lib) 0.5.x
  - Document parsing
@@ -32,4 +53,4 @@
    - [php-svg-lib](https://github.com/PhenX/php-svg-lib) 0.3.x for SVG
    support
 
-*Note: These libraries are included in the release download.*
+*Note: These libraries are included in the packaged release download.*
