@@ -176,8 +176,8 @@ currentColor | no | |
 Basic color keywords | yes | | 
 Extended color keywords | yes | | 
 Numerical color values | yes | | 
-CMYK color values | yes | | 
-RGBA color values | partial | | transparency value is ignored
+CMYK color values | yes | 0.8.0 | 
+RGBA color values | yes | 0.8.0 | 
 HSL color values | no | | 
 HSLA color values | no | | 
 CSS2 system colors | no | | 
