@@ -173,6 +173,27 @@ installation. Here is a sample document that uses that font:
 </html>
 ```
 
+Or, if you have not yet loaded the font you can integrate the `@font-face`
+rule into your CSS:
+
+```html
+<html>
+<head>
+    <style>
+        @font-face {
+            font-family: 'Firefly';
+            font-style: normal;
+            font-weight: normal;
+            src: url(http://example.com/fonts/firefly.ttf) format('truetype');
+        }
+    </style>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+</head>
+<body>
+    <p style="font-family: firefly, DejaVu Sans, sans-serif;">献给母亲的爱</p>
+</body>
+</html>
+
 When you style a block of text to display using a specific font that font
 *must* support all the characters in that block. Any character not
 supported will typically show up as an unfilled square. DOMPDF does not
