@@ -70,7 +70,7 @@ background-repeat | yes | |
 background | yes | | 
 border-collapse | yes | | 
 border-color | yes | | 
-border-radius | partial | 0.6.0 | only supported on block elements
+border-radius | partial | 0.6.0 | only supported on block elements, only supports single radius value per corner
 border-spacing | yes | | 
 border-style | yes | | 
 border-top | yes | | 
@@ -113,7 +113,7 @@ max-height | yes | |
 max-width | yes | | 
 min-height | no | | 
 min-width | yes	 | | 
-opacity | partial | | 
+opacity | partial | | Not supported when using the GD backend
 orphans | yes | | 
 outline-color | yes | | 
 outline-style | yes | | 
@@ -143,7 +143,7 @@ vertical-align | yes | |
 visibility | yes | | 
 white-space | yes | | 
 widows | no | | 
-width | yes | | 
+width | yes | | "auto" support added in 0.7.1
 word-spacing | yes | | 
 word-wrap | yes | | 
 z-index | yes | | 
@@ -177,7 +177,7 @@ Basic color keywords | yes | |
 Extended color keywords | yes | | 
 Numerical color values | yes | | 
 CMYK color values | yes | 0.8.0 | 
-RGBA color values | yes | 0.8.0 | 
+RGBA color values | yes | 0.7.0 | transparency was ignored prior to 0.7.1
 HSL color values | no | | 
 HSLA color values | no | | 
 CSS2 system colors | no | | 
