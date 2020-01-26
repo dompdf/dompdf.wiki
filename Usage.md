@@ -221,3 +221,11 @@ echo 'Not OK!';
 echo 'OK';
 }?>
 ```
+
+### Referencing Resources like Images
+
+How should resources like images be referenced? Think of Dompdf as a web browser. If you load a page into a web browser the same way you load it into Dompdf would the browser be able to view it?
+
+For example, if the source path starts with "wp-content/img/example.jpg" it is relative to the file location. File location depends on how you've loaded the document. If you load it via the web then it's relative to the URL of the page. If you load it via file, then it's relative to the location of the file on the filesystem. If you generate the HTML and feed it to Dompdf then the path is relative to the executing script on the file system.
+
+If you reference the image via a domain you're less likely to run into problems, but make sure your configuration meets the requirements for loading remote images.
