@@ -5,7 +5,6 @@ steps. Click through for additional details.
 
  - [Ensure the MBString PHP extension is enabled](#ensure-the-mbstring-php-extension-is-enabled)
  - [Install dompdf 0.6.0 or greater](#install-dompdf-060-or-greater)
- - [Configure dompdf for Unicode support](#configure-dompdf-for-unicode-support)
  - [Load a font supporting your characters into dompdf](#load-a-font-supporting-your-characters-into-dompdf)
  - [Create a compatible HTML document](#create-a-compatible-html-document)
 
@@ -32,19 +31,6 @@ provided as of version 0.7.0. If you require a compatibility layer try
 You will need dompdf 0.6.0 or greater because earlier releases do not
 support character encodings other than Windows ANSI. Find the latest
 release of dompdf [on the releases page](https://github.com/dompdf/dompdf/releases).
-
-
-### Configure dompdf for Unicode support
-
-**This requirements applies to dompdf 0.6.0 only.** As of dompdf 0.7.0
-Unicode support is always enabled.
-
-For dompdf to handle Unicode characters correctly you must enable 
-Unicode support in your configuration. Edit dompdf_config.inc.php or
-dompdf_config.custom.inc.php so that `DOMPDF_UNICODE_ENABLED` is `true`.
-Without enabling this setting your text will be re-encoded to Windows ANSI
-when inserted into the PDF and any characters that fall outside this
-encoding will be converted to question marks.
 
 
 ### Load a font supporting your characters into DOMPDF
