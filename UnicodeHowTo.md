@@ -4,7 +4,7 @@ To ensure maximum compatibility you should follow all of the following
 steps. Click through for additional details.
 
  - [Ensure the MBString PHP extension is enabled](#ensure-the-mbstring-php-extension-is-enabled)
- - [Install dompdf 0.6.0 or greater](#install-dompdf-060-or-greater)
+ - [Install dompdf 0.8.0 or greater](#install-dompdf-080-or-greater)
  - [Load a font supporting your characters into dompdf](#load-a-font-supporting-your-characters-into-dompdf)
  - [Create a compatible HTML document](#create-a-compatible-html-document)
 
@@ -20,16 +20,13 @@ corrupted, words split randomly, and lines wrapped in the wrong place.
 Installation instructions can be found in the
 [PHP documentation](http://www.php.net/manual/en/mbstring.installation.php).
 
-Note: Version 0.6.0 included a basic compatibility layer for installations
-where MBString was unavailable. This compatibility layer is no longer 
-provided as of version 0.7.0. If you require a compatibility layer try
+Note: If you require a compatibility layer try
 [Patchwork UTF-8 for PHP](https://github.com/tchwork/utf8).
 
 
-### Install dompdf 0.6.0 or greater
+### Install dompdf 0.8.0 or greater
 
-You will need dompdf 0.6.0 or greater because earlier releases do not
-support character encodings other than Windows ANSI. Find the latest
+You will need dompdf 0.8.0 or greater. Find the latest
 release of dompdf [on the releases page](https://github.com/dompdf/dompdf/releases).
 
 
@@ -48,13 +45,10 @@ There are currently two methods available for loading a font:
 
  * Use the load_font.php script included with DOMPDF
  * Use CSS @font-face rules to load a font at run-time
- * Use the font management page included in the admin site (v0.6.x *only*)
 
 #### Use the load_font.php script
 
-Note: The load_font.php script was distributed with dompdf 0.6.x and
-earlier. It was removed from the distribution as of version 0.7.0.
-Updated versions of the file are now maintained as part of the
+Note: The load_font.php script is maintained as part of the
 [dompdf-utils project](https://github.com/dompdf/utils).
 
 load_font.php relies on [php-font-lib](https://github.com/phenx/php-font-lib/)
@@ -115,14 +109,6 @@ load it easily via CSS.
   src: url(http://example.com/fonts/firefly.ttf) format('truetype');
 }
 ```
-
-#### Use the font management page included in the admin site (v0.6.0 *only*)
-
-This page can be found at dompdf/www/fonts.php. You must modify 
-the admin username/password combo in your configuration before you 
-can upload a new font.
-
-The admin site is no longer distributed with dompdf as of version 0.7.0.
 
 
 ### Create a compatible HTML document
