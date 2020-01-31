@@ -3,25 +3,11 @@
 To ensure maximum compatibility you should follow all of the following
 steps. Click through for additional details.
 
- - [Ensure the MBString PHP extension is enabled](#ensure-the-mbstring-php-extension-is-enabled)
  - [Install dompdf 0.8.0 or greater](#install-dompdf-080-or-greater)
  - [Load a font supporting your characters into dompdf](#load-a-font-supporting-your-characters-into-dompdf)
  - [Create a compatible HTML document](#create-a-compatible-html-document)
 
 ## Detailed Instructions:
-
-#### Ensure the MBString PHP extension is enabled
-
-This extension is necessary for dompdf to parse Unicode/UTF-8 text 
-correctly. dompdf relies heavily on the MBString family of functions 
-for parsing text. Without these functions characters could be 
-corrupted, words split randomly, and lines wrapped in the wrong place. 
-
-Installation instructions can be found in the
-[PHP documentation](http://www.php.net/manual/en/mbstring.installation.php).
-
-Note: If you require a compatibility layer try
-[Patchwork UTF-8 for PHP](https://github.com/tchwork/utf8).
 
 
 ### Install dompdf 0.8.0 or greater
