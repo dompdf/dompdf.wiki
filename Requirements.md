@@ -1,6 +1,6 @@
 ## Requirements
 
- - PHP 5.4+ (required)
+ - PHP 7.1+ (required)
  - [DOM extension](http://us3.php.net/manual/en/book.dom.php)
    (required, enabled by default)
  - [MBString extension](http://us3.php.net/manual/en/book.mbstring.php).
