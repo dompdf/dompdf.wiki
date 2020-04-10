@@ -96,7 +96,7 @@ font-family | yes | |
 font-size | yes | | 
 font-style | yes | | 
 font-variant | no | | 
-font-weight | yes | | 
+font-weight | partial | | Only `normal` and `bold` values are supported.
 font | yes | | 
 height | yes | | 
 left | yes | | 
