@@ -80,6 +80,7 @@ border-top-width | yes | |
 border-width | yes | | 
 border | yes | | 
 bottom | no | | 
+box-sizing | no | | 
 caption-side | no | | Caption elements are moved before the table, as block elements.  	
 clear | partial | 0.6.0 | In 0.6.x `DOMPDF_ENABLE_CSS_FLOAT` must be true
 clip | no | | 
