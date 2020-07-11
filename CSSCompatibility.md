@@ -123,9 +123,9 @@ outline | yes | |
 overflow | partial | | 
 padding-top | yes | | 
 padding | yes | | 
-page-break-after | yes | | 
-page-break-before | yes | | 
-page-break-inside | yes | | 
+page-break-after | yes | | not supported on TR, TD elements
+page-break-before | yes | | not supported on TR, TD elements
+page-break-inside | yes | | not supported on TR, TD elements
 position | yes | | 
 quotes | yes | | 
 right | no | | 
