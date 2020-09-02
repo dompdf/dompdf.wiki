@@ -16,8 +16,8 @@ E:first-child | partial | |
 E:last-child | partial | 0.6.0 | 
 E:first-of-type | yes | 0.6.0 | 
 E:last-of-type | yes | 0.6.0 | 
-E:nth-last-of-type | yes | 0.6.0 | 
-E:nth-last-child | yes | 0.6.0 | 
+E:nth-last-of-type | yes | 0.6.0 | Parsed as nth-of-type until 0.8.0
+E:nth-last-child | yes | 0.6.0 | Parsed as nth-child until 0.8.0
 E:nth-of-type | yes | 0.6.0 | 
 E:nth-child | yes | 0.6.0 | 
 E:link | yes | |
