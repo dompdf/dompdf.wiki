@@ -230,3 +230,31 @@ How should resources like images be referenced? Think of Dompdf as a web browser
 For example, if the source path starts with `wp-content/img/example.jpg` it is relative to the file location. File location depends on how you've loaded the document. If you load it via the web then it's relative to the URL of the page. If you load it via file, then it's relative to the location of the file on the filesystem. If you generate the HTML and feed it to Dompdf then the path is relative to the executing script on the file system.
 
 If you reference the image via a domain you're less likely to run into problems, but make sure your configuration meets the requirements for loading remote images.
+
+#### Security restrictions for local files
+
+If you are referencing files on the local filesystem, make sure that you adjust the `chroot` option correctly. Otherwise DomPDF will **reject** loading the file.
+
+The `chroot` path is set to DomPDF's main folder per default. Usually this has to be changed to the path were your assets are located.
+
+```php
+$dompdf = new Dompdf();
+$dompdf->getOptions()->getChroot(); // somtheing like '/var/www/myproject/vendor/dompdf/dompdf'
+
+$html = <<<HTML
+<!DOCTYPE html>
+<html lang="de">
+    <body>
+        <img src="/var/www/myproject/public/img/logo.png">
+    </body>
+</html>
+HTML;
+
+$dompdf->loadHtml($html);
+```
+
+The example above will fail. Because the source of the image is outside of the `chroot` path. You should change the option to something like this:
+
+```php
+$dompdf->getOptions()->setChroot('/var/www/myproject/public');
+```
