@@ -8,7 +8,31 @@
 ## Using the dompdf class
 Using the dompdf class directly is fairly straightforward:
 
-### Version 0.7.0 or newer
+### Version 0.8.6 or newer
+
+```php
+<?php
+// reference the Dompdf namespace
+use Dompdf\Dompdf;
+
+// instantiate and use the dompdf class
+$dompdf = new Dompdf();
+$dompdf->getOptions()->setChroot('/path/to/common/assets-directory');
+$dompdf->loadHtml('hello world');
+
+// (Optional) Setup the paper size and orientation
+$dompdf->setPaper('A4', 'landscape');
+
+// Render the HTML as PDF
+$dompdf->render();
+
+// Output the generated PDF to Browser
+$dompdf->stream();
+?>
+```
+More background information about the `chroot` option can be found [here](#security-restrictions-for-local-files).
+
+### Version 0.7.0 until 0.8.5
 
 ```php
 <?php
