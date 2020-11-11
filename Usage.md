@@ -1,6 +1,7 @@
 # Using Dompdf
 
  - [Using the dompdf class](#using-the-dompdf-class)
+ - [Method summary](#method-summary)
  - [Embedded PHP support](#embedded-php-support)
  - [Referencing Resources like Images](#referencing-resources-like-images)
 
@@ -75,6 +76,32 @@ $dompdf->stream('document.pdf');
 
 ## Method summary
 **Please note:** The method summary indicates the applicable version (if necessary) and whether or not the specific method has been deprecated for removal in future releases.
+
+### `getOptions`
+
+Get the options as an instance of `Dompdf\Options` which is used as a container for several Dompdf options.
+
+There are two ways to get the options' values
+```php
+$dompdf->getOptions()->get('defaultFont'); // or
+$dompdf->getOptions()->getDefaultFont();
+```
+
+The options instance allows you to change the options:
+```php
+// pass an array of options
+$dompdf->getOptions()->set([
+    'defaultFont' => 'helvetica',
+    'chroot' => '/var/www/myproject/public',
+]);
+
+$dompdf->getOptions()->set('defaultFont', 'helvetica');
+$dompdf->getOptions()->set('chroot', '/var/www/myproject/public');
+
+// or use the setters directly
+$dompdf->getOptions()->setDefaultFont('helvetica');
+$dompdf->getOptions()->setChroot('/var/www/myproject/public');
+```
 
 ### `loadHtml`
 
@@ -187,8 +214,7 @@ $dompdf->setHttpContext($context);
 ```
 
 
-
-### Embedded PHP support
+## Embedded PHP support
 
 All PHP evaluation is controlled by the `\Dompdf\Options::$isPhpEnabled`
 configuration option. If it is set to false, then no PHP code is
@@ -247,7 +273,7 @@ echo 'OK';
 }?>
 ```
 
-### Referencing Resources like Images
+## Referencing Resources like Images
 
 How should resources like images be referenced? Think of Dompdf as a web browser. If you load a page into a web browser the same way you load it into Dompdf would the browser be able to view it?
 
