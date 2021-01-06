@@ -254,12 +254,6 @@ This directory can be the same as $fontDir
 
 Note: This directory must exist and be writable by the webserver process.
 
-*chroot*:
-Prevents dompdf from accessing system files or other files on the webserver.
-All local files opened by dompdf must be in a subdirectory of this directory.
-*DO NOT* set it to '/' since this could allow an attacker to use dompdf to
-read any files on the server. This should be an absolute path.
-
 *logOutputFile*:
 Path to file where logs are written to.
 
