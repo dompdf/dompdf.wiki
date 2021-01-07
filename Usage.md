@@ -217,48 +217,35 @@ $dompdf->setHttpContext($context);
 
 ## Options
 
-*chroot*:
-dompdf's "chroot"
-
+* `chroot`: dompdf's "chroot"  
 Prevents dompdf from accessing system files or other files on the webserver.
 All local files opened by dompdf must be in a subdirectory of this directory.
 *DO NOT* set it to '/' since this could allow an attacker to use dompdf to
-read any files on the server. This should be an absolute path.
-
+read any files on the server. This should be an absolute path.  
 **IMPORTANT**
 This setting may increase the risk of system exploit. Do not change
 this settings without understanding the consequences.
 Default is the root directory of the Dompdf library.
 
-*rootDir*:
-The root of your DOMPDF installation
+* `rootDir`: The root of your DOMPDF installation
 
-*tempDir*:
-The location of a temporary directory.
-
+* `tempDir`: The location of a temporary directory.  
 The directory specified must be writable by the webserver process.
 The temporary directory is required to download remote images and when
 using the PFDLib back end.
 
-*fontDir*:
-The location of the DOMPDF font directory.
-
+* `fontDir`: The location of the DOMPDF font directory.  
 The location of the directory where DOMPDF will store fonts and font metrics
 Note: This directory must exist and be writable by the webserver process.
 
-*fontCache*:
-The location of the DOMPDF font cache directory
-
+* `fontCache`: The location of the DOMPDF font cache directory  
 This directory contains the cached font metrics for the fonts used by DOMPDF.
-This directory can be the same as $fontDir
-
+This directory can be the same as `$fontDir`  
 Note: This directory must exist and be writable by the webserver process.
 
-*logOutputFile*:
-Path to file where logs are written to.
+* `logOutputFile`: Path to file where logs are written to.
 
-*defaultMediaType*:
-html target media view which should be rendered into pdf.
+* `defaultMediaType`: html target media view which should be rendered into pdf.
 List of types and parsing rules for future extensions: http://www.w3.org/TR/REC-html40/types.html
 &nbsp;&nbsp;  screen, tty, tv, projection, handheld, print, braille, aural, all
 Note: aural is deprecated in CSS 2.1 because it is replaced by speech in CSS 3.
@@ -266,75 +253,55 @@ Note, even though the generated pdf file is intended for print output,
 the desired content might be different (e.g. screen or projection view of html file).
 Therefore allow specification of content here.
 
-*defaultPaperSize*:
-The default paper size.
-
+* `defaultPaperSize`: The default paper size.  
 North America standard is "letter"; other countries generally "a4"
-See `\Dompdf\Adapter\CPDF::PAPER_SIZES` for valid sizes
+See [`Dompdf\Adapter\CPDF`](https://github.com/dompdf/dompdf/blob/master/src/Adapter/CPDF.php)`::PAPER_SIZES` for valid sizes
 
-*defaultPaperOrientation*:
-The default paper orientation.
-The orientation of the page (portrait or landscape).
-Default is 'portrait'
+* `defaultPaperOrientation`: The default paper orientation. Possible values: `portrait` (=default), `landscape`.
 
-*defaultFont*:
-The default font family
-
+* `defaultFont`: The default font family  
 Used if no suitable fonts can be found. This must exist in the font folder.
 Default is 'serif'
 
-*dpi*:
-Image DPI setting
-
+* `dpi`: Image DPI setting  
 This setting determines the default DPI setting for images and fonts. The
 DPI may be overridden for inline images by explicitly setting the
 image's width & height style attributes (i.e. if the image's native
 width is 600 pixels and you specify the image's width as 72 points,
 the image will have a DPI of 600 in the rendered PDF.  The DPI of
 background images can not be overridden and is controlled entirely
-via this parameter.
-
+via this parameter.  
 For the purposes of DOMPDF, pixels per inch (PPI) = dots per inch (DPI).
 If a size in html is given as px (or without unit as image size),
 this tells the corresponding size in pt at 72 DPI.
 This adjusts the relative sizes to be similar to the rendering of the
-html page in a reference browser.
-
-In pdf, always 1 pt = 1/72 inch
+html page in a reference browser.  
+In pdf, always 1 pt = 1/72 inch  
 Default is 96
 
-*fontHeightRatio*:
-A ratio applied to the fonts height to be more like browsers' line height
+* `fontHeightRatio`: A ratio applied to the fonts height to be more like browsers' line height  
 Default is 1.1
 
-*isPhpEnabled*:
-Enable embedded PHP
-
+* `isPhpEnabled`: Enable embedded PHP  
 If this setting is set to true then DOMPDF will automatically evaluate
-embedded PHP contained within <script type="text/php"> ... </script> tags.
-
+embedded PHP contained within <script type="text/php"> ... </script> tags.  
 **IMPORTANT**
 Enabling this for documents you do not trust (e.g. arbitrary remote html
 pages) is a security risk. Embedded scripts are run with the same level of
 system access available to dompdf. Set this option to false (recommended)
-if you wish to process untrusted documents.
-
+if you wish to process untrusted documents.  
 This setting may increase the risk of system exploit. Default is false.
 Do not change this settings without understanding the consequences.
 
-*isRemoteEnabled*:
-Enable remote file access
-
+* `isRemoteEnabled`: Enable remote file access  
 If this setting is set to true, DOMPDF will access remote sites for
-images and CSS files as required.
-
+images and CSS files as required.  
 **IMPORTANT**
 This can be a security risk, in particular in combination with isPhpEnabled and
 allowing remote html code to be passed to $dompdf = new DOMPDF(); $dompdf->load_html(...);
 This allows anonymous users to download legally doubtful internet content which on
 tracing back appears to being downloaded by your server, or allows malicious php code
-in remote html pages to be executed by your server with your account privileges.
-
+in remote html pages to be executed by your server with your account privileges.  
 This setting may increase the risk of system exploit. Default is false.
 Do not change this settings without understanding the consequences.
 
