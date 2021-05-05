@@ -131,7 +131,7 @@ quotes | yes | |
 right | no | | 
 size | yes | | for @page
 src | partial | | for @font-face
-table-layout | no | | 
+table-layout | yes | 0.6.0 | 
 text-align | yes | | 
 text-decoration | yes | | 
 text-indent | yes | | 
