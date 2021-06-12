@@ -146,7 +146,7 @@ white-space | yes | |
 widows | no | | 
 width | yes | | "auto" support added in 0.7.1
 word-spacing | yes | | 
-word-wrap | yes | | 
+word-wrap | yes | 0.6.0 | 
 z-index | yes | | 
 
 
