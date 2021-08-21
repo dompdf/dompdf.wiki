@@ -43,7 +43,8 @@ enhance existing functionality.
 
  - PDF Rendering
    - CPDF (included with dompdf)
-   - [PDFLib](https://www.pdflib.com)
+   - [PDFLib](https://www.pdflib.com) (optional alternative to CPDF, requires license)
+   - GD (optional alternative to CPDF)
  - Font handling, if using fonts other than the core PDF fonts
    (courier, helvetica, times)
    - [php-font-lib](https://github.com/PhenX/php-font-lib) 0.5.x
