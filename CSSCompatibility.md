@@ -101,7 +101,7 @@ font-weight | partial | | Only `normal` and `bold` values are supported.
 font | yes | | 
 height | yes | | 
 left | yes | | 
-letter-spacing | yes | | 
+letter-spacing | yes | | Not supported when using the GD backend
 line-height | yes | | 
 list-style-image | yes | | 
 list-style-position | yes | | 
@@ -145,7 +145,7 @@ visibility | yes | |
 white-space | yes | | 
 widows | no | | 
 width | yes | | "auto" support added in 0.7.1
-word-spacing | yes | | 
+word-spacing | yes | | Not supported when using the GD backend
 word-wrap | yes | 0.6.0 | 
 z-index | yes | | 
 
