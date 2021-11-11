@@ -26,10 +26,11 @@ E:active | N/A | |
 E:hover | N/A | |
 E:focus | N/A | |
 E:lang(c) | no | |
-E + F | yes | |
+E + F | yes | | Behaved as E ~ F until 1.1.0
+E ~ F | yes | 1.1.0 |
 E[foo] | yes | |
 E[foo="warning"] | yes | | 
-E[foo~="warning"] | yes | | 
+E[foo~="warning"] | yes | |
 E[foo$="warning"] | yes | 0.6.0 | 
 E[foo^="warning"] | yes | 0.6.0 | 
 E[foo*="warning"] | yes | 0.6.0 | 
@@ -81,7 +82,7 @@ border-width | yes | |
 border | yes | | 
 bottom | no | | 
 box-sizing | no | | 
-caption-side | no | | Caption elements are moved before the table, as block elements.  	
+caption-side | no | | Caption elements are moved before the table, as block elements 	
 clear | partial | 0.6.0 | In 0.6.x `DOMPDF_ENABLE_CSS_FLOAT` must be true
 clip | no | | 
 color | yes | | 
@@ -97,7 +98,7 @@ font-family | yes | |
 font-size | yes | | 
 font-style | yes | | 
 font-variant | no | | 
-font-weight | partial | | Only `normal` and `bold` values are supported.
+font-weight | partial | | Only `normal` and `bold` values are supported
 font | yes | | 
 height | yes | | 
 left | yes | | 
@@ -110,22 +111,24 @@ list-style | yes | |
 margin-right | yes | | 
 margin-top | yes | | 
 margin | yes | | 
-max-height | yes | | 
+max-height | partial | | 
 max-width | yes | | 
-min-height | no | | 
+min-height | partial | | 
 min-width | yes	 | | 
 opacity | partial | | Not supported when using the GD backend
 orphans | yes | | 
 outline-color | yes | | 
+outline-offset | yes | 1.1.0 | 
 outline-style | yes | | 
 outline-width | yes | | 
 outline | yes | | 
 overflow | partial | | 
+overflow-wrap | yes | 1.1.0 | 
 padding-top | yes | | 
 padding | yes | | 
-page-break-after | yes | | not supported on TR, TD elements
-page-break-before | yes | | not supported on TR, TD elements
-page-break-inside | yes | | not supported on TR, TD elements
+page-break-after | yes | | Supported on `tr` elements since 1.1.0. Not supported on `tbody` elements
+page-break-before | yes | | Supported on `tr` elements since 1.1.0. Not supported on `tbody` elements
+page-break-inside | yes | | Not supported on `tbody` elements
 position | yes | | 
 quotes | yes | | 
 right | no | | 
@@ -144,9 +147,9 @@ vertical-align | yes | |
 visibility | yes | | 
 white-space | yes | | 
 widows | no | | 
-width | yes | | "auto" support added in 0.7.1
+width | yes | | `auto` support added in 0.7.1
 word-spacing | yes | | Not supported when using the GD backend
-word-wrap | yes | 0.6.0 | 
+word-wrap | yes | 0.6.0 | Alias of `overflow-wrap` since 1.1.0
 z-index | yes | | 
 
 
