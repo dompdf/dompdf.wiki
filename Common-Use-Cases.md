@@ -1,0 +1,91 @@
+# A guide for generating
+
+To ensure maximum compatibility you should follow all of the following
+steps. Click through for additional details.
+
+ - [Header and Footer](#header-and-footer)
+ - [Generated Content](#generated-content) (e.g. page numbers)
+
+## Header and Footer
+
+Elements style with `position: fixed` are rendered similar to absolutely positioned content, with the addition that they are rendered on every page.
+
+```
+<html>
+  <head>
+    <style>
+      #header {
+        position: fixed;
+        left: 0px; top: 0px; right: 0px; height: 100px;
+        background-color: orange;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="header"></div>
+  </body>
+</html>
+```
+
+Take note that the placement of absolute or fixed positioned elements is based on the document content box (i.e. the page minus the margins). If you position an element at [0, 0, 0] as in the above example the header may cover content. To avoid this the header or footer should be shifted into the page margins.
+
+```
+<html>
+  <head>
+    <style>
+      @page {
+        margin: 100px 50px;
+      }
+      #header {
+        position: fixed;
+        left: -50px; top: -100px; right: -50px; height: 100px;
+        background-color: orange;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="header"></div>
+    <p>some content</p>
+  </body>
+</html>
+```
+
+Finally, Dompdf renders content as it is encountered in the HTML source and Dompdf does not rewind to previous pages during rendering. Content is rendered forward-only (current page plus future pages). Headers/footers that need to be rendered on all pages should be at the top of the HTML source.
+
+```
+<html>
+  <head>
+    <style>
+      #header {
+        position: fixed;
+        left: 0px; top: 0px; right: 0px; height: 100px;
+        background-color: orange;
+      }
+    </style>
+  </head>
+  <body>
+    <p style="page-break-after: always;">some content</p>
+    <div id="header"></div>
+  </body>
+</html>
+```
+
+## Generated Content
+
+CSS generated content can be used in combination with CSS counters to display the current page number. A standard "page" can be used to retrieve the current page number.
+
+```
+<html>
+  <head>
+    <style>
+      .page_number:before {
+        content: "Page " counter(page);
+      }
+    </style>
+  </head>
+  <body>
+    <p style="page-break-after: always;"><span class="page_number"></span></p>
+    <p><span class="page_number"></span></p>
+  </body>
+</html>
+```
