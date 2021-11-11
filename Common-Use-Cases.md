@@ -5,6 +5,7 @@ steps. Click through for additional details.
 
  - [Header and Footer](#header-and-footer)
  - [Generated Content](#generated-content) (e.g. page numbers)
+ - [Custom HTTP Stream Context](#custom-http-stream-context)
 
 ## Header and Footer
 
@@ -89,3 +90,19 @@ CSS generated content can be used in combination with CSS counters to display th
   </body>
 </html>
 ```
+
+## Custom HTTP Stream Context
+
+You can supply a custom HTTP stream context when you need to modify the defaults. This is useful for doing such things as adding a basic authentication header.
+
+```
+$auth = base64_encode("username:password");
+$context = stream_context_create(array(
+  'http' => array(
+    'header' => "Authorization: Basic $auth"
+  )
+));
+$dompdf->setHttpContext($context);
+```
+
+Customizing the context only works for files retrieved using file_get_contents, which is the default when the allow_url_fopen PHP setting is true.
