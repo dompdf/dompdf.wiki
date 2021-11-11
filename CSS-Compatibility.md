@@ -27,10 +27,10 @@ E:hover | N/A | |
 E:focus | N/A | |
 E:lang(c) | no | |
 E + F | yes | | Behaved as E ~ F until 1.1.0
-E ~ F | yes | 1.1.0 |
-E[foo] | yes | |
+E ~ F | yes | 1.1.0 | 
+E[foo] | yes | | 
 E[foo="warning"] | yes | | 
-E[foo~="warning"] | yes | |
+E[foo~="warning"] | yes | | 
 E[foo$="warning"] | yes | 0.6.0 | 
 E[foo^="warning"] | yes | 0.6.0 | 
 E[foo*="warning"] | yes | 0.6.0 | 
