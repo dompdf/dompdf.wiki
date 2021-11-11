@@ -57,7 +57,7 @@ E:before | yes | | Only on block and inline elements
 E:after | yes | | Only on block and inline elements
 
 
-## Properties
+# Properties
 
 dompdf supports the majority of CSS 2.1 properties and some CSS 3 properties. Some notable properties are not supported however. See the following table for details on which properties are supported.
 
@@ -153,7 +153,7 @@ word-wrap | yes | 0.6.0 | Alias of `overflow-wrap` since 1.1.0
 z-index | yes | | 
 
 
-## CSS Units
+# CSS Units
 
 Unit | Supported | Version Added | Notes
 ---- | --------- | ------------- | -----
@@ -171,7 +171,7 @@ rad | yes | 0.6.0 | for 2D transforms
 deg | yes | 0.6.0 | for 2D transforms
 
 
-## Colors
+# Colors
 
 Color | Supported | Version Added | Notes
 ----- | --------- | ------------- | -----
