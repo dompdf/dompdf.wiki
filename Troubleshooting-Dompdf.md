@@ -1,4 +1,14 @@
-# Debugging Tips &amp; Tricks
+# Troubleshooting tips and tricks
+
+## Font Issues
+
+* Try removing the generated dompdf_font_family_cache.php file. This file stores information about where to find font files.
+* If your system uses custom font and font cache directories, delete all the files from these directories. *Do not* delete the files that come with Dompdf, which are located in the lib/fonts directory by default
+
+Integration-specific font directories:
+* Laravel/Dompdf: storage/fonts
+
+## Debugging
 
 Enable debug messaging using the following global PHP variables:
 * `$_dompdf_warnings = array();` container for Dompdf debug messages
