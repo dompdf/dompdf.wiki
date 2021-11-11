@@ -1,4 +1,4 @@
-# A guide for generating
+# Samples for Common Use Cases
 
 To ensure maximum compatibility you should follow all of the following
 steps. Click through for additional details.
