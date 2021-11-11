@@ -105,4 +105,4 @@ $context = stream_context_create(array(
 $dompdf->setHttpContext($context);
 ```
 
-Customizing the context only works for files retrieved using file_get_contents, which is the default when the allow_url_fopen PHP setting is true.
+The same context is used for all HTTP requests made by Dompdf. Customizing the context only works for files retrieved using file_get_contents, which is the default when the allow_url_fopen PHP setting is true.
