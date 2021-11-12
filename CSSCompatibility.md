@@ -68,6 +68,7 @@ background-color | yes | |
 background-image | yes | | 
 background-position | yes | | 
 background-repeat | yes | | 
+background-size | yes | 0.8.6 | 
 background | yes | | 
 border-collapse | yes | | 
 border-color | yes | | 
