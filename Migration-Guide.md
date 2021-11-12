@@ -1,5 +1,11 @@
 # Migration Guide
 
+## 0.8.x => 1.0.0
+
+### local resource (image, stylesheet) references
+
+chroot option was modified to include resources referenced by the document
+
 ## 0.6.2 (or earlier) => 0.7.0
 
 ### dompdf_config.inc.php
