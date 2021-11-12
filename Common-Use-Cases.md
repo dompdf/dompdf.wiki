@@ -73,7 +73,7 @@ Finally, Dompdf renders content as it is encountered in the HTML source and Domp
 
 ## Generated Content
 
-CSS generated content can be used in combination with CSS counters to display the current page number. A standard "page" can be used to retrieve the current page number.
+CSS generated content can be used in combination with CSS counters to display the current page number. A bundled "page" counter can be used to retrieve the current page number.
 
 ```
 <html>
@@ -90,6 +90,10 @@ CSS generated content can be used in combination with CSS counters to display th
   </body>
 </html>
 ```
+
+Dompdf does not currently support generating the total number of pages using CSS. In order to generate that content you have to utilize the Canvas API to render an object on every page after Dompdf has completed it's rendering.
+
+See the [Dompdf API](Usage#dompdf-api) documentation for more details on using the API.
 
 ## Custom HTTP Stream Context
 
