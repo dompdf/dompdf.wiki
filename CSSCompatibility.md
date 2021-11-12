@@ -126,9 +126,9 @@ overflow | partial | |
 overflow-wrap | yes | 1.1.0 | 
 padding-top | yes | | 
 padding | yes | | 
-page-break-after | yes | | Supported on `tr` elements since 1.1.0. Not supported on `tbody` elements
-page-break-before | yes | | Supported on `tr` elements since 1.1.0. Not supported on `tbody` elements
-page-break-inside | yes | | Not supported on `tbody` elements
+page-break-after | yes | | Supported on table rows since 1.1.0. Not supported on table row groups
+page-break-before | yes | | Supported on table rows since 1.1.0. Not supported on table row groups
+page-break-inside | yes | | Not supported on table row groups
 position | yes | | 
 quotes | yes | | 
 right | no | | 
