@@ -1,10 +1,22 @@
 # Migration Guide
 
-## 0.8.x => 1.0.0
+## 0.8.5 or earlier => 0.8.6
 
-### local resource (image, stylesheet) references
+### breaking change to local resource (image, stylesheet) references
 
-chroot option was modified to include resources referenced by the document
+With the 0.8.6 release Dompdf security was increased so that resources 
+(images, fonts, external stylesheets) that would previously load with 
+the default settings may no longer load. To ensure your system continues 
+to load external resources please review the following options:
+
+* [isRemoteEnabled](https://github.com/dompdf/dompdf/blob/v0.8.6/src/Options.php#L162..L181): 
+  If you load resources from other servers over the Internet this must be set to true.
+* [chroot](https://github.com/dompdf/dompdf/blob/v0.8.6/src/Options.php#L46..L61): 
+  If you load resources from your local filesystem make sure the files 
+are within the directory specified by this option. By default chroot is set 
+to the Dompdf directory.
+
+Information on how to change these settings can be found in the readme section on [setting options](https://github.com/dompdf/dompdf/tree/v0.8.6#setting-options).
 
 ## 0.6.2 (or earlier) => 0.7.0
 
