@@ -286,32 +286,210 @@ Default is 1.1
 * `isPhpEnabled`: Enable embedded PHP  
 If this setting is set to true then DOMPDF will automatically evaluate
 embedded PHP contained within <script type="text/php"> ... </script> tags.  
-**IMPORTANT**
-Enabling this for documents you do not trust (e.g. arbitrary remote html
-pages) is a security risk. Embedded scripts are run with the same level of
-system access available to dompdf. Set this option to false (recommended)
-if you wish to process untrusted documents.  
-This setting may increase the risk of system exploit. Default is false.
-Do not change this settings without understanding the consequences.
+Default is false
+**IMPORTANT** Enabling this for documents you do not trust (e.g. arbitrary 
+remote html pages or user-supplied content) is a security risk. Embedded 
+scripts are run with the same level of system access available to dompdf, 
+increasing the risk of system exploit.  
 
 * `isRemoteEnabled`: Enable remote file access  
-If this setting is set to true, DOMPDF will access remote sites for
-images and CSS files as required.  
-**IMPORTANT**
-This can be a security risk, in particular in combination with isPhpEnabled and
-allowing remote html code to be passed to $dompdf = new DOMPDF(); $dompdf->load_html(...);
-This allows anonymous users to download legally doubtful internet content which on
-tracing back appears to being downloaded by your server, or allows malicious php code
-in remote html pages to be executed by your server with your account privileges.  
-This setting may increase the risk of system exploit. Default is false.
-Do not change this settings without understanding the consequences.
+If this setting is set to true, DOMPDF will access images and CSS files 
+hosted through web-based protocols.
 
 
 ## Dompdf API
 
+Follows is a highlight of commonly used methods from the Dompdf API.
+<!-- Generated documentation for the full API can be found {{here}}. -->
+
 ### Canvas
 
+The Canvas is Dompdf's API for interacting with the underlying 
+library that writes to the specific output format (Cpdf, PDFLib, GD). 
+This API allows you to perform drawing operations directly to the 
+output, bypassing the HTML/CSS rendering engine.
+
+The following is a sampling of the methods defined by the API:
+
+* `image`: Adds an image at the specified x and y coordinates with the
+           given width and height.
+     * _string $img_url_: the path to the image
+     * _float $x_: x position from the top left of the document in PT
+     * _float $y_: y position from the top left of the document in PT
+     * _int $w_: width of the image in the document in PT
+     * _int $h_: height of the image in the document in PT
+     * _string $resolution_: The resolution of the image (currently unused)
+
+* `line`: Draws a line from (x1,y1) to (x2,y2)
+     * _float $x1_: starting x position from the top left of the document in PT
+     * _float $y1_: starting y position from the top left of the document in PT
+     * _float $x2_: ending x position from the top left of the document in PT
+     * _float $y2_: ending y position from the top left of the document in PT
+     * _array $color_: color array in the format array(r, g, b, "r"=> r, "g"=>g, "b"=>b, "hex"=>"#rrggbb", alpha => "") where r,g,b values are an integer between 0 and 255, and alpha is a decimal value between 0 and 1
+     * _float $width_: width of the line in PT
+     * _array $style_: an array which sets the dash pattern, is a series of length values in PT, which are the lengths of the on and off dashes
+
+* `text`: Adds text to the current page
+     * _float $x_: x position from the top left of the document in PT
+     * _float $y_: y position from the top left of the document in PT
+     * _string $text_: the text to write
+     * _string $font_: the font file to use
+     * _float $size_: the font size, in points
+     * _array $color_: color array in the format array(r, g, b, "r"=> r, "g"=>g, "b"=>b, "hex"=>"#rrggbb", alpha => "") where r,g,b values are an integer between 0 and 255, and alpha is a decimal value between 0 and 1
+     * _float $word_space_: word spacing adjustment
+     * _float $char_space_: character spacing adjustment
+     * _float $angle_: angle at which the text is written
+
+* `page_text`: Adds text to every page of the document after Dompdf has completed rendering. The "{PAGE_NUM}" and "{PAGE_COUNT}" text variables are replaced with the current page number and total number of pages, respectively.
+     * _float $x_: x position from the top left of the document in PT
+     * _float $y_: y position from the top left of the document in PT
+     * _string $text_: the text to write
+     * _string $font_: the font file to use
+     * _float $size_: the font size, in points
+     * _array $color_: color array in the format array(r, g, b, "r"=> r, "g"=>g, "b"=>b, "hex"=>"#rrggbb", alpha => "") where r,g,b values are an integer between 0 and 255, and alpha is a decimal value between 0 and 1
+     * _float $word_space word spacing adjustment
+     * _float $char_space char spacing adjustment
+     * _float $angle angle to write the text at, measured clockwise starting from the x-axis
+
+* `page_script`: Script that is `eval`ed for every page of the document after Dompdf has completed rendering. Currently only available in the Cpdf and PDFLib adapters.
+     * _string $code_: string representation of the code
+     * _string $type_: the code language, defaults to "text/php"
+
+The following variables are made available to the page script:
+
+Variable     | Description
+--------     | ----- 
+$pdf         | the current instance of Canvas
+$PAGE_NUM    | the current page number
+$PAGE_COUNT  | the total number of pages as of script execution
+$fontMetrics | the instance of Dompdf\FontMetrics in use by dompdf
+
+
+* `get_{{backend}}`: Each implementation of Canvas provides it's own method 
+for accessing the backend library. This allows you to call methods
+of the backend that are not represented in the Canvas API.
+  * `get_cpdf` (Cpdf)
+  * `get_pdflib` (PDFLib)
+  * `get_image` (GD)
+
+The following snippet uses the Canvas API to render a footer on every page 
+of a document:
+
+```
+$dompdf = new Dompdf();
+$dompdf->loadHtml(<<<'EOL'
+    <style>
+    .container {
+        page-break-before: always;
+    }
+    .container:first-of-type {
+        page-break-before: auto;
+    }
+    </style>
+    <div class="container"><h1>Chapter One</h1></div> 
+    <div class="container"><h1>Chapter Two</h1></div> 
+    <div class="container"><h1>Chapter Three</h1></div> 
+EOL
+);
+$canvas = $dompdf->get_canvas();
+$canvas->page_script(
+    <<<'EOL'
+    $text = "Page $PAGE_NUM of $PAGE_COUNT";
+    $font = $fontMetrics->getFont('monospace');
+    $page_width = $pdf->get_width();
+    $page_height = $pdf->get_height();
+    $size = 12;
+    $width = $fontMetrics->getTextWidth($text, $font, $size);
+    $pdf->text($page_width - $width - 20, $page_height - 20, $text, $font, $size);
+EOL
+);
+$dompdf->render();
+$dompdf->stream();
+```
+
 ### Callbacks
+
+Callbacks are functions that are executed by Dompdf at certain points 
+during the rendering process. 
+
+To configure a callback you set up an array of arrays, where each inner
+array specifies the callback event and the function to execute.
+
+```
+$callbacks = [
+  [ "event" => "begin_page", "f" => function ($info) {} ]
+];
+```
+
+The callback events are:
+* `begin_page_reflow`: called before a page is reflow
+* `begin_frame`: called before a frame is rendered
+* `end_frame`: called after frame rendering is complete
+* `begin_page_render`: called before a page is rendered
+* `end_page_render`: called after page rendering is complete
+
+Callbacks should accept a single argument, which is an array 
+containing the current frame and the Canvas instance. The 
+array is structured as follows:
+
+```
+[
+  0 => Canvas, "canvas" => Canvas,
+  1 => Frame,  "frame"  => Frame,
+];
+```
+
+The following sample uses a callback to render a footer that 
+reflects the current H1 for a section:
+
+```
+$dompdf = new Dompdf();
+$dompdf->loadHtml(<<<'EOL'
+    <style>
+    .container {
+        page-break-before: always;
+    }
+    .container:first-of-type {
+        page-break-before: auto;
+    }
+    </style>
+    <div class="container"><h1>Chapter One</h1></div> 
+    <div class="container"><h1>Chapter Two</h1></div> 
+    <div class="container"><h1>Chapter Three</h1></div> 
+EOL
+);
+$fontMetrics = $dompdf->getFontMetrics();
+$GLOBALS['SECTION'] = null;
+$dompdf->setCallbacks(
+    [
+        [
+            'event' => 'begin_frame',
+            'f' => function ($info) {
+                $frame = $info['frame'];
+                $node = $frame->get_node();
+                if ($node->nodeName === 'h1') {
+                    $GLOBALS['SECTION'] = $node->textContent;
+                }
+            }
+        ],
+        [
+            'event' => 'end_page_render',
+            'f' => function ($info) use ($fontMetrics) {
+                $pdf = $info['canvas'];
+                $text = $GLOBALS['SECTION'];
+                $font = $fontMetrics->getFont('monospace');
+                $page_width = $pdf->get_width();
+                $page_height = $pdf->get_height();
+                $size = 12;
+                $width = $fontMetrics->getTextWidth($text, $font, $size);
+                $pdf->text($page_width - $width - 20, $page_height - 20, $text, $font, $size);
+            }
+        ]
+    ]
+);
+$dompdf->render();
+$dompdf->stream();
+```
 
 
 ## Embedded PHP support
@@ -348,7 +526,7 @@ Because embedded script is used to interact with the underlying API
 and not with the HTML document or Dompdf itself you can not `echo` 
 content from the script and see it rendered to the PDF.
 
-The following variables are defined for you during PHP execution.
+The following variables are defined for use during PHP execution.
 
 Variable     | Description
 --------     | ----- 
