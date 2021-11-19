@@ -81,7 +81,7 @@ border-top-style | yes | |
 border-top-width | yes | | 
 border-width | yes | | 
 border | yes | | 
-bottom | no | | 
+bottom | yes | | Supported for relative positioning since 1.1.0
 box-sizing | no | | 
 caption-side | no | | Caption elements are moved before the table, as block elements 	
 clear | partial | 0.6.0 | In 0.6.x `DOMPDF_ENABLE_CSS_FLOAT` must be true
@@ -113,16 +113,16 @@ margin-right | yes | |
 margin-top | yes | | 
 margin | yes | | 
 max-height | partial | | 
-max-width | yes | | 
+max-width | yes | | Supported on table cells since 1.1.0 (only absolute values)
 min-height | partial | | 
-min-width | yes	 | | 
+min-width | yes	 | | Supported on table cells since 1.1.0 (only absolute values)
 opacity | partial | | Not supported when using the GD backend
 orphans | yes | | 
 outline-color | yes | | 
 outline-offset | yes | 1.1.0 | 
 outline-style | yes | | 
 outline-width | yes | | 
-outline | yes | | 
+outline | yes | | Takes border radius into account since 1.1.0
 overflow | partial | | 
 overflow-wrap | yes | 1.1.0 | 
 padding-top | yes | | 
@@ -132,7 +132,7 @@ page-break-before | yes | | Supported on table rows since 1.1.0. Not supported o
 page-break-inside | yes | | Not supported on table row groups
 position | yes | | 
 quotes | yes | | 
-right | no | | 
+right | yes | | Supported for relative positioning since 1.1.0
 size | yes | | for @page
 src | partial | | for @font-face
 table-layout | yes | 0.6.0 | 
