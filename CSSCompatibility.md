@@ -72,7 +72,7 @@ background-size | yes | 0.8.6 |
 background | yes | | 
 border-collapse | yes | | 
 border-color | yes | | 
-border-radius | partial | 0.6.0 | only supported on block elements, only supports single radius value per corner
+border-radius | partial | 0.6.0 | Only supported on block elements, only supports single radius value per corner
 border-spacing | yes | | 
 border-style | yes | | 
 border-top | yes | | 
@@ -99,7 +99,7 @@ font-family | yes | |
 font-size | yes | | 
 font-style | yes | | 
 font-variant | no | | 
-font-weight | partial | | Only `normal` and `bold` values are supported
+font-weight | yes | | Numeric font weights supported since 0.8.4. `bolder` and `lighter` keywords treated as `bold` and `normal` resp.
 font | yes | | 
 height | yes | | 
 left | yes | | 
