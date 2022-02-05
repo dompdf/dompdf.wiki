@@ -89,7 +89,7 @@ clip | no | |
 color | yes | | 
 content | yes | | 
 counter-increment | yes | | 
-counter-reset | yes | | 
+counter-reset | yes | | multiple counters supported with 1.2.0
 cursor | N/A | | 
 direction | no | | 
 display | partial | | display type `run-in` is not supported
@@ -182,7 +182,7 @@ Basic color keywords | yes | |
 Extended color keywords | yes | | 
 Numerical color values | yes | | 
 CMYK color values | yes | 0.8.0 | 
-RGBA color values | yes | 0.7.0 | transparency was ignored prior to 0.7.1
+RGBA color values | yes | 0.7.0 | transparency was ignored prior to 0.7.1; space-separated syntax supported with 1.2.0
 HSL color values | no | | 
 HSLA color values | no | | 
 CSS2 system colors | no | | 
