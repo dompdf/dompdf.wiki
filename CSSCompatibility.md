@@ -37,7 +37,7 @@ E[foo*="warning"] | yes | 0.6.0 |
 E[lang&#124;="en"] | yes | | 
 
 
-## Page selectors
+## Page Selectors
 
 Page Selectors | Supported | Version Added | Notes
 -------------- | --------- | ------------- | -----
@@ -49,12 +49,12 @@ Page Selectors | Supported | Version Added | Notes
 @page :first | yes | 0.6.0 | only margins are applied
 
 
-## Pseudo elements
+## Pseudo Elements
 
 Property | Supported | Version Added | Notes
 -------- | --------- | ------------- | -----
-E:before | yes | | Only on block and inline elements
-E:after | yes | | Only on block and inline elements
+E::before | yes | | Only on block and inline elements
+E::after | yes | | Only on block and inline elements
 
 
 # Properties
@@ -154,6 +154,17 @@ word-wrap | yes | 0.6.0 | Alias of `overflow-wrap` since 1.1.0
 z-index | yes | | 
 
 
+
+# General Keywords
+
+Keyword | Supported | Version Added | Notes
+------- | --------- | ------------- | -----
+initial | yes | 1.2.0 | 
+inherit | yes | | 
+unset | yes | 1.2.0 | 
+revert | no | | 
+
+
 # CSS Units
 
 Unit | Supported | Version Added | Notes
@@ -177,7 +188,7 @@ deg | yes | 0.6.0 | for 2D transforms
 Color | Supported | Version Added | Notes
 ----- | --------- | ------------- | -----
 transparent | yes | | 
-currentColor | no | | 
+currentcolor | yes | 1.2.0 | 
 Basic color keywords | yes | | 
 Extended color keywords | yes | | 
 Numerical color values | yes | | 
