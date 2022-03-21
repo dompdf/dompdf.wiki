@@ -97,6 +97,7 @@ empty-cells | yes | 0.6.0 |
 float | partial | 0.6.0 | In 0.6.x `DOMPDF_ENABLE_CSS_FLOAT` must be true
 font-family | yes | | 
 font-size | yes | | 
+font-stretch | no | | 
 font-style | yes | | 
 font-variant | no | | 
 font-weight | yes | | Numeric font weights supported since 0.8.4. `bolder` and `lighter` keywords treated as `bold` and `normal` resp.
