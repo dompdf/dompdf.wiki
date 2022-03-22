@@ -117,6 +117,7 @@ the [usage documentation](Usage) for more information.
 Vulnerability                                          | References                                           | Type                   | Severity | Mitigations | Addressed In
 -------------                                          | ---------                                            | ----                   | -------- | ----------- | ------------
 Remote Code Execution via remote font installation     | [Positive Security][PositiveSecurity], [#2598][2598] | Remote Code Execution  | Critical | Yes         | 1.2.1 ([#2808][2808])
+Information Disclosure via local image                 | [#2152][2152]                                        | Information Disclosure | Low      | No          | 0.8.6 ([#2215][2215])
 Remote Code Execution (complement of CVE-2014-2383)    | [CVE-2014-5013][CVE-2014-5013]                       | Remote Code Execution  | Critical | Yes         | 0.6.2
 Denial Of Service Vector                               | [CVE-2014-5012][CVE-2014-5012]                       | Information Disclosure | Medium   | No          | 0.6.2
 Information Disclosure                                 | [CVE-2014-5011][CVE-2014-5011]                       | Information Disclosure | Medium   | No          | 0.6.2
@@ -130,6 +131,8 @@ Information disclosure due to directory traversal      | [yehg][yehg]           
 [CVE-2014-5011]: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-5011
 [CVE-2014-5012]: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-5012
 [CVE-2014-5013]: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-5013
+[2152]: https://github.com/dompdf/dompdf/issues/2152
+[2215]: https://github.com/dompdf/dompdf/pull/2215
 [PositiveSecurity]: https://positive.security/blog/dompdf-rce
 [2598]: https://github.com/dompdf/dompdf/issues/2598
 [2808]: https://github.com/dompdf/dompdf/pull/2808
