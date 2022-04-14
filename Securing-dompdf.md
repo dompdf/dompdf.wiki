@@ -114,16 +114,16 @@ the [usage documentation](Usage) for more information.
 
 
 # Previously-disclosed vulnerabilities
-Vulnerability                                          | References                                           | Type                   | Severity | Mitigations | Addressed In
--------------                                          | ---------                                            | ----                   | -------- | ----------- | ------------
-Remote Code Execution via remote font installation     | [Positive Security][PositiveSecurity], [#2598][2598] | Remote Code Execution  | Critical | Yes         | 1.2.1 ([#2808][2808])
-Information Disclosure via local image                 | [#2152][2152]                                        | Information Disclosure | Low      | No          | 0.8.6 ([#2215][2215])
-Remote Code Execution (complement of CVE-2014-2383)    | [CVE-2014-5013][CVE-2014-5013]                       | Remote Code Execution  | Critical | Yes         | 0.6.2
-Denial Of Service Vector                               | [CVE-2014-5012][CVE-2014-5012]                       | Information Disclosure | Medium   | No          | 0.6.2
-Information Disclosure                                 | [CVE-2014-5011][CVE-2014-5011]                       | Information Disclosure | Medium   | No          | 0.6.2
-Arbitrary file read in dompdf using PHP stream filters | [CVE-2014-2383][CVE-2014-2383]                       | Information Disclosure | Medium   | No          | 0.6.1 (partial), 0.6.2
-PHP remote file inclusion vulnerability in dompdf.php  | [CVE-2010-4879][CVE-2010-4879]                       | Remote File Inclusion  | Critical | Yes         | 0.6.1
-Information disclosure due to directory traversal      | [yehg][yehg]                                         | Information Disclosure | Medium   | No          | 0.5.2
+Vulnerability                                          | References                                                                            | Type                   | Severity | Mitigations | Addressed In
+-------------                                          | ---------                                                                             | ----                   | -------- | ----------- | ------------
+Remote Code Execution via remote font installation     | [Positive Security][PositiveSecurity], [#2598][2598] [CVE-2022-28368][CVE-2022-28368] | Remote Code Execution  | Critical | Yes         | 1.2.1 ([#2808][2808])
+Information Disclosure via local image                 | [#2152][2152]                                                                         | Information Disclosure | Low      | No          | 0.8.6 ([#2215][2215])
+Remote Code Execution (complement of CVE-2014-2383)    | [CVE-2014-5013][CVE-2014-5013]                                                        | Remote Code Execution  | Critical | Yes         | 0.6.2
+Denial Of Service Vector                               | [CVE-2014-5012][CVE-2014-5012]                                                        | Information Disclosure | Medium   | No          | 0.6.2
+Information Disclosure                                 | [CVE-2014-5011][CVE-2014-5011]                                                        | Information Disclosure | Medium   | No          | 0.6.2
+Arbitrary file read in dompdf using PHP stream filters | [CVE-2014-2383][CVE-2014-2383]                                                        | Information Disclosure | Medium   | No          | 0.6.1 (partial), 0.6.2
+PHP remote file inclusion vulnerability in dompdf.php  | [CVE-2010-4879][CVE-2010-4879]                                                        | Remote File Inclusion  | Critical | Yes         | 0.6.1
+Information disclosure due to directory traversal      | [yehg][yehg]                                                                          | Information Disclosure | Medium   | No          | 0.5.2
 
 [yehg]: http://yehg.net/lab/pr0js/advisories/Apache%20Security%20Bypass%20Vul%20DomPDF.pdf
 [CVE-2010-4879]: https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-4879
@@ -136,3 +136,4 @@ Information disclosure due to directory traversal      | [yehg][yehg]           
 [PositiveSecurity]: https://positive.security/blog/dompdf-rce
 [2598]: https://github.com/dompdf/dompdf/issues/2598
 [2808]: https://github.com/dompdf/dompdf/pull/2808
+[CVE-2022-28368]: https://nvd.nist.gov/vuln/detail/CVE-2022-28368
