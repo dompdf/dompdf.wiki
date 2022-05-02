@@ -1,5 +1,3 @@
-[![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/banner2-direct.svg)](https://standwithukraine.pp.ua)
-
 dompdf is an HTML to PDF converter. At its heart, dompdf is (mostly) CSS2.1
 compliant HTML layout and rendering engine written in PHP. It is a style-driven
 renderer: it will download and read external stylesheets, inline style tags,
