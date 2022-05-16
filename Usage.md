@@ -347,23 +347,30 @@ The following is a sampling of the methods defined by the API:
      * _string $font_: the font file to use
      * _float $size_: the font size, in points
      * _array $color_: color array in the format array(r, g, b, "r"=> r, "g"=>g, "b"=>b, "hex"=>"#rrggbb", alpha => "") where r,g,b values are an integer between 0 and 255, and alpha is a decimal value between 0 and 1
-     * _float $word_space word spacing adjustment
+     * _float $word_space_ word spacing adjustment
      * _float $char_space char spacing adjustment
-     * _float $angle angle to write the text at, measured clockwise starting from the x-axis
+     * _float $angle_ angle to write the text at, measured clockwise starting from the x-axis
 
-* `page_script`: Script that is `eval`ed for every page of the document after Dompdf has completed rendering. Currently only available in the Cpdf and PDFLib adapters.
-     * _string $code_: string representation of the code
-     * _string $type_: the code language, defaults to "text/php"
+* `page_script`: Processes a callback for every page of the document after Dompdf has completed rendering. Currently only available in the Cpdf and PDFLib adapters.
+     * _callable $callback_: the callback function to process on every page
 
-The following variables are made available to the page script:
+     The callback function receives the following four parameters:
 
-Variable     | Description
---------     | ----- 
-$pdf         | the current instance of Canvas
-$PAGE_NUM    | the current page number
-$PAGE_COUNT  | the total number of pages as of script execution
-$fontMetrics | the instance of Dompdf\FontMetrics in use by dompdf
+     Parameter    | Description
+     ---------    | ----- 
+     $pageNumber  | the current page number
+     $pageCount   | the total number of pages as of script execution
+     $canvas      | the current instance of Canvas
+     $fontMetrics | the instance of Dompdf\FontMetrics in use by dompdf
 
+     Passing a callback function is supported since dompdf 1.2.0. For older versions, a script can be passed as string instead. The script is `eval`ed for every page of the document. The following variables are made available to the page script:
+
+     Variable     | Description
+     --------     | ----- 
+     $PAGE_NUM    | the current page number
+     $PAGE_COUNT  | the total number of pages as of script execution
+     $pdf         | the current instance of Canvas
+     $fontMetrics | the instance of Dompdf\FontMetrics in use by dompdf
 
 * `get_{{backend}}`: Each implementation of Canvas provides it's own method 
 for accessing the backend library. This allows you to call methods
@@ -375,7 +382,7 @@ of the backend that are not represented in the Canvas API.
 The following snippet uses the Canvas API to render a footer on every page 
 of a document:
 
-```
+```php
 $dompdf = new Dompdf();
 $dompdf->loadHtml(<<<'EOL'
     <style>
@@ -391,18 +398,16 @@ $dompdf->loadHtml(<<<'EOL'
     <div class="container"><h1>Chapter Three</h1></div> 
 EOL
 );
-$canvas = $dompdf->get_canvas();
-$canvas->page_script(
-    <<<'EOL'
-    $text = "Page $PAGE_NUM of $PAGE_COUNT";
+$canvas = $dompdf->getCanvas();
+$canvas->page_script(function ($pageNumber, $pageCount, $canvas, $fontMetrics) {
+    $text = "Page $pageNumber of $pageCount";
     $font = $fontMetrics->getFont('monospace');
-    $page_width = $pdf->get_width();
-    $page_height = $pdf->get_height();
+    $pageWidth = $canvas->get_width();
+    $pageHeight = $canvas->get_height();
     $size = 12;
     $width = $fontMetrics->getTextWidth($text, $font, $size);
-    $pdf->text($page_width - $width - 20, $page_height - 20, $text, $font, $size);
-EOL
-);
+    $canvas->text($pageWidth - $width - 20, $pageHeight - 20, $text, $font, $size);
+});
 $dompdf->render();
 $dompdf->stream();
 ```
@@ -415,7 +420,7 @@ during the rendering process.
 To configure a callback you set up an array of arrays, where each inner
 array specifies the callback event and the function to execute.
 
-```
+```php
 $callbacks = [
   [ "event" => "begin_page", "f" => function ($info) {} ]
 ];
@@ -432,7 +437,7 @@ Callbacks should accept a single argument, which is an array
 containing the current frame and the Canvas instance. The 
 array is structured as follows:
 
-```
+```php
 [
   0 => Canvas, "canvas" => Canvas,
   1 => Frame,  "frame"  => Frame,
@@ -442,7 +447,7 @@ array is structured as follows:
 The following sample uses a callback to render a footer that 
 reflects the current H1 for a section:
 
-```
+```php
 $dompdf = new Dompdf();
 $dompdf->loadHtml(<<<'EOL'
     <style>
@@ -546,7 +551,7 @@ PAGE_COUNT  | the total number of pages in the document
 
 Sample embedded script:
 
-```
+```html
 <html>
   <body>
     <script type="text/php">
