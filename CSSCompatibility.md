@@ -69,7 +69,7 @@ background-image | yes | |
 background-position | yes | | 
 background-repeat | yes | | 
 background-size | yes | 0.8.6 | 
-background | yes | | 
+background | yes | | Compound does not work for image and position, split these up | 
 border-collapse | yes | | 
 border-color | yes | | 
 border-radius | partial | 0.6.0 | Only supported on block elements, only supports single radius value per corner
