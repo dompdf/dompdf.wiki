@@ -12,14 +12,14 @@ E F | yes | |
 E > F | yes | |
 E.class | yes | |
 E#myid | yes | |
-E:first-child | partial | |
-E:last-child | partial | 0.6.0 | 
-E:first-of-type | yes | 0.6.0 | 
-E:last-of-type | yes | 0.6.0 | 
-E:nth-last-of-type | yes | 0.6.0 | Parsed as nth-of-type until 0.8.0
+E:first-child | yes | |
+E:last-child | yes | 0.6.0 | 
+E:first-of-type | partial | 0.6.0 | 
+E:last-of-type | partial | 0.6.0 | 
+E:nth-child | yes | 0.6.0 | 
 E:nth-last-child | yes | 0.6.0 | Parsed as nth-child until 0.8.0
 E:nth-of-type | yes | 0.6.0 | 
-E:nth-child | yes | 0.6.0 | 
+E:nth-last-of-type | yes | 0.6.0 | Parsed as nth-of-type until 0.8.0
 E:link | yes | |
 E:visited | N/A | |
 E:active | N/A | |
@@ -69,7 +69,7 @@ background-image | yes | |
 background-position | yes | | 
 background-repeat | yes | | 
 background-size | yes | 0.8.6 | 
-background | yes | | Compound does not work for image and position, split these up | 
+background | yes | | Supports setting `background-position` and `background-size` since 1.2.0
 border-collapse | yes | | 
 border-color | yes | | 
 border-radius | partial | 0.6.0 | Only supported on block elements, only supports single radius value per corner
@@ -82,6 +82,7 @@ border-top-width | yes | |
 border-width | yes | | 
 border | yes | | 
 bottom | yes | | Supported for relative positioning since 1.1.0
+box-shadow | no | | 
 box-sizing | no | | 
 caption-side | no | | Caption elements are moved before the table, as block elements 	
 clear | partial | 0.6.0 | In 0.6.x `DOMPDF_ENABLE_CSS_FLOAT` must be true
@@ -103,6 +104,7 @@ font-variant | no | |
 font-weight | yes | | Numeric font weights supported since 0.8.4. `bolder` and `lighter` keywords treated as `bold` and `normal` resp.
 font | yes | | 
 height | yes | | 
+inset | yes | 2.0.0 | 
 left | yes | | 
 letter-spacing | yes | | Not supported when using the GD backend
 line-height | yes | | 
@@ -140,6 +142,7 @@ table-layout | yes | 0.6.0 |
 text-align | yes | | 
 text-decoration | yes | | 
 text-indent | yes | | 
+text-shadow | no | | 
 text-transform | yes | | 
 transform | yes | | 
 top | yes | | 
@@ -150,6 +153,7 @@ visibility | yes | |
 white-space | yes | | 
 widows | no | | 
 width | yes | | `auto` support added in 0.7.1
+word-break | no | | Supports the deprecated `break-word` keyword only since 2.0.0
 word-spacing | yes | | Not supported when using the GD backend
 word-wrap | yes | 0.6.0 | Alias of `overflow-wrap` since 1.1.0
 z-index | yes | | 
