@@ -78,29 +78,29 @@ give you access to the functionality exposed through the Canvas object.
 As an example, consider adding text to every page in the document. With
 embedded script you could use the following HTML:
 
-```
+```html
 <html>
 <body>
+...
 <script type="text/php">
 if ( isset($pdf) ) {
-  $font = Font_Metrics::get_font("helvetica", "bold");
-  $pdf->page_text(72, 18, "Header: {PAGE_NUM} of {PAGE_COUNT}", $font, 6, array(0,0,0));
+  $font = $fontMetrics->getFont("helvetica", "bold");
+  $pdf->page_text(72, 18, "Header: {PAGE_NUM} of {PAGE_COUNT}", $font, 6, [0, 0, 0]);
 }
 </script>
-...
 </body>
 </html>
 ```
 
 To do the same with the class methods you could use the following PHP:
 
-```
-$dompdf = new DOMPDF();
-$domdpf->load_html($html);
+```php
+$dompdf = new Dompdf();
+$domdpf->loadHtml($html);
 $dompdf->render();
 
-$font = Font_Metrics::get_font("helvetica", "bold");
-$dompdf->get_canvas()->page_text(72, 18, "Header: {PAGE_NUM} of {PAGE_COUNT}", $font, 6, array(0,0,0));
+$font = $dompdf->getFontMetrics()->getFont("helvetica", "bold");
+$dompdf->getCanvas()->page_text(72, 18, "Header: {PAGE_NUM} of {PAGE_COUNT}", $font, 6, [0, 0, 0]);
 
 $dompdf->stream();
 ```
