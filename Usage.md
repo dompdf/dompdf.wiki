@@ -325,7 +325,7 @@ The following is a sampling of the methods defined by the API:
      * _float $y1_: starting y position from the top left of the document in PT
      * _float $x2_: ending x position from the top left of the document in PT
      * _float $y2_: ending y position from the top left of the document in PT
-     * _array $color_: color array in the format array(r, g, b, "r"=> r, "g"=>g, "b"=>b, "hex"=>"#rrggbb", alpha => "") where r,g,b values are an integer between 0 and 255, and alpha is a decimal value between 0 and 1
+     * _array $color_: color array in the format `[r, g, b, "alpha" => alpha]` where r, g, b, and alpha are a decimal values between 0 and 1
      * _float $width_: width of the line in PT
      * _array $style_: an array which sets the dash pattern, is a series of length values in PT, which are the lengths of the on and off dashes
 
@@ -335,10 +335,10 @@ The following is a sampling of the methods defined by the API:
      * _string $text_: the text to write
      * _string $font_: the font file to use
      * _float $size_: the font size, in points
-     * _array $color_: color array in the format array(r, g, b, "r"=> r, "g"=>g, "b"=>b, "hex"=>"#rrggbb", alpha => "") where r,g,b values are an integer between 0 and 255, and alpha is a decimal value between 0 and 1
+     * _array $color_: color array in the format `[r, g, b, "alpha" => alpha]` where r, g, b, and alpha are a decimal values between 0 and 1
      * _float $word_space_: word spacing adjustment
      * _float $char_space_: character spacing adjustment
-     * _float $angle_: angle at which the text is written
+     * _float $angle_: angle to write the text at, measured clockwise starting from the x-axis
 
 * `page_text`: Adds text to every page of the document. The "{PAGE_NUM}" and "{PAGE_COUNT}" text variables are replaced with the current page number and total number of pages, respectively.
      * _float $x_: x position from the top left of the document in PT
@@ -346,7 +346,7 @@ The following is a sampling of the methods defined by the API:
      * _string $text_: the text to write
      * _string $font_: the font file to use
      * _float $size_: the font size, in points
-     * _array $color_: color array in the format array(r, g, b, "r"=> r, "g"=>g, "b"=>b, "hex"=>"#rrggbb", alpha => "") where r,g,b values are an integer between 0 and 255, and alpha is a decimal value between 0 and 1
+     * _array $color_: color array in the format `[r, g, b, "alpha" => alpha]` where r, g, b, and alpha are a decimal values between 0 and 1
      * _float $word_space_ word spacing adjustment
      * _float $char_space char spacing adjustment
      * _float $angle_ angle to write the text at, measured clockwise starting from the x-axis
