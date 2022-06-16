@@ -72,7 +72,7 @@ background-size | yes | 0.8.6 |
 background | yes | | Supports setting `background-position` and `background-size` since 1.2.0
 border-collapse | yes | | 
 border-color | yes | | 
-border-radius | partial | 0.6.0 | Only supported on block elements, only supports single radius value per corner
+border-radius | yes | 0.6.0 | Supported on inline elements since 2.0.0. Only supports single radius value per corner
 border-spacing | yes | | 
 border-style | yes | | 
 border-top | yes | | 
@@ -119,13 +119,13 @@ max-height | partial | |
 max-width | yes | | Supported on table cells since 1.1.0 (only absolute values)
 min-height | partial | | 
 min-width | yes	 | | Supported on table cells since 1.1.0 (only absolute values)
-opacity | partial | | Not supported when using the GD backend
+opacity | yes | | Supports percentage values since 2.0.0. Not supported when using the GD backend
 orphans | yes | | 
 outline-color | yes | | 
 outline-offset | yes | 1.1.0 | 
 outline-style | yes | | 
 outline-width | yes | | 
-outline | yes | | Takes border radius into account since 1.1.0
+outline | yes | | Takes border radius into account since 1.1.0. Supported on inline elements since 2.0.0
 overflow | partial | | 
 overflow-wrap | yes | 1.1.0 | 
 padding-top | yes | | 
@@ -157,7 +157,6 @@ word-break | no | | Supports the deprecated `break-word` keyword only since 2.0.
 word-spacing | yes | | Not supported when using the GD backend
 word-wrap | yes | 0.6.0 | Alias of `overflow-wrap` since 1.1.0
 z-index | yes | | 
-
 
 
 # General Keywords
