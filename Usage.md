@@ -313,7 +313,7 @@ The following is a sampling of the methods defined by the API:
 
 * `image`: Adds an image at the specified x and y coordinates with the
            given width and height.
-     * _string $img_url_: the path to the image
+     * _string $img_: the path to the image
      * _float $x_: x position from the top left of the document in PT
      * _float $y_: y position from the top left of the document in PT
      * _int $w_: width of the image in the document in PT
@@ -340,7 +340,7 @@ The following is a sampling of the methods defined by the API:
      * _float $char_space_: character spacing adjustment
      * _float $angle_: angle at which the text is written
 
-* `page_text`: Adds text to every page of the document after Dompdf has completed rendering. The "{PAGE_NUM}" and "{PAGE_COUNT}" text variables are replaced with the current page number and total number of pages, respectively.
+* `page_text`: Adds text to every page of the document. The "{PAGE_NUM}" and "{PAGE_COUNT}" text variables are replaced with the current page number and total number of pages, respectively.
      * _float $x_: x position from the top left of the document in PT
      * _float $y_: y position from the top left of the document in PT
      * _string $text_: the text to write
@@ -351,26 +351,30 @@ The following is a sampling of the methods defined by the API:
      * _float $char_space char spacing adjustment
      * _float $angle_ angle to write the text at, measured clockwise starting from the x-axis
 
-* `page_script`: Processes a callback for every page of the document after Dompdf has completed rendering. Currently only available in the Cpdf and PDFLib adapters.
+     **Note**: For versions of dompdf before 2.0.0, `page_text` is actually processed after rendering is complete, so it will always affect all pages independent of the point where it is called.
+
+* `page_script`: Processes a callback for every page of the document. Currently only available in the Cpdf and PDFLib adapters.
      * _callable $callback_: the callback function to process on every page
 
      The callback function receives the following four parameters:
 
      Parameter    | Description
      ---------    | ----- 
-     $pageNumber  | the current page number
-     $pageCount   | the total number of pages as of script execution
-     $canvas      | the current instance of Canvas
-     $fontMetrics | the instance of Dompdf\FontMetrics in use by dompdf
+     $pageNumber  | The current page number
+     $pageCount   | The total (current) number of pages
+     $canvas      | The current instance of Canvas
+     $fontMetrics | The instance of Dompdf\FontMetrics in use by dompdf
 
      Passing a callback function is supported since dompdf 1.2.0. For older versions, a script can be passed as string instead. The script is `eval`ed for every page of the document. The following variables are made available to the page script:
 
      Variable     | Description
      --------     | ----- 
-     $PAGE_NUM    | the current page number
-     $PAGE_COUNT  | the total number of pages as of script execution
-     $pdf         | the current instance of Canvas
-     $fontMetrics | the instance of Dompdf\FontMetrics in use by dompdf
+     $PAGE_NUM    | The current page number
+     $PAGE_COUNT  | The total (current) number of pages
+     $pdf         | The current instance of Canvas
+     $fontMetrics | The instance of Dompdf\FontMetrics in use by dompdf
+
+     **Note**: For versions of dompdf before 2.0.0, `page_script` is actually processed after rendering is complete, so it will always affect all pages independent of the point where it is called.
 
 * `get_{{backend}}`: Each implementation of Canvas provides it's own method 
 for accessing the backend library. This allows you to call methods
@@ -398,6 +402,7 @@ $dompdf->loadHtml(<<<'EOL'
     <div class="container"><h1>Chapter Three</h1></div> 
 EOL
 );
+$dompdf->render();
 $canvas = $dompdf->getCanvas();
 $canvas->page_script(function ($pageNumber, $pageCount, $canvas, $fontMetrics) {
     $text = "Page $pageNumber of $pageCount";
@@ -408,7 +413,6 @@ $canvas->page_script(function ($pageNumber, $pageCount, $canvas, $fontMetrics) {
     $width = $fontMetrics->getTextWidth($text, $font, $size);
     $canvas->text($pageWidth - $width - 20, $pageHeight - 20, $text, $font, $size);
 });
-$dompdf->render();
 $dompdf->stream();
 ```
 
@@ -422,7 +426,10 @@ array specifies the callback event and the function to execute.
 
 ```php
 $callbacks = [
-  [ "event" => "begin_page", "f" => function ($info) {} ]
+  [
+    "event" => "begin_frame",
+    "f" => function ($frame, $canvas, $fontMetrics) { }
+  ]
 ];
 ```
 
@@ -432,10 +439,26 @@ The callback events are:
 * `end_frame`: called after frame rendering is complete
 * `begin_page_render`: called before a page is rendered
 * `end_page_render`: called after page rendering is complete
+* `end_document`: called for every page after rendering is complete (since 2.0.0)
 
-Callbacks should accept a single argument, which is an array 
-containing the current frame and the Canvas instance. The 
-array is structured as follows:
+Callbacks receive three arguments for all events but `end_document`:
+
+Parameter    | Description
+------------ | -----
+$frame       | The current frame
+$canvas      | The current instance of Canvas
+$fontMetrics | The instance of Dompdf\FontMetrics in use by dompdf
+
+For `end_document`, they receive four arguments instead:
+
+Parameter    | Description
+------------ | ----- 
+$pageNumber  | The current page number
+$pageCount   | The total number of pages
+$canvas      | The current instance of Canvas
+$fontMetrics | The instance of Dompdf\FontMetrics in use by dompdf
+
+**Note:** For versions of dompdf before 2.0.0, callbacks receive a single argument instead, which is an array containing the current frame and the Canvas instance. The array is structured as follows:
 
 ```php
 [
@@ -469,8 +492,7 @@ $dompdf->setCallbacks(
     [
         [
             'event' => 'begin_frame',
-            'f' => function ($info) {
-                $frame = $info['frame'];
+            'f' => function ($frame) {
                 $node = $frame->get_node();
                 if ($node->nodeName === 'h1') {
                     $GLOBALS['SECTION'] = $node->textContent;
@@ -479,15 +501,14 @@ $dompdf->setCallbacks(
         ],
         [
             'event' => 'end_page_render',
-            'f' => function ($info) use ($fontMetrics) {
-                $pdf = $info['canvas'];
+            'f' => function ($frame, $canvas) use ($fontMetrics) {
                 $text = $GLOBALS['SECTION'];
                 $font = $fontMetrics->getFont('monospace');
-                $page_width = $pdf->get_width();
-                $page_height = $pdf->get_height();
+                $pageWidth = $canvas->get_width();
+                $pageHeight = $canvas->get_height();
                 $size = 12;
                 $width = $fontMetrics->getTextWidth($text, $font, $size);
-                $pdf->text($page_width - $width - 20, $page_height - 20, $text, $font, $size);
+                $canvas->text($pageWidth - $width - 20, $pageHeight - 20, $text, $font, $size);
             }
         ]
     ]
@@ -535,18 +556,18 @@ The following variables are defined for use during PHP execution.
 
 Variable     | Description
 --------     | ----- 
-$pdf         | the current instance of Canvas
-$PAGE_NUM    | the current page number
-$PAGE_COUNT  | the total number of pages as of script execution
-$fontMetrics | the instance of Dompdf\FontMetrics in use by dompdf
+$pdf         | The current instance of Canvas
+$PAGE_NUM    | The current page number
+$PAGE_COUNT  | The total number of pages as of script execution
+$fontMetrics | The instance of Dompdf\FontMetrics in use by dompdf
 
 And the following template variables are parsed when using the 
 `Dompdf\Canvas::page_text()` method. To use, surround by {curly braces}.
 
 Variable    | Description
 --------    | ----- 
-PAGE_NUM    | the current page number
-PAGE_COUNT  | the total number of pages in the document
+PAGE_NUM    | The current page number
+PAGE_COUNT  | The total number of pages in the document
 
 
 Sample embedded script:
@@ -558,11 +579,10 @@ Sample embedded script:
       if ( isset($pdf) ) {
         $w = $pdf->get_width();
         $h = $pdf->get_height();
-        
+
         $size = 6;
-        $color = array(0,0,0);
+        $color = [0, 0, 0];
         $font = $fontMetrics->getFont("helvetica");
-        $font_bold = $fontMetrics->getFont("helvetica", "bold");
         $text_height = $fontMetrics->getFontHeight($font, $size);
         $y = $h - 2 * $text_height - 24;
 
@@ -574,14 +594,25 @@ Sample embedded script:
         $pdf->text(16, $y, "Generated by Dompdf", $font, $size, $color);
         $pdf->close_object();
         $pdf->add_object($foot, "all");
-
-        // generated text written to every page after rendering
-        $pdf->page_text(550, $y, "Page {PAGE_NUM} of {PAGE_COUNT}", $font, $size, $color);
       }
     </script>
         
     <p>some text</p>
     <p style="page-break-before: always;">some text on a new page</p>
+
+    <script type="text/php">
+      if ( isset($pdf) ) {
+        $h = $pdf->get_height();
+
+        $size = 6;
+        $font_bold = $fontMetrics->getFont("helvetica", "bold");
+        $text_height = $fontMetrics->getFontHeight($font_bold, $size);
+        $y = $h - $text_height - 24;
+
+        // generated text written to every page after rendering
+        $pdf->page_text(550, $y, "Page {PAGE_NUM} of {PAGE_COUNT}", $font_bold, $size, [0, 0, 0]);
+      }
+    </script>
   </body>
 </html>
 ```
@@ -589,9 +620,13 @@ Sample embedded script:
 Note that the script is at the top of the HTML document. Because 
 Dompdf renders content as it is encountered the script-generated 
 content should be located at the start of where it should appear in 
-the document. The exception are the page_text and page_script method.
-These two methods are parsed on every page of the document _after_ 
-the HTML has been fully rendered.
+the document. The exception are the `page_text` and `page_script` methods.
+They affect all pages that have been rendered so far, so they would usually
+be called at the the end of the document in order to affect all pages*.
+
+\* For versions of dompdf before 2.0.0, these methods are parsed on every page
+of the document _after_ the HTML has been fully rendered, so they will affect
+all pages independent of when they are called in the embedded script.
 
 
 ## Referencing Resources like Images
