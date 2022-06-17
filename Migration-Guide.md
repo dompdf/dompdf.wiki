@@ -1,8 +1,42 @@
 # Migration Guide
 
-## 0.8.5 or earlier => 0.8.6
+## 1.2.2 or earlier → 2.0.0
 
-### breaking change to local resource (image, stylesheet) references
+### Callback signature change
+
+Dompdf callbacks are now called with three individual arguments `Frame`, `Canvas`, `FontMetrics` instead of a single info array. An event set up like
+
+```php
+[
+    'event' => 'begin_frame',
+    'f' => function ($info) {
+        $frame = $info['frame'];
+        $canvas = $info['canvas'];
+        ...
+    }
+]
+```
+
+before would now bet set up like this:
+
+```php
+[
+    'event' => 'begin_frame',
+    'f' => function ($frame, $canvas) {
+        ...
+    }
+]
+```
+
+For details, see the documentation on [callbacks](https://github.com/dompdf/dompdf/wiki/Usage#callbacks).
+
+### `page_script` is executed immediately
+
+The `Canvas` methods `page_script`, `page_text`, and `page_line` are now executed immediately rather than during output generation. They should be called after rendering the document, or, if used in embedded PHP code, at the end of the document. Calling them before or during rendering will only have an effect on the pages rendered so far. To set up a page script before rendering, the new `end_document` [callback event](https://github.com/dompdf/dompdf/wiki/Usage#callbacks) is available, which will call `page_script` internally after rendering is complete.
+
+## 0.8.5 or earlier → 0.8.6
+
+### Breaking change to local resource (image, stylesheet) references
 
 With the 0.8.6 release Dompdf security was increased so that resources 
 (images, fonts, external stylesheets) that would previously load with 
@@ -18,7 +52,7 @@ to the Dompdf directory.
 
 Information on how to change these settings can be found in the readme section on [setting options](https://github.com/dompdf/dompdf/tree/v0.8.6#setting-options).
 
-## 0.6.2 (or earlier) => 0.7.0
+## 0.6.2 or earlier → 0.7.0
 
 ### dompdf_config.inc.php
 
