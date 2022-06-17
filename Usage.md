@@ -218,8 +218,16 @@ $dompdf->setHttpContext($context);
 
 ## Options
 
+* `allowedProtocols`: Protocols and validation rules for resource URIs  
+An array of the format ["protocol://" => ["rules" => [callable]], ...]
+(see the [Validating resource URIs](#validating-resource-uris) 
+section for details on validation rules). Default rules apply for the 
+file, http(s), and phar protocols when none are specified.  
+Note: Full protocol support is not guaranteed for the allowed protocols.
+
 * `chroot`: dompdf's "chroot"  
-Prevents dompdf from accessing system files or other files on the webserver.
+Utilized by the file:// protocol validation rule to define the director(y|ies) 
+from which dompdf may accessing files on the local filesystem.
 All local files opened by dompdf must be in a subdirectory of this directory.
 *DO NOT* set it to '/' since this could allow an attacker to use dompdf to
 read any files on the server. This should be an absolute path.  
@@ -228,41 +236,20 @@ This setting may increase the risk of system exploit. Do not change
 this settings without understanding the consequences.
 Default is the root directory of the Dompdf library.
 
-* `rootDir`: The root of your DOMPDF installation
+* `defaultFont`: The default font family  
+Used if no suitable fonts can be found. This must exist in the font folder.
+Default is 'serif'
 
-* `tempDir`: The location of a temporary directory.  
-The directory specified must be writable by the webserver process.
-The temporary directory is required to download remote images and when
-using the PFDLib back end.
-
-* `fontDir`: The location of the DOMPDF font directory.  
-The location of the directory where DOMPDF will store fonts and font metrics
-Note: This directory must exist and be writable by the webserver process.
-
-* `fontCache`: The location of the DOMPDF font cache directory  
-This directory contains the cached font metrics for the fonts used by DOMPDF.
-This directory can be the same as `$fontDir`  
-Note: This directory must exist and be writable by the webserver process.
-
-* `logOutputFile`: Path to file where logs are written to.
-
-* `defaultMediaType`: html target media view which should be rendered into pdf.
-List of types and parsing rules for future extensions: http://www.w3.org/TR/REC-html40/types.html
-&nbsp;&nbsp;  screen, tty, tv, projection, handheld, print, braille, aural, all
-Note: aural is deprecated in CSS 2.1 because it is replaced by speech in CSS 3.
-Note, even though the generated pdf file is intended for print output,
-the desired content might be different (e.g. screen or projection view of html file).
-Therefore allow specification of content here.
+* `defaultMediaType`: The default CSS media type targeted by Dompdf.  
+Styles targeted to this media type are applied to the document. This 
+is on top of the media types that are always applied: all, static, 
+visual, bitmap, paged, dompdf (custom media type for Dompdf).
 
 * `defaultPaperSize`: The default paper size.  
 North America standard is "letter"; other countries generally "a4"
 See [`Dompdf\Adapter\CPDF`](https://github.com/dompdf/dompdf/blob/master/src/Adapter/CPDF.php)`::PAPER_SIZES` for valid sizes
 
 * `defaultPaperOrientation`: The default paper orientation. Possible values: `portrait` (=default), `landscape`.
-
-* `defaultFont`: The default font family  
-Used if no suitable fonts can be found. This must exist in the font folder.
-Default is 'serif'
 
 * `dpi`: Image DPI setting  
 This setting determines the default DPI setting for images and fonts. The
@@ -280,13 +267,22 @@ html page in a reference browser.
 In pdf, always 1 pt = 1/72 inch  
 Default is 96
 
+* `fontCache`: The location of the DOMPDF font cache directory  
+This directory contains the cached font metrics for the fonts used by DOMPDF.
+This directory can be the same as `$fontDir`  
+Note: This directory must exist and be writable by the webserver process.
+
+* `fontDir`: The location of the DOMPDF font directory.  
+The location of the directory where DOMPDF will store fonts and font metrics
+Note: This directory must exist and be writable by the webserver process.
+
 * `fontHeightRatio`: A ratio applied to the fonts height to be more like browsers' line height  
 Default is 1.1
 
 * `isPhpEnabled`: Enable embedded PHP  
 If this setting is set to true then DOMPDF will automatically evaluate
 embedded PHP contained within <script type="text/php"> ... </script> tags.  
-Default is false
+Default is false  
 **IMPORTANT** Enabling this for documents you do not trust (e.g. arbitrary 
 remote html pages or user-supplied content) is a security risk. Embedded 
 scripts are run with the same level of system access available to dompdf, 
@@ -295,6 +291,15 @@ increasing the risk of system exploit.
 * `isRemoteEnabled`: Enable remote file access  
 If this setting is set to true, DOMPDF will access images and CSS files 
 hosted through web-based protocols.
+
+* `logOutputFile`: Path to file where logs are written to.
+
+* `rootDir`: The root of your DOMPDF installation
+
+* `tempDir`: The location of a temporary directory.  
+The directory specified must be writable by the webserver process.
+The temporary directory is required to download remote images and when
+using the PFDLib back end.
 
 
 ## Dompdf API
@@ -629,38 +634,54 @@ of the document _after_ the HTML has been fully rendered, so they will affect
 all pages independent of when they are called in the embedded script.
 
 
-## Referencing Resources like Images
+## Resource References and URI Validation
 
-How should resources like images be referenced? Think of Dompdf as a web browser. If you load a page into a web browser the same way you load it into Dompdf would the browser be able to view it?
+How should resources like images be referenced? Think of Dompdf as a web browser.
+If you load a page into a web browser the same way you load it into Dompdf would 
+the browser be able to view it?
 
-For example, if the source path starts with `content/img/example.jpg` it is relative to the file location. File location depends on how you've loaded the document. If you load it via the web then it's relative to the URL of the page. If you load it via file, then it's relative to the location of the file on the filesystem. If you generate the HTML and feed it to Dompdf then the path is relative to the executing script on the file system.
+For example, if the source path starts with `content/img/example.jpg` it is 
+relative to the file location. File location depends on how you've loaded the 
+document. If you load it via the web then it's relative to the URL of the page. 
+If you load it via file, then it's relative to the location of the file on the 
+filesystem. If you generate the HTML and feed it to Dompdf then the path is 
+relative to the executing script on the file system.
 
-If you reference the image via a domain you're less likely to run into problems, but make sure your configuration meets the requirements for loading remote images.
+If you reference the image via a domain you're less likely to run into problems, 
+but make sure your configuration meets the requirements for loading remote images.
 
-#### Security restrictions for local files
+### Default Rules
 
-If you are referencing files on the local filesystem, make sure that you adjust the `chroot` option correctly. Otherwise DomPDF will **reject** loading the file.
+#### file://
+Dompdf will not load files that are not located under the path(s) specified by the 
+`chroot` option.
 
-The `chroot` path is set to DomPDF's main folder per default. Usually this has to be changed to the path were your assets are located.
+For example, let's say Dompdf is located under the file path /var/libs/dompdf and 
+we are executing the following PHP script under /var/www/myproject/public.
 
 ```php
 $dompdf = new Dompdf();
-$dompdf->getOptions()->getChroot(); // somtheing like '/var/www/myproject/vendor/dompdf/dompdf'
-
 $html = <<<HTML
 <!DOCTYPE html>
-<html lang="de">
+<html>
     <body>
         <img src="/var/www/myproject/public/img/logo.png">
     </body>
 </html>
 HTML;
-
 $dompdf->loadHtml($html);
 ```
 
-The example above will fail. Because the source of the image is outside of the `chroot` path. You should change the option to something like this:
+In the example above the image will fail to load because the image path is outside
+the `chroot` path. The `chroot` option must be updated to allow loading by Dompdf:
 
 ```php
-$dompdf->getOptions()->setChroot('/var/www/myproject/public');
+$dompdf->getOptions()->setChroot(['/var/www/myproject/public']);
 ```
+
+#### http(s)://
+Remote resource will be rejected unless the `isRemoteEnabled` Option is set to true.
+
+#### phar://
+The PHAR protocol is not enabled by default. If enabled using the default validation 
+rule the path to the PHAR file is validated using the same logic as file URIs.
