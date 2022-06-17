@@ -1,4 +1,4 @@
-# Debugging Dompdf
+# Configuration
 
 The following set up can be used to enable extra messaging around 
 Dompdf operations:
