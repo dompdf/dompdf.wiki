@@ -647,10 +647,25 @@ If you load it via file, then it's relative to the location of the file on the
 filesystem. If you generate the HTML and feed it to Dompdf then the path is 
 relative to the executing script on the file system.
 
-If you reference the image via a domain you're less likely to run into problems, 
-but make sure your configuration meets the requirements for loading remote images.
+### Validation Rules
+Dompdf determines whether or not a resource can be loaded using validation rules.
+Validation rules are defined based on the resource URI protocol (such as http://).
+Dompdf parses a resource URI to determine the protocol. If the protocol matches 
+a key in the `allowedProtocols` Option the URI is then run through the defined 
+validation rules. Dompdf will attempt to load a resource only when the URI 
+passes validation (or if there are no validation rules defined).
 
-### Default Rules
+Users can specify their own validation rules. Rules should accept a URI and return 
+an array in the following format:
+
+```
+[
+  (boolean), // did the URI pass validation
+  (string) // validation response message
+]
+```
+
+Dompdf includes the following default validation rules.
 
 #### file://
 Dompdf will not load files that are not located under the path(s) specified by the 
