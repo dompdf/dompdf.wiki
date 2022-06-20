@@ -352,11 +352,11 @@ The following is a sampling of the methods defined by the API:
      * _string $font_: the font file to use
      * _float $size_: the font size, in points
      * _array $color_: color array in the format `[r, g, b, "alpha" => alpha]` where r, g, b, and alpha are decimal values between 0 and 1
-     * _float $word_space_ word spacing adjustment
-     * _float $char_space char spacing adjustment
-     * _float $angle_ angle to write the text at, measured clockwise starting from the x-axis
+     * _float $word_space_: word spacing adjustment
+     * _float $char_space_: char spacing adjustment
+     * _float $angle_: angle to write the text at, measured clockwise starting from the x-axis
 
-     **Note**: For versions of dompdf before 2.0.0, `page_text` is actually processed after rendering is complete, so it will always affect all pages independent of the point where it is called.
+     **Note**: For versions of dompdf before 2.0.0, `page_text` is actually processed during output generation, so it will always affect all pages independent of the point where it is called.
 
 * `page_script`: Processes a callback for every page of the document. Currently only available in the Cpdf and PDFLib adapters.
      * _callable $callback_: the callback function to process on every page
@@ -364,7 +364,7 @@ The following is a sampling of the methods defined by the API:
      The callback function receives the following four parameters:
 
      Parameter    | Description
-     ---------    | ----- 
+     ---------    | -----
      $pageNumber  | The current page number
      $pageCount   | The total (current) number of pages
      $canvas      | The current instance of Canvas
@@ -373,13 +373,13 @@ The following is a sampling of the methods defined by the API:
      Passing a callback function is supported since dompdf 1.2.0. For older versions, a script can be passed as string instead. The script is `eval`ed for every page of the document. The following variables are made available to the page script:
 
      Variable     | Description
-     --------     | ----- 
+     --------     | -----
      $PAGE_NUM    | The current page number
      $PAGE_COUNT  | The total (current) number of pages
      $pdf         | The current instance of Canvas
      $fontMetrics | The instance of Dompdf\FontMetrics in use by dompdf
 
-     **Note**: For versions of dompdf before 2.0.0, `page_script` is actually processed after rendering is complete, so it will always affect all pages independent of the point where it is called.
+     **Note**: For versions of dompdf before 2.0.0, `page_script` is actually processed during output generation, so it will always affect all pages independent of the point where it is called.
 
 * `get_{{backend}}`: Each implementation of Canvas provides it's own method 
 for accessing the backend library. This allows you to call methods
@@ -433,13 +433,13 @@ array specifies the callback event and the function to execute.
 $callbacks = [
   [
     "event" => "begin_frame",
-    "f" => function ($frame, $canvas, $fontMetrics) { }
+    "f" => function ($frame, $canvas, $fontMetrics) { ... }
   ]
 ];
 ```
 
 The callback events are:
-* `begin_page_reflow`: called before a page is reflow
+* `begin_page_reflow`: called before page reflow
 * `begin_frame`: called before a frame is rendered
 * `end_frame`: called after frame rendering is complete
 * `begin_page_render`: called before a page is rendered
@@ -449,7 +449,7 @@ The callback events are:
 Callbacks receive three arguments for all events but `end_document`:
 
 Parameter    | Description
------------- | -----
+---------    | -----
 $frame       | The current frame
 $canvas      | The current instance of Canvas
 $fontMetrics | The instance of Dompdf\FontMetrics in use by dompdf
@@ -457,7 +457,7 @@ $fontMetrics | The instance of Dompdf\FontMetrics in use by dompdf
 For `end_document`, they receive four arguments instead:
 
 Parameter    | Description
------------- | ----- 
+---------    | -----
 $pageNumber  | The current page number
 $pageCount   | The total number of pages
 $canvas      | The current instance of Canvas
@@ -560,7 +560,7 @@ content from the script and see it rendered to the PDF.
 The following variables are defined for use during PHP execution.
 
 Variable     | Description
---------     | ----- 
+--------     | -----
 $pdf         | The current instance of Canvas
 $PAGE_NUM    | The current page number
 $PAGE_COUNT  | The total number of pages as of script execution
@@ -570,7 +570,7 @@ And the following template variables are parsed when using the
 `Dompdf\Canvas::page_text()` method. To use, surround by {curly braces}.
 
 Variable    | Description
---------    | ----- 
+--------    | -----
 PAGE_NUM    | The current page number
 PAGE_COUNT  | The total number of pages in the document
 
