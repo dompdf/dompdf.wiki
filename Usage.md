@@ -5,7 +5,7 @@
  - [Options](#options)
  - [Dompdf API](#dompdf-api)
  - [Embedded PHP support](#embedded-php-support)
- - [Referencing Resources like Images](#referencing-resources-like-images)
+ - [Resource References and URI Validation](#resource-references-and-uri-validation)
 
 
 ## Using the dompdf class
