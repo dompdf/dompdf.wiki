@@ -370,7 +370,7 @@ The following is a sampling of the methods defined by the API:
      $canvas      | The current instance of Canvas
      $fontMetrics | The instance of Dompdf\FontMetrics in use by dompdf
 
-     Passing a callback function is supported since dompdf 1.2.0. For older versions, a script can be passed as string instead. The script is `eval`ed for every page of the document. The following variables are made available to the page script:
+     Passing a callback function is supported since dompdf 1.2.0. For older versions, a script can be passed as string instead. The script is evaluated for every page of the document. The following variables are made available to the page script:
 
      Variable     | Description
      --------     | -----
