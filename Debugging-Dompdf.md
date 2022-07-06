@@ -28,5 +28,12 @@ $dompdf = new Dompdf([
     'debugLayoutPaddingBox' => false // padding box
 ]);
 
-// do things
+$dompdf->loadHtml('Dompdf');
+$dompdf->render();
+
+$dompdf->stream(
+    'render.pdf',
+    array('compress' => 0) // disable PDF compression for easier PDF source inspection
+);
+// OR $dompdf->output(array('compress' => 0));
 ```
