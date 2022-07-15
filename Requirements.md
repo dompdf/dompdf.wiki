@@ -49,7 +49,7 @@ enhance existing functionality.
    (courier, helvetica, times)
    - [php-font-lib](https://github.com/PhenX/php-font-lib) 0.5.x
  - Document parsing
-   - html5lib (included with dompdf)
+   - [html5lib](https://github.com/Masterminds/html5-php)
  - SVG rendering
    - [php-svg-lib](https://github.com/PhenX/php-svg-lib) 0.3.x for SVG
    support
