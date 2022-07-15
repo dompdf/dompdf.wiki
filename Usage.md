@@ -627,7 +627,7 @@ Dompdf renders content as it is encountered the script-generated
 content should be located at the start of where it should appear in 
 the document. The exception are the `page_text` and `page_script` methods.
 They affect all pages that have been rendered so far, so they would usually
-be called at the the end of the document in order to affect all pages*.
+be called at the end of the document in order to affect all pages*.
 
 \* For versions of dompdf before 2.0.0, these methods are parsed on every page
 of the document _after_ the HTML has been fully rendered, so they will affect
