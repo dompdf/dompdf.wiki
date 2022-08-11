@@ -77,7 +77,7 @@ $dompdf = new Dompdf([
     'chroot' => $tmp,
 ]);
 
-$dompdf->loadHtml($html);
+$dompdf->loadHtml($html); //load an html
 
 $dompdf->render();
 
