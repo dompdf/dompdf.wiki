@@ -116,6 +116,10 @@ the [usage documentation](Usage) for more information.
 # Previously-disclosed vulnerabilities
 Vulnerability                                          | References                                                                            | Type                   | Severity | Mitigations | Addressed In
 -------------                                          | ---------                                                                             | ----                   | -------- | ----------- | ------------
+External Control of File Name or Path                  | [#2564][2564], [CVE-2022-2400][CVE-2022-2400], [huntr.dev][huntr-CVE-2022-2400]       | Information Disclosure | Medium   | Yes         | 2.0.0 ([#2859][2859])
+Server-Side Request Forgery                            | [#2564][2564], [CVE-2022-0085][CVE-2022-0085], [huntr.dev][huntr-CVE-2022-0085]       | SSRF                   | Medium   | Yes         | 2.0.0 ([#2859][2859])
+Improper Restriction of XML External Entity Reference  | [#2564][2564], [CVE-2021-3902][CVE-2021-3902], [huntr.dev][huntr-CVE-2021-3902]       | Remote Code Execution  | Critical | No          | 2.0.0 ([#2859][2859])
+Deserialization of Untrusted Data                      | [#2564][2564], [CVE-2021-3838][CVE-2021-3838], [huntr.dev][huntr-CVE-2021-3838]       | Remote Code Execution  | Critical | Yes         | 2.0.0 ([#2859][2859])
 Remote Code Execution via remote font installation     | [Positive Security][PositiveSecurity], [#2598][2598] [CVE-2022-28368][CVE-2022-28368] | Remote Code Execution  | Critical | Yes         | 1.2.1 ([#2808][2808])
 Information Disclosure via local image                 | [#2152][2152]                                                                         | Information Disclosure | Low      | No          | 0.8.6 ([#2215][2215])
 Remote Code Execution (complement of CVE-2014-2383)    | [CVE-2014-5013][CVE-2014-5013]                                                        | Remote Code Execution  | Critical | Yes         | 0.6.2
@@ -137,3 +141,13 @@ Information disclosure due to directory traversal      | [yehg][yehg]           
 [2598]: https://github.com/dompdf/dompdf/issues/2598
 [2808]: https://github.com/dompdf/dompdf/pull/2808
 [CVE-2022-28368]: https://nvd.nist.gov/vuln/detail/CVE-2022-28368
+[2564]: https://github.com/dompdf/dompdf/issues/2564
+[CVE-2022-0085]: https://nvd.nist.gov/vuln/detail/CVE-2022-0085
+[CVE-2022-2400]: https://nvd.nist.gov/vuln/detail/CVE-2022-2400
+[CVE-2021-3838]: https://nvd.nist.gov/vuln/detail/CVE-2021-3838
+[CVE-2021-3902]: https://nvd.nist.gov/vuln/detail/CVE-2021-3902
+[huntr-CVE-2022-0085]: https://huntr.dev/bounties/73dbcc78-5ba9-492f-9133-13bbc9f31236
+[huntr-CVE-2022-2400]: https://huntr.dev/bounties/a6da5e5e-86be-499a-a3c3-2950f749202a
+[huntr-CVE-2021-3838]: https://huntr.dev/bounties/0bdddc12-ff67-4815-ab9f-6011a974f48e
+[huntr-CVE-2021-3902]: https://huntr.dev/bounties/a6071c07-806f-429a-8656-a4742e4191b1
+[2859]: https://github.com/dompdf/dompdf/pull/2859
