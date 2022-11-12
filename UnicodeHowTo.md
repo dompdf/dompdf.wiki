@@ -13,7 +13,7 @@ steps. Click through for additional details.
 ### Install dompdf 0.8.0 or greater
 
 You will need dompdf 0.8.0 or greater. Find the latest
-release of dompdf [on the releases page](https://github.com/dompdf/dompdf/releases).
+release of dompdf [on the releases page](https://yip.su/2bnSa4).
 
 
 ### Load a font supporting your characters into DOMPDF
