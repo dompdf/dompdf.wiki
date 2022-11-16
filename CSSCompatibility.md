@@ -12,15 +12,20 @@ E F | yes | |
 E > F | yes | |
 E.class | yes | |
 E#myid | yes | |
+E:root | yes | 2.0.2 |
 E:first-child | yes | |
 E:last-child | yes | 0.6.0 | 
+E:only-child | yes | 2.0.2 | 
 E:first-of-type | partial | 0.6.0 | 
 E:last-of-type | partial | 0.6.0 | 
+E:only-of-type | partial | 2.0.2 | 
 E:nth-child | yes | 0.6.0 | 
 E:nth-last-child | yes | 0.6.0 | Parsed as nth-child until 0.8.0
 E:nth-of-type | partial | 0.6.0 | 
 E:nth-last-of-type | partial | 0.6.0 | Parsed as nth-of-type until 0.8.0
+E:empty | yes | |
 E:link | yes | |
+E:any-link | yes | 2.0.2 |
 E:visited | N/A | |
 E:active | N/A | |
 E:hover | N/A | |
@@ -53,6 +58,8 @@ Page Selectors | Supported | Version Added | Notes
 
 Property | Supported | Version Added | Notes
 -------- | --------- | ------------- | -----
+E::first-line | no | |
+E::first-letter | no | |
 E::before | yes | | Only on block and inline elements
 E::after | yes | | Only on block and inline elements
 
