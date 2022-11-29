@@ -116,6 +116,7 @@ the [usage documentation](Usage) for more information.
 # Previously-disclosed vulnerabilities
 Vulnerability                                          | References                                                                            | Type                   | Severity | Mitigations | Addressed In
 -------------                                          | ---------                                                                             | ----                   | -------- | ----------- | ------------
+Remote Code Execution via font installation            | [#2994][2994], [CVE-2022-41343][CVE-2022-41343], [Tanto][Tanto]                       | Remote Code Execution  | Critical | No          | 2.0.1 ([#2995][2995])
 External Control of File Name or Path                  | [#2564][2564], [CVE-2022-2400][CVE-2022-2400], [huntr.dev][huntr-CVE-2022-2400]       | Information Disclosure | Medium   | Yes         | 2.0.0 ([#2859][2859])
 Server-Side Request Forgery                            | [#2564][2564], [CVE-2022-0085][CVE-2022-0085], [huntr.dev][huntr-CVE-2022-0085]       | SSRF                   | Medium   | Yes         | 2.0.0 ([#2859][2859])
 Improper Restriction of XML External Entity Reference  | [#2564][2564], [CVE-2021-3902][CVE-2021-3902], [huntr.dev][huntr-CVE-2021-3902]       | Remote Code Execution  | Critical | No          | 2.0.0 ([#2859][2859])
@@ -151,3 +152,7 @@ Information disclosure due to directory traversal      | [yehg][yehg]           
 [huntr-CVE-2021-3838]: https://huntr.dev/bounties/0bdddc12-ff67-4815-ab9f-6011a974f48e
 [huntr-CVE-2021-3902]: https://huntr.dev/bounties/a6071c07-806f-429a-8656-a4742e4191b1
 [2859]: https://github.com/dompdf/dompdf/pull/2859
+[2994]: https://github.com/dompdf/dompdf/issues/2994
+[CVE-2022-41343]: https://nvd.nist.gov/vuln/detail/CVE-2022-41343#vulnCurrentDescriptionTitle
+[Tanto]: https://tantosec.com/blog/cve-2022-41343/
+[2995]: https://github.com/dompdf/dompdf/issues/2995
