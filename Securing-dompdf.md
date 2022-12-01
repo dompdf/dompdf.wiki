@@ -8,6 +8,7 @@ each topic.
  2. [Remove non-library code](#2-remove-non-library-code)
  3. [Restrict access to dompdf](#3-restrict-access-to-dompdf)
  4. [Disable embedded script support](#4-disable-embedded-script-support)
+ 5. [Sanitize user input](#5-sanitize-user-input)
 
 
 ## 1. Install dompdf to a location outside your website's document root
@@ -57,19 +58,10 @@ evaluates during the rendering process. This feature can expose your
 system to arbitrary code execution, if you pass user-generated HTML
 to dompdf.
 
-If you to use this functionality you can mitigate your risk by sanitizing
-user input or, preferably, replacing embedded script with calls to the
-class methods.
-
-Sanitinzing user input can be difficult and a determined attacker can
-sometimes find a way around the protection. If you decide to go this
-route integrate an established library like
-[HTML Purifier](http://htmlpurifier.org).
-
-Instead of sanitizing user input we recommend using the class methods
-instead of embedded script. With the class method you can access the
-same functionality exposed through embedded script without the risk
-intrisic to enabling this functionality.
+Instead of relying on sanitizing user input we recommend using Dompdf 
+callbacks and Canvas class methods instead of embedded script. These 
+methods provide access to the same functionality exposed through 
+embedded script with a lower level of risk.
 
 Class methods can be used after calling `$dompdf->render()` and before 
 calling `$dompdf->stream()` or `$dompdf->output()`. The class methods
@@ -111,6 +103,15 @@ content and place that content on all pages. The exception being page
 text and page scripts, which are rendered on all pages when the final
 PDF is compiled when the stream or output methods are called. Please see
 the [usage documentation](Usage) for more information.
+
+
+## 5 Sanitize user input
+While not a perfect solution, you can decrease the attack surface by 
+sanitizing content that originated outside the system (such as from 
+end users). User input sanitization can take many forms, but the most 
+basic would be to [HTML-encode](https://www.php.net/manual/en/function.htmlentities.php)
+user content that shouldn't contain HTML elements. Content that may 
+contain HTML can [restrict which elements are allowed](https://www.php.net/manual/en/function.strip-tags.php).
 
 
 # Previously-disclosed vulnerabilities
