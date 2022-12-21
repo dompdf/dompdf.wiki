@@ -151,7 +151,7 @@ text-decoration | yes | |
 text-indent | yes | | 
 text-shadow | no | | 
 text-transform | yes | | 
-transform | yes | | 
+transform | yes | | Except for 3D transformations
 top | yes | | 
 unicode-bidi | no | | 
 unicode-range | no | | for @font-face
