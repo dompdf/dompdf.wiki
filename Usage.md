@@ -316,50 +316,56 @@ output, bypassing the HTML/CSS rendering engine.
 
 The following is a sampling of the methods defined by the API:
 
-* `image`: Adds an image at the specified x and y coordinates with the
-           given width and height.
-     * _string $img_: the path to the image
-     * _float $x_: x position from the top left of the document in PT
-     * _float $y_: y position from the top left of the document in PT
-     * _int $w_: width of the image in the document in PT
-     * _int $h_: height of the image in the document in PT
-     * _string $resolution_: The resolution of the image (currently unused)
+#### `image`
+Adds an image at the specified x and y coordinates with the
+given width and height.
+* _string $img_: the path to the image
+* _float $x_: x position from the top left of the document in PT
+* _float $y_: y position from the top left of the document in PT
+* _int $w_: width of the image in the document in PT
+* _int $h_: height of the image in the document in PT
+* _string $resolution_: The resolution of the image (currently unused)
 
-* `line`: Draws a line from (x1,y1) to (x2,y2)
-     * _float $x1_: starting x position from the top left of the document in PT
-     * _float $y1_: starting y position from the top left of the document in PT
-     * _float $x2_: ending x position from the top left of the document in PT
-     * _float $y2_: ending y position from the top left of the document in PT
-     * _array $color_: color array in the format `[r, g, b, "alpha" => alpha]` where r, g, b, and alpha are decimal values between 0 and 1
-     * _float $width_: width of the line in PT
-     * _array $style_: an array which sets the dash pattern, is a series of length values in PT, which are the lengths of the on and off dashes
 
-* `text`: Adds text to the current page
-     * _float $x_: x position from the top left of the document in PT
-     * _float $y_: y position from the top left of the document in PT
-     * _string $text_: the text to write
-     * _string $font_: the font file to use
-     * _float $size_: the font size, in points
-     * _array $color_: color array in the format `[r, g, b, "alpha" => alpha]` where r, g, b, and alpha are decimal values between 0 and 1
-     * _float $word_space_: word spacing adjustment
-     * _float $char_space_: character spacing adjustment
-     * _float $angle_: angle to write the text at, measured clockwise starting from the x-axis
+#### `line`
+Draws a line from (x1,y1) to (x2,y2)
+* _float $x1_: starting x position from the top left of the document in PT
+* _float $y1_: starting y position from the top left of the document in PT
+* _float $x2_: ending x position from the top left of the document in PT
+* _float $y2_: ending y position from the top left of the document in PT
+* _array $color_: color array in the format `[r, g, b, "alpha" => alpha]` where r, g, b, and alpha are decimal values between 0 and 1
+* _float $width_: width of the line in PT
+* _array $style_: an array which sets the dash pattern, is a series of length values in PT, which are the lengths of the on and off dashes
 
-* `page_text`: Adds text to every page of the document. The "{PAGE_NUM}" and "{PAGE_COUNT}" text variables are replaced with the current page number and total number of pages, respectively.
-     * _float $x_: x position from the top left of the document in PT
-     * _float $y_: y position from the top left of the document in PT
-     * _string $text_: the text to write
-     * _string $font_: the font file to use
-     * _float $size_: the font size, in points
-     * _array $color_: color array in the format `[r, g, b, "alpha" => alpha]` where r, g, b, and alpha are decimal values between 0 and 1
-     * _float $word_space_: word spacing adjustment
-     * _float $char_space_: char spacing adjustment
-     * _float $angle_: angle to write the text at, measured clockwise starting from the x-axis
+#### `text`
+Adds text to the current page
+* _float $x_: x position from the top left of the document in PT
+* _float $y_: y position from the top left of the document in PT
+* _string $text_: the text to write
+* _string $font_: the font file to use
+* _float $size_: the font size, in points
+* _array $color_: color array in the format `[r, g, b, "alpha" => alpha]` where r, g, b, and alpha are decimal values between 0 and 1
+* _float $word_space_: word spacing adjustment
+* _float $char_space_: character spacing adjustment
+* _float $angle_: angle to write the text at, measured clockwise starting from the x-axis
 
-     **Note**: For versions of dompdf before 2.0.0, `page_text` is actually processed during output generation, so it will always affect all pages independent of the point where it is called.
+#### `page_text`
+Adds text to every page of the document. The "{PAGE_NUM}" and "{PAGE_COUNT}" text variables are replaced with the current page number and total number of pages, respectively.
+* _float $x_: x position from the top left of the document in PT
+* _float $y_: y position from the top left of the document in PT
+* _string $text_: the text to write
+* _string $font_: the font file to use
+* _float $size_: the font size, in points
+* _array $color_: color array in the format `[r, g, b, "alpha" => alpha]` where r, g, b, and alpha are decimal values between 0 and 1
+* _float $word_space_: word spacing adjustment
+* _float $char_space_: char spacing adjustment
+* _float $angle_: angle to write the text at, measured clockwise starting from the x-axis
 
-* `page_script`: Processes a callback for every page of the document. Currently only available in the Cpdf and PDFLib adapters.
-     * _callable $callback_: the callback function to process on every page
+**Note**: For versions of dompdf before 2.0.0, `page_text` is actually processed during output generation, so it will always affect all pages independent of the point where it is called.
+
+#### `page_script`
+Processes a callback for every page of the document. Currently only available in the Cpdf and PDFLib adapters.
+* _callable $callback_: the callback function to process on every page
 
      The callback function receives the following four parameters:
 
@@ -381,12 +387,13 @@ The following is a sampling of the methods defined by the API:
 
      **Note**: For versions of dompdf before 2.0.0, `page_script` is actually processed during output generation, so it will always affect all pages independent of the point where it is called.
 
-* `get_{{backend}}`: Each implementation of Canvas provides it's own method 
+#### `get_{{backend}}`
+Each implementation of Canvas provides it's own method 
 for accessing the backend library. This allows you to call methods
 of the backend that are not represented in the Canvas API.
-  * `get_cpdf` (Cpdf)
-  * `get_pdflib` (PDFLib)
-  * `get_image` (GD)
+* `get_cpdf` (Cpdf)
+* `get_pdflib` (PDFLib)
+* `get_image` (GD)
 
 The following snippet uses the Canvas API to render a footer on every page 
 of a document:
