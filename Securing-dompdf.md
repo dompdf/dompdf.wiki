@@ -117,6 +117,7 @@ contain HTML can [restrict which elements are allowed](https://www.php.net/manua
 # Previously-disclosed vulnerabilities
 Vulnerability                                          | References                                                                            | Type                   | Severity | Mitigations | Addressed In
 -------------                                          | ---------                                                                             | ----                   | -------- | ----------- | ------------
+URI validation failure on SVG parsing                  | [GHSA-3cw5-7cxw-v5qg][GHSA-3cw5-7cxw-v5qg], [CVE-2023-23924][CVE-2023-23924]          | Remote Code Execution  | Critical | Yes         | 2.0.2 ([7558f07f][7558f07f])
 Remote Code Execution via font installation            | [#2994][2994], [CVE-2022-41343][CVE-2022-41343], [Tanto][Tanto]                       | Remote Code Execution  | Critical | No          | 2.0.1 ([#2995][2995])
 External Control of File Name or Path                  | [#2564][2564], [CVE-2022-2400][CVE-2022-2400], [huntr.dev][huntr-CVE-2022-2400]       | Information Disclosure | Medium   | Yes         | 2.0.0 ([#2859][2859])
 Server-Side Request Forgery                            | [#2564][2564], [CVE-2022-0085][CVE-2022-0085], [huntr.dev][huntr-CVE-2022-0085]       | SSRF                   | Medium   | Yes         | 2.0.0 ([#2859][2859])
@@ -154,6 +155,9 @@ Information disclosure due to directory traversal      | [yehg][yehg]           
 [huntr-CVE-2021-3902]: https://huntr.dev/bounties/a6071c07-806f-429a-8656-a4742e4191b1
 [2859]: https://github.com/dompdf/dompdf/pull/2859
 [2994]: https://github.com/dompdf/dompdf/issues/2994
-[CVE-2022-41343]: https://nvd.nist.gov/vuln/detail/CVE-2022-41343#vulnCurrentDescriptionTitle
+[CVE-2022-41343]: https://nvd.nist.gov/vuln/detail/CVE-2022-41343
 [Tanto]: https://tantosec.com/blog/cve-2022-41343/
 [2995]: https://github.com/dompdf/dompdf/issues/2995
+[GHSA-3cw5-7cxw-v5qg]: https://github.com/dompdf/dompdf/security/advisories/GHSA-3cw5-7cxw-v5qg
+[CVE-2023-23924]: https://nvd.nist.gov/vuln/detail/CVE-2023-23924
+[7558f07f]: https://github.com/dompdf/dompdf/commit/7558f07f693b2ac3266089f21051e6b78c6a0c85
