@@ -20,7 +20,7 @@ release of dompdf [on the releases page](https://github.com/dompdf/dompdf/releas
 
 In order to display your text correctly the PDF needs access to a font
 that supports the characters used in the document. dompdf includes the
-[DejaVu fonts](http://dejavu-fonts.org/wiki/Main_Page), which support a
+[DejaVu fonts](https://dejavu-fonts.github.io), which support a
 wide range of characters. If the DejaVu fonts do not support your the
 characters in your document any TrueType font will work.
 
