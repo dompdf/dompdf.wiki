@@ -1,1 +1,0 @@
-This package is agnostic, but there's a [Laravel wrapper](https://github.com/barryvdh/laravel-dompdf) for Dompdf - HTML to PDF Converter
