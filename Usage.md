@@ -147,7 +147,8 @@ Arguments: none.
 
 ### `setBasePath`
 
-Sets the base path used for external stylesheets and images.
+Sets the base path used for resources references when a relative path is specified.
+This path is not used for resources references that specify an absolute path (a path that begins with a "/").
 
 Versions prior to 0.7.0 use `set_base_path`.
 
