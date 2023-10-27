@@ -97,10 +97,10 @@ clip | no | |
 color | yes | | 
 content | yes | | 
 counter-increment | yes | | 
-counter-reset | yes | | multiple counters supported with 1.2.0
+counter-reset | yes | | Multiple counters supported with 1.2.0
 cursor | N/A | | 
 direction | no | | 
-display | partial | | display type `run-in` is not supported
+display | partial | | Display type `run-in` is not supported
 empty-cells | yes | 0.6.0 | 
 float | partial | 0.6.0 | In 0.6.x `DOMPDF_ENABLE_CSS_FLOAT` must be true
 font-family | yes | | 
@@ -108,7 +108,7 @@ font-size | yes | |
 font-stretch | no | | 
 font-style | yes | | 
 font-variant | no | | 
-font-weight | yes | | Numeric font weights supported since 0.8.4. `bolder` and `lighter` keywords treated as `bold` and `normal` resp.
+font-weight | yes | | Numeric font weights supported since 0.8.4. `bolder` and `lighter` keywords supported since 2.1.0
 font | yes | | 
 height | yes | | 
 inset | yes | 2.0.0 | 
