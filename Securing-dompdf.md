@@ -115,22 +115,23 @@ contain HTML can [restrict which elements are allowed](https://www.php.net/manua
 
 
 # Previously-disclosed vulnerabilities
-Vulnerability                                          | References                                                                            | Type                   | Severity | Mitigations | Addressed In
--------------                                          | ---------                                                                             | ----                   | -------- | ----------- | ------------
-URI validation failure on SVG parsing                  | [GHSA-3cw5-7cxw-v5qg][GHSA-3cw5-7cxw-v5qg], [CVE-2023-23924][CVE-2023-23924]          | Remote Code Execution  | Critical | Yes         | 2.0.2 ([7558f07f][7558f07f])
-Remote Code Execution via font installation            | [#2994][2994], [CVE-2022-41343][CVE-2022-41343], [Tanto][Tanto]                       | Remote Code Execution  | Critical | No          | 2.0.1 ([#2995][2995])
-External Control of File Name or Path                  | [#2564][2564], [CVE-2022-2400][CVE-2022-2400], [huntr.dev][huntr-CVE-2022-2400]       | Information Disclosure | Medium   | Yes         | 2.0.0 ([#2859][2859])
-Server-Side Request Forgery                            | [#2564][2564], [CVE-2022-0085][CVE-2022-0085], [huntr.dev][huntr-CVE-2022-0085]       | SSRF                   | Medium   | Yes         | 2.0.0 ([#2859][2859])
-Improper Restriction of XML External Entity Reference  | [#2564][2564], [CVE-2021-3902][CVE-2021-3902], [huntr.dev][huntr-CVE-2021-3902]       | Remote Code Execution  | Critical | No          | 2.0.0 ([#2859][2859])
-Deserialization of Untrusted Data                      | [#2564][2564], [CVE-2021-3838][CVE-2021-3838], [huntr.dev][huntr-CVE-2021-3838]       | Remote Code Execution  | Critical | Yes         | 2.0.0 ([#2859][2859])
-Remote Code Execution via remote font installation     | [Positive Security][PositiveSecurity], [#2598][2598] [CVE-2022-28368][CVE-2022-28368] | Remote Code Execution  | Critical | Yes         | 1.2.1 ([#2808][2808])
-Information Disclosure via local image                 | [#2152][2152]                                                                         | Information Disclosure | Low      | No          | 0.8.6 ([#2215][2215])
-Remote Code Execution (complement of CVE-2014-2383)    | [CVE-2014-5013][CVE-2014-5013]                                                        | Remote Code Execution  | Critical | Yes         | 0.6.2
-Denial Of Service Vector                               | [CVE-2014-5012][CVE-2014-5012]                                                        | Information Disclosure | Medium   | No          | 0.6.2
-Information Disclosure                                 | [CVE-2014-5011][CVE-2014-5011]                                                        | Information Disclosure | Medium   | No          | 0.6.2
-Arbitrary file read in dompdf using PHP stream filters | [CVE-2014-2383][CVE-2014-2383]                                                        | Information Disclosure | Medium   | No          | 0.6.1 (partial), 0.6.2
-PHP remote file inclusion vulnerability in dompdf.php  | [CVE-2010-4879][CVE-2010-4879]                                                        | Remote File Inclusion  | Critical | Yes         | 0.6.1
-Information disclosure due to directory traversal      | [yehg][yehg]                                                                          | Information Disclosure | Medium   | No          | 0.5.2
+Vulnerability                                                     | References                                                                            | Type                    | Severity | Mitigations | Addressed In
+-------------                                                     | ---------                                                                             | ----                    | -------- | ----------- | ------------
+Possible DoS caused by infinite recursion when parsing SVG images | [GHSA-3qx2-6f78-w2j2][GHSA-3qx2-6f78-w2j2]                                            | Resource Exhaustion/DoS | Medium   | Yes         | 2.0.4 ([41cbac16][41cbac16])
+URI validation failure on SVG parsing                             | [GHSA-3cw5-7cxw-v5qg][GHSA-3cw5-7cxw-v5qg], [CVE-2023-23924][CVE-2023-23924]          | Remote Code Execution   | Critical | Yes         | 2.0.2 ([7558f07f][7558f07f])
+Remote Code Execution via font installation                       | [#2994][2994], [CVE-2022-41343][CVE-2022-41343], [Tanto][Tanto]                       | Remote Code Execution   | Critical | No          | 2.0.1 ([#2995][2995])
+External Control of File Name or Path                             | [#2564][2564], [CVE-2022-2400][CVE-2022-2400], [huntr.dev][huntr-CVE-2022-2400]       | Information Disclosure  | Medium   | Yes         | 2.0.0 ([#2859][2859])
+Server-Side Request Forgery                                       | [#2564][2564], [CVE-2022-0085][CVE-2022-0085], [huntr.dev][huntr-CVE-2022-0085]       | SSRF                    | Medium   | Yes         | 2.0.0 ([#2859][2859])
+Improper Restriction of XML External Entity Reference             | [#2564][2564], [CVE-2021-3902][CVE-2021-3902], [huntr.dev][huntr-CVE-2021-3902]       | Remote Code Execution   | Critical | No          | 2.0.0 ([#2859][2859])
+Deserialization of Untrusted Data                                 | [#2564][2564], [CVE-2021-3838][CVE-2021-3838], [huntr.dev][huntr-CVE-2021-3838]       | Remote Code Execution   | Critical | Yes         | 2.0.0 ([#2859][2859])
+Remote Code Execution via remote font installation                | [Positive Security][PositiveSecurity], [#2598][2598] [CVE-2022-28368][CVE-2022-28368] | Remote Code Execution   | Critical | Yes         | 1.2.1 ([#2808][2808])
+Information Disclosure via local image                            | [#2152][2152]                                                                         | Information Disclosure  | Low      | No          | 0.8.6 ([#2215][2215])
+Remote Code Execution (complement of CVE-2014-2383)               | [CVE-2014-5013][CVE-2014-5013]                                                        | Remote Code Execution   | Critical | Yes         | 0.6.2
+Denial Of Service Vector                                          | [CVE-2014-5012][CVE-2014-5012]                                                        | Information Disclosure  | Medium   | No          | 0.6.2
+Information Disclosure                                            | [CVE-2014-5011][CVE-2014-5011]                                                        | Information Disclosure  | Medium   | No          | 0.6.2
+Arbitrary file read in dompdf using PHP stream filters            | [CVE-2014-2383][CVE-2014-2383]                                                        | Information Disclosure  | Medium   | No          | 0.6.1 (partial), 0.6.2
+PHP remote file inclusion vulnerability in dompdf.php             | [CVE-2010-4879][CVE-2010-4879]                                                        | Remote File Inclusion   | Critical | Yes         | 0.6.1
+Information disclosure due to directory traversal                 | [yehg][yehg]                                                                          | Information Disclosure  | Medium   | No          | 0.5.2
 
 [yehg]: http://yehg.net/lab/pr0js/advisories/Apache%20Security%20Bypass%20Vul%20DomPDF.pdf
 [CVE-2010-4879]: https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-4879
@@ -161,3 +162,5 @@ Information disclosure due to directory traversal      | [yehg][yehg]           
 [GHSA-3cw5-7cxw-v5qg]: https://github.com/dompdf/dompdf/security/advisories/GHSA-3cw5-7cxw-v5qg
 [CVE-2023-23924]: https://nvd.nist.gov/vuln/detail/CVE-2023-23924
 [7558f07f]: https://github.com/dompdf/dompdf/commit/7558f07f693b2ac3266089f21051e6b78c6a0c85
+[GHSA-3qx2-6f78-w2j2]: https://github.com/dompdf/dompdf/security/advisories/GHSA-3qx2-6f78-w2j2
+[41cbac16]: https://github.com/dompdf/dompdf/commit/41cbac16f3cf56affa49f06e8dae66d0eac2b593
