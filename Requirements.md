@@ -22,12 +22,11 @@ enhance existing functionality.
    rendering image types other than JPEG. JPEG images can be placed into the 
    rendered PDF as-is. Other image types require additional processing to 
    support transparency and other features.
- - [IMagick](http://php.net/manual/en/book.imagick.php) or 
-   [GMagick](http://php.net/manual/en/book.gmagick.php) PHP extension: 
-   improves image processing performance, used in combination with the GD 
-   library.
- - html5lib: a HTML5 parser that can detect and correct structural issues 
-   with a document
+   - Additionally either the [IMagick](http://php.net/manual/en/book.imagick.php) 
+     or [GMagick](http://php.net/manual/en/book.gmagick.php) PHP extension 
+     can be installed to improve image processing performance for certain images.
+     These extensions do not replace GD bug are used to compliment specific 
+     functionality.
  - [OPcache](http://php.net/manual/en/book.opcache.php) 
    (OPcache, XCache, APC, etc.): improves the overall performance of PHP 
    code execution.
