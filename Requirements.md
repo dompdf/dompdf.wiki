@@ -22,6 +22,8 @@ enhance existing functionality.
    rendering image types other than JPEG. JPEG images can be placed into the 
    rendered PDF as-is. Other image types require additional processing to 
    support transparency and other features.
+   - GD is also required when background images are used since those go through
+     additional processing to size the image.
    - Additionally either the [IMagick](http://php.net/manual/en/book.imagick.php) 
      or [GMagick](http://php.net/manual/en/book.gmagick.php) PHP extension 
      can be installed to improve image processing performance for certain images.
