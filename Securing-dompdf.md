@@ -116,9 +116,14 @@ contain HTML can [restrict which elements are allowed](https://www.php.net/manua
 
 
 ## 6. Do not allow user control of operational configuration
-Related to user input sanitation, you should never provide untrusted
-users control over the operational configuration of your Dompdf
-installation. This 
+You should never provide untrusted users control over the operational
+configuration of your Dompdf installation. This includes any of the
+configuration options available through the Options class. These options
+are a mix of administrative (e.g., rendering artifact paths) and
+functional (e.g., page size) settings. Because these options are intended
+to be set by the implementation and not by users the values are not sanitized by
+Dompdf. Allowing untrusted users to specify values without restriction
+could lead, in extreme cases, to execution of user code execution.
 
 
 # Previously-disclosed vulnerabilities
