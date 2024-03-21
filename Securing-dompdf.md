@@ -4,11 +4,12 @@ The following is a list of options you have for securing your dompdf
 installation. Click through for more details and options related to
 each topic.
 
- 1. [Install dompdf to a location outside your website's document root](#1-install-dompdf-to-a-location-outside-your-websites-document-root)
- 2. [Remove non-library code](#2-remove-non-library-code)
- 3. [Restrict access to dompdf](#3-restrict-access-to-dompdf)
- 4. [Disable embedded script support](#4-disable-embedded-script-support)
- 5. [Sanitize user input](#5-sanitize-user-input)
+1. [Install dompdf to a location outside your website's document root](#1-install-dompdf-to-a-location-outside-your-websites-document-root)
+2. [Remove non-library code](#2-remove-non-library-code)
+3. [Restrict access to dompdf](#3-restrict-access-to-dompdf)
+4. [Disable embedded script support](#4-disable-embedded-script-support)
+5. [Sanitize user input](#5-sanitize-user-input)
+6. [Do not allow user control of operational configuration](#6-do-not-allow-user-control-of-operational-configuration)
 
 
 ## 1. Install dompdf to a location outside your website's document root
@@ -105,13 +106,19 @@ PDF is compiled when the stream or output methods are called. Please see
 the [usage documentation](Usage) for more information.
 
 
-## 5 Sanitize user input
+## 5. Sanitize user input
 While not a perfect solution, you can decrease the attack surface by 
 sanitizing content that originated outside the system (such as from 
 end users). User input sanitization can take many forms, but the most 
 basic would be to [HTML-encode](https://www.php.net/manual/en/function.htmlentities.php)
 user content that shouldn't contain HTML elements. Content that may 
 contain HTML can [restrict which elements are allowed](https://www.php.net/manual/en/function.strip-tags.php).
+
+
+## 6. Do not allow user control of operational configuration
+Related to user input sanitation, you should never provide untrusted
+users control over the operational configuration of your Dompdf
+installation. This 
 
 
 # Previously-disclosed vulnerabilities
