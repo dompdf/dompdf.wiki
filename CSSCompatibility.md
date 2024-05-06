@@ -66,7 +66,7 @@ E::after | yes | | Only on block and inline elements
 
 # Properties
 
-dompdf supports the majority of CSS 2.1 properties and some CSS 3 properties. Some notable properties are not supported however. See the following table for details on which properties are supported.
+dompdf supports the majority of CSS 2.1 properties and some CSS 3 properties. See the following table for details on which properties are supported.
 
 Property | Supported | Version Added | Notes
 -------- | --------- | ------------- | -----
@@ -164,6 +164,7 @@ word-break | no | | Supports the deprecated `break-word` keyword only since 2.0.
 word-spacing | yes | | Not supported when using the GD backend
 word-wrap | yes | 0.6.0 | Alias of `overflow-wrap` since 1.1.0
 z-index | yes | | 
+--* | yes | 3.0.0 | double-dash prefix custom properties syntax
 
 
 # General Keywords
@@ -208,3 +209,67 @@ RGBA color values | yes | 0.7.0 | transparency was ignored prior to 0.7.1; space
 HSL color values | no | | 
 HSLA color values | no | | 
 CSS2 system colors | no | | 
+
+
+# Functions
+
+## Math Functions
+
+### Basic Arithmetic
+
+Function | Supported | Version Added | Notes
+-------- | --------- | ------------- | -----
+calc | yes | 3.0.0 | 
+
+### Comparison Functions
+
+Function | Supported | Version Added | Notes
+-------- | --------- | ------------- | -----
+min | yes | 3.0.0 | 
+max | yes | 3.0.0 | 
+clamp | yes | 3.0.0 | 
+
+### Stepped Value Functions
+
+Function | Supported | Version Added | Notes
+-------- | --------- | ------------- | -----
+round | partial | 3.0.0 | does not support rounding strategy or interval
+mod | yes | 3.0.0 | 
+rem | yes | 3.0.0 | 
+
+### Trigonometric Functions
+
+Function | Supported | Version Added | Notes
+-------- | --------- | ------------- | -----
+sin | yes | 3.0.0 | 
+cos | yes | 3.0.0 | 
+tan | yes | 3.0.0 | 
+asin | yes | 3.0.0 | 
+acos | yes | 3.0.0 | 
+atan | yes | 3.0.0 | 
+atan2 | yes | 3.0.0 | 
+
+### Exponential Functions
+
+Function | Supported | Version Added | Notes
+-------- | --------- | ------------- | -----
+pow | yes | 3.0.0 | 
+sqrt | yes | 3.0.0 | 
+hypot | yes | 3.0.0 | 
+log | yes | 3.0.0 | 
+exp | yes | 3.0.0 | 
+
+### Sign-Related Functions
+
+Function | Supported | Version Added | Notes
+-------- | --------- | ------------- | -----
+abs | yes | 3.0.0 | 
+sign | yes | 3.0.0 | 
+
+## Reference Functions
+
+Function | Supported | Version Added | Notes
+-------- | --------- | ------------- | -----
+attr | partial | | only parsed by the `content` property; does not support type or unit specification; does not support fallback value
+url | partial | | does not support SVG paths (element identifiers)
+var | yes | 3.0.0 | 
