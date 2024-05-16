@@ -108,7 +108,7 @@ font-size | yes | |
 font-stretch | no | | 
 font-style | yes | | 
 font-variant | no | | 
-font-weight | yes | | Numeric font weights supported since 0.8.4. `bolder` and `lighter` keywords supported since 2.1.0
+font-weight | yes | | Numeric font weights supported since 0.8.4. `bolder` and `lighter` keywords supported since 3.0.0
 font | yes | | 
 height | yes | | 
 inset | yes | 2.0.0 | 
