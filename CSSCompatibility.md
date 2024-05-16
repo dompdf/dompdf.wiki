@@ -193,6 +193,8 @@ in | yes | |
 pc | yes | | 
 rad | yes | 0.6.0 | for 2D transforms
 deg | yes | 0.6.0 | for 2D transforms
+grad | yes | 3.0.0 | for 2D transforms
+turn | yes | 3.0.0 | for 2D transforms
 
 
 # Colors
