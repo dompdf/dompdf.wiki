@@ -1,5 +1,19 @@
 # Migration Guide
 
+## 2.0.x → 3.0.0
+
+### Rendering changes
+
+- Borders are no longer rendered on row groups (THEAD, TBODY, TFOOT) directly. Per spec, they are ignored in the separated model and implicitly handled during table-cell rendering in the collapsed model.
+- Outlines are now rendered for table rows.
+- When an image can't be rendered (unsupported image type, bad image URL, etc.) and alt text is present the alt text is rendered. Otherwise, the broken image icon is rendered without. A generic "Image not found" message is no longer rendered.
+- The width of the image alt text container is now fit to the width of the text.
+- BMP image format support is expanded now render correctly.
+- Dimensions of inline frames are now calculated based on children frame border box instead of padding box.
+- Indent is now honored when the first word on the first line spans the width of the line.
+- HTML input element rendering is generalized to support additional `type`s.
+- Placement of absolutely positioned element within inline element is improved when using left/top coordinates.
+
 ## 1.2.2 or earlier → 2.0.0
 
 ### Callback signature change
