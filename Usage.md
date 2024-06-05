@@ -226,9 +226,18 @@ section for details on validation rules). Default rules apply for the
 file, http(s), and phar protocols when none are specified.  
 Note: Full protocol support is not guaranteed for the allowed protocols.
 
+* `allowedRemoteHosts`: Array of host names from which remote resources may
+be retrieved. Used by the built-in resource validation for the HTTP protocol.
+
+* `artifactPathValidation`: A callable accepting two string arguments
+(path and option name) which is used to validate that an artifact
+path (temp and font directories, log file path) is valid. The default
+validation disallows PHAR:// paths. Mostly useful in multi-tenant
+configurations.
+
 * `chroot`: dompdf's "chroot"  
-Utilized by the file:// protocol validation rule to define the director(y|ies) 
-from which dompdf may accessing files on the local filesystem.
+Utilized by the file:// protocol validation rule to define the directories
+from which dompdf may access files on the local filesystem.
 All local files opened by dompdf must be in a subdirectory of this directory.
 *DO NOT* set it to '/' since this could allow an attacker to use dompdf to
 read any files on the server. This should be an absolute path.  
@@ -252,48 +261,64 @@ See [`Dompdf\Adapter\CPDF`](https://github.com/dompdf/dompdf/blob/master/src/Ada
 
 * `defaultPaperOrientation`: The default paper orientation. Possible values: `portrait` (=default), `landscape`.
 
-* `dpi`: Image DPI setting  
-This setting determines the default DPI setting for images and fonts. The
-DPI may be overridden for inline images by explicitly setting the
-image's width & height style attributes (i.e. if the image's native
-width is 600 pixels and you specify the image's width as 72 points,
-the image will have a DPI of 600 in the rendered PDF.  The DPI of
-background images can not be overridden and is controlled entirely
-via this parameter.  
+* `dpi`: DPI setting  
+This setting determines the DPI setting used to translate virtual 
+unit density (e.g. PX per inch) to PDF unit density (PT per inch).
 For the purposes of DOMPDF, pixels per inch (PPI) = dots per inch (DPI).
-If a size in html is given as px (or without unit as image size),
-this tells the corresponding size in pt at 72 DPI.
-This adjusts the relative sizes to be similar to the rendering of the
-html page in a reference browser.  
-In pdf, always 1 pt = 1/72 inch  
-Default is 96
+In PDF documents 1 pt = 1/72 inch, equivalent to a DPI of 72.
+The default DPI is currently set to 96 to better emulate browser resolution.
+Note: The DPI currently directly impacts background image resolution, which
+is always set to match the DPI setting. Resolution of images placed via IMG
+element is dependent on the image type. JPG images are placed as-is and so the
+resolution is based on the natural size of the image and its size in the
+document (e.g., a 600 pixel-wide image sized 72 PT in the document will have
+a DPI of 600 in the rendered PDF). PNG images are likely to be resampled
+to the HTML dimensions due to processing requirements.
 
 * `fontCache`: The location of the DOMPDF font cache directory  
 This directory contains the cached font metrics for the fonts used by DOMPDF.
-This directory can be the same as `$fontDir`  
+This directory can be the same as `fontDir`.
 Note: This directory must exist and be writable by the webserver process.
 
 * `fontDir`: The location of the DOMPDF font directory.  
 The location of the directory where DOMPDF will store fonts and font metrics
 Note: This directory must exist and be writable by the webserver process.
 
-* `fontHeightRatio`: A ratio applied to the fonts height to be more like browsers' line height  
-Default is 1.1
+* `fontHeightRatio`: A ratio applied to the fonts height to be more like
+browsers' line height. Default is 1.1
+
+* `httpContext`: HTTP context configuration used when accessing resources via
+the HTTP protocol. Accepts either a context resource, or an array of options
+accepted by the `stream_context_create` function.
+
+* `isFontSubsettingEnabled`: Determines whether or not fonts are subsetted 
+prior to embedding in the PDF document. Defaults to true.
+
+* `isJavascriptEnabled`: Embed Javascript in the PDF, i.e. PDF scripting.
+Note: This _does not_ enable Dompdf to parse Javascript like a web browser.
 
 * `isPhpEnabled`: Enable embedded PHP  
 If this setting is set to true then DOMPDF will automatically evaluate
-embedded PHP contained within <script type="text/php"> ... </script> tags.  
+embedded PHP contained within <script type="text/php"> ... </script> tags.
 Default is false  
 **IMPORTANT** Enabling this for documents you do not trust (e.g. arbitrary 
 remote html pages or user-supplied content) is a security risk. Embedded 
 scripts are run with the same level of system access available to dompdf, 
-increasing the risk of system exploit.  
+increasing the risk of system exploit.
 
 * `isRemoteEnabled`: Enable remote file access  
 If this setting is set to true, DOMPDF will access images and CSS files 
 hosted through web-based protocols.
 
-* `logOutputFile`: Path to file where logs are written to.
+* `logOutputFile`: Path to file where log messages are written. Read the
+[Troubleshooting Dompdf](https://github.com/dompdf/dompdf/wiki/Troubleshooting-Dompdf)
+page for information on what information can be logged.
+
+* `pdfBackend`: Determines which backend is used to generate the output.
+Supports cpdf, pdflib, or gd (for image output). Defaults to cpdf.
+
+* `pdfLibLicense`: License key, required when using PDFLib to enable full
+product functionality and remove the watermark.
 
 * `rootDir`: The root of your DOMPDF installation
 
