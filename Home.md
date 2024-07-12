@@ -17,4 +17,3 @@ slower, eliminates any dependencies on external PDF libraries.
  * [Usage](wiki/Usage)
  * [Unicode How-to](wiki/UnicodeHowTo)
  * [Securing dompdf](wiki/Securing-dompdf)
- * [Roadmap](wiki/Roadmap)
