@@ -27,7 +27,7 @@ enhance existing functionality.
    - Additionally either the [IMagick](http://php.net/manual/en/book.imagick.php) 
      or [GMagick](http://php.net/manual/en/book.gmagick.php) PHP extension 
      can be installed to improve image processing performance for certain images.
-     These extensions do not replace GD but are used to compliment specific 
+     These extensions do not replace GD but are used to complement specific 
      functionality.
  - [OPcache](http://php.net/manual/en/book.opcache.php) 
    (OPcache, XCache, APC, etc.): improves the overall performance of PHP 
