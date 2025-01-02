@@ -1,8 +1,16 @@
 #Creating PDF/A documents with Dompdf
 
-With the 3.1.0 release Dompdf has experimental support for creating PDF documents that conform to the PDF/A-3b specification.
+With the 3.1.0 release Dompdf is able to generate PDF documents that conform to the PDF/A-3b specification.
 
-Note: Dompdf performs additional processing to include necessary data structures to conform to the specification, but it does not enforce conformance to the specification nor does it warn when usage will prevent PDF/A validation. As such it is possible to produce a non-conforming PDF even if PDF/A support is enabled.
+Note: Dompdf configures the backend PDF generation libraries (CPDF, PDFLib) to perform additional processing to ensure conformance to the specification, but it does not enforce the requirements of the specification. Dompdf also does not warn when a document contains elements that will prevent PDF/A validation. As such it is possible to produce a non-conforming PDF even if PDF/A support is enabled.
+
+You enable PDF/A support via the `isPdfAEnabled` option:
+
+```
+$options = new Options([
+    "isPdfAEnabled" => true
+]);
+```
 
 ## Requirements
 
@@ -35,7 +43,7 @@ Remapping can also be done via CSS. A `@font-face` definition would have to be s
 </style>
 ```
 
-You can also craft your document to omit any reference to the generic font families, in which case an embeddable font should also be specified as Dompdf's default font.
+You could alternately craft your document to omit any reference to the generic font families, in which case an embeddable font should also be specified as Dompdf's default font.
 
 ```
 $options = new Options([
@@ -43,3 +51,5 @@ $options = new Options([
 ]);
 ```
 
+Known limitations when using the CPDF backend:
+- Producing a document that utilizes CMYK colors or images is not currently supported.
