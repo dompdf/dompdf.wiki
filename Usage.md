@@ -297,6 +297,13 @@ prior to embedding in the PDF document. Defaults to true.
 * `isJavascriptEnabled`: Embed Javascript in the PDF, i.e. PDF scripting.
 Note: This _does not_ enable Dompdf to parse Javascript like a web browser.
 
+* `isPdfAEnabled`: Enable PDF/A-3b compliance mode
+Dompdf will enable PDF/A compliance mode in the backend PDF generating library
+(CPDF, PDFLib). Dompdf does not perform checks to ensure the input will produce
+a compatible PDF.
+Read the [PDF/A support documentation](https://github.com/dompdf/dompdf/wiki/PDFA-Support)
+for more details.
+
 * `isPhpEnabled`: Enable embedded PHP  
 If this setting is set to true then DOMPDF will automatically evaluate
 embedded PHP contained within <script type="text/php"> ... </script> tags.
