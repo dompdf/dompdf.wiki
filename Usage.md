@@ -707,6 +707,9 @@ an array in the following format:
 
 Dompdf includes the following default validation rules.
 
+#### data:[//]
+Dompdf does not validate the content of a Data-URI, but the Data-URI protocol must be allowed.
+
 #### file://
 Dompdf will not load files that are not located under the path(s) specified by the 
 `chroot` option.
