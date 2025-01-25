@@ -9,9 +9,42 @@
 
 
 ## Using the dompdf class
-Using the dompdf class directly is fairly straightforward:
+Using the dompdf class directly is fairly straightforward.
+You can decide use Dompdf own way to stream the file from server to client or decide to return the pdf encoded content to build your own response to return from you controller, for example.
 
-### Version 0.8.6 or newer
+### Custom response way - for frameworks or ResponseInterface implementations
+
+```php
+<?php
+
+// reference the Dompdf namespace
+use Dompdf\Dompdf;
+
+// instantiate and use the dompdf class to render html to pdf
+$domPDF = new Dompdf();
+$domPDF->loadHtml('<h1>Hello World!</h1>');
+$domPDF->setPaper('A4', 'landscape');
+$domPDF->render();
+
+// get the pdf encoded content string
+$pdfEncodedContent = $domPDF->output();
+
+// use the pdf encoded content string to build the response to client
+
+/** @var Psr\Http\Message\ResponseInterface $streamInterface */
+$streamInterface->write($pdfEncodedContent);
+
+/** @var Psr\Http\Message\StreamInterface $responseInterface */
+$responseInterface->withStatus(200)
+	->withHeader('Content-Type', 'application/pdf')
+	->withHeader('Content-Disposition', 'attachment; filename="download.pdf"')
+	->withHeader('Content-Length', (string) strlen($pdfEncodedContent))
+	->withBody($streamInterface);
+```
+
+### Dompdf own way response
+
+#### Version 0.8.6 or newer
 
 ```php
 <?php
@@ -35,7 +68,7 @@ $dompdf->stream();
 ```
 More background information about the `chroot` option can be found [here](#security-restrictions-for-local-files).
 
-### Version 0.7.0 until 0.8.5
+#### Version 0.7.0 until 0.8.5
 
 ```php
 <?php
@@ -57,7 +90,7 @@ $dompdf->stream();
 ?>
 ```
 
-### Version 0.6 or older
+#### Version 0.6 or older
 
 ```php
 <?php
