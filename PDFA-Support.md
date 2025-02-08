@@ -6,7 +6,7 @@ Note: Dompdf configures the backend PDF generation libraries (CPDF, PDFLib) to p
 
 You enable PDF/A support via the `isPdfAEnabled` option:
 
-```
+```php
 $options = new Options([
     "isPdfAEnabled" => true
 ]);
@@ -22,7 +22,7 @@ The most common scenario where Dompdf will use one of these fonts is when your d
 
 Remapping these fonts programmatically is the easiest method.
 
-```
+```php
 $dompdf = new Dompdf();
 $font_metrics = $dompdf->getFontMetrics();
 $font_metrics->setFontFamily("monospace", $font_metrics->getFamily("DejaVu Sans Mono"));
@@ -32,7 +32,7 @@ $font_metrics->setFontFamily("serif", $font_metrics->getFamily("DejaVu Serif"));
 
 Remapping can also be done via CSS. A `@font-face` definition would have to be supplied for all variants (normal, bold, italic, bold-italic) of each generic family (monospace, sans-serif, serif). Only a single variant is shown below as an example.
 
-```
+```html
 <style>
 @font-face {
     font-family: "sans-serif";
@@ -45,7 +45,7 @@ Remapping can also be done via CSS. A `@font-face` definition would have to be s
 
 You could alternately craft your document to omit any reference to the generic font families, in which case an embeddable font should also be specified as Dompdf's default font.
 
-```
+```php
 $options = new Options([
     "defaultFont" => "DejaVu Sans"
 ]);
