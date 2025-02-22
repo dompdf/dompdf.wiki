@@ -1,4 +1,4 @@
-#Creating PDF/A documents with Dompdf
+# Creating PDF/A documents with Dompdf
 
 With the 3.1.0 release Dompdf is able to generate PDF documents that conform to the PDF/A-3b specification.
 
