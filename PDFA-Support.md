@@ -56,5 +56,16 @@ $options = new Options([
 ]);
 ```
 
+## Zugferd / factur-x
+
+With 3.1.1 additional support for features required by the zugferd / factur-x standard were added. To produce a document adhering to this standard enable PDF/A support, enhance the XMP metadata with the factur-x additions, and add your conforming XML invoice to the document.
+
+For example:
+```
+$cpdf = $dompdf->getCanvas()->get_cpdf();
+$cpdf->setAdditionalXmpRdf('...');
+$cpdf->addEmbeddedFile("path/to/invoice.xml", "invoice.xml", "Invoice for services (Factur-X)", "text/xml", [$cpdf->catalogId => "Data"]);
+```
+
 ## Known limitations
 - When using the CPDF backend producing a document that utilizes CMYK colors or images is not currently supported.
