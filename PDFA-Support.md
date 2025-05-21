@@ -56,5 +56,5 @@ $options = new Options([
 ]);
 ```
 
-Known limitations when using the CPDF backend:
-- Producing a document that utilizes CMYK colors or images is not currently supported.
+## Known limitations
+- When using the CPDF backend producing a document that utilizes CMYK colors or images is not currently supported.
