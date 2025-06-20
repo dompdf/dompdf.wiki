@@ -125,5 +125,5 @@ If you still want to do it this way, you need to enable [`isRemoteEnabled`](http
 
 * Loading large CSS files (Bootstrap's `.min.css` has around 250 kB) brings two performance drawbacks:
   * dompdf needs to figure out which styles are relevant to include in the PDF. This slows down PDF generation on your server. **Is this noteworthy at all?**
-  * dompdf does not include the full Bootstrap file in each PDF file. However, it does include all styles it found out as being relevant. This will considerably increase the final PDF file size.
-Bottom line: If you just need a few classes, you're certainly better off if you just copy their declarations into you own in-page `<style>`.
+  * dompdf does not include the full Bootstrap file in each PDF file. However, it does include all styles it found out as being relevant. This will considerably increase the final PDF file size.  
+  Bottom line: If you just need a few classes, you're certainly better off if you just copy their declarations into you own in-page `<style>`.
