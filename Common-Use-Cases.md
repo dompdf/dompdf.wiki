@@ -6,7 +6,7 @@ steps. Click through for additional details.
  - [Header and Footer](#header-and-footer)
  - [Generated Content](#generated-content) (e.g. page numbers)
  - [Custom HTTP Stream Context](#custom-http-stream-context)
- - [Integrating CSS Frameworks like Bootstrap or Tailwind](#css-frameworks)
+ - [Using CSS Frameworks like Bootstrap or Tailwind](#using-css-frameworks-like-bootstrap-or-tailwind)
 
 ## Header and Footer
 
@@ -112,9 +112,9 @@ $dompdf->setHttpContext($context);
 
 The same context is used for all HTTP requests made by Dompdf. Customizing the context only works for files retrieved using file_get_contents, which is the default when the allow_url_fopen PHP setting is true.
 
-## Integrating CSS Frameworks like Bootstrap or Tailwind
+## Using CSS Frameworks like Bootstrap or Tailwind
 
 Since dompdf supports CSS, it's in principle compatible with CSS frameworks like Bootstrap or Tailwind. However, there are a few things to consider:
 
-* Embedding them from a remote URL (like `<link rel="stylesheet" href="https://...">`) is never a good idea: Since dompdf runs on your server (and not in the user's browser), it would considerably slow down the PDF generation, since your server would need to fetch the remote URL each time **(?)**.
-  If you still want to do it this way, you need to enable `isRemoteEnabled`.
+* Embedding them from a remote URL (like `<link rel="stylesheet" href="https://...">`) is never a good idea: Since dompdf runs on your server (and not in the user's browser), it would considerably slow down the PDF generation, since your server would need to fetch the remote URL each time **(?)**.  
+If you still want to do it this way, you need to enable [`isRemoteEnabled`](https://github.com/dompdf/dompdf/wiki/Usage#options).
