@@ -114,6 +114,8 @@ The same context is used for all HTTP requests made by Dompdf. Customizing the c
 
 ## Using CSS Frameworks like Bootstrap or Tailwind
 
+**Under construction**
+
 Since dompdf supports CSS, it's in principle compatible with CSS frameworks like Bootstrap or Tailwind. However, there are a few things to consider:
 
 * Embedding them from a remote URL (like `<link rel="stylesheet" href="https://...">`) is never a good idea: Since dompdf runs on your server (and not in the user's browser), it would considerably slow down the PDF generation, since your server would need to fetch the remote URL each time **(?)**.  
@@ -121,3 +123,7 @@ If you still want to do it this way, you need to enable [`isRemoteEnabled`](http
 
 * dompdf doesn't support `box-sizing:border-box` yet (see https://github.com/dompdf/dompdf/issues/669), which is Bootstrap's default setting for arranging elements.
 
+* Loading large CSS files (Bootstrap's `.min.css` has around 250 kB) brings two performance drawbacks:
+  * dompdf needs to figure out which styles are relevant to include in the PDF. This slows down PDF generation on your server. **Is this noteworthy at all?**
+  * dompdf does not include the full Bootstrap file in each PDF file. However, it does include all styles it found out as being relevant. This will considerably increase the final PDF file size.
+Bottom line: If you just need a few classes, you're certainly better off if you just copy their declarations into you own in-page `<style>`.
