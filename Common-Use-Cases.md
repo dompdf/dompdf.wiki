@@ -118,3 +118,6 @@ Since dompdf supports CSS, it's in principle compatible with CSS frameworks like
 
 * Embedding them from a remote URL (like `<link rel="stylesheet" href="https://...">`) is never a good idea: Since dompdf runs on your server (and not in the user's browser), it would considerably slow down the PDF generation, since your server would need to fetch the remote URL each time **(?)**.  
 If you still want to do it this way, you need to enable [`isRemoteEnabled`](https://github.com/dompdf/dompdf/wiki/Usage#options).
+
+* dompdf doesn't support `box-sizing:border-box` yet (see https://github.com/dompdf/dompdf/issues/669), which is Bootstrap's default setting for arranging elements.
+
