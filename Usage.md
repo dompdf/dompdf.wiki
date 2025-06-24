@@ -66,7 +66,7 @@ $dompdf->render();
 $dompdf->stream();
 ?>
 ```
-More background information about the `chroot` option can be found [here](#security-restrictions-for-local-files).
+More background information about the `chroot` option can be found at [options](#options).
 
 #### Version 0.7.0 until 0.8.5
 
