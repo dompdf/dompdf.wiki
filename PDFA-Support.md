@@ -58,15 +58,15 @@ $options = new Options([
 
 When using the Cpdf backend you might also consider setting the default font to an embeddable font. Though not necessary, it can help avoid unintentional core font usage for content added outside the Dompdf rendering pipeline. This should be done immediately after Dompdf is instantiated.
 
-```
-dompdf->get_canvas()->get_cpdf()->defaultFont = "./lib/fonts/DejaVuSerif.ttf";
+```php
+$dompdf->get_canvas()->get_cpdf()->defaultFont = "./lib/fonts/DejaVuSerif.ttf";
 ```
 
 ## Special note for rendering SVG documents
 
 The SVG library used by Dompdf (SvgLib) does not yet support any kind of font management. As a result, specifying a non-core font for SVG content is particularly challenging (see [dompdf/php-svg-lib#110](https://github.com/dompdf/php-svg-lib/issues/110) for more information). In order to avoid issues with PDF/A validation when your HTML includes a reference to an SVG document you should specify a font on the root element of an SVG using an inline style.
 
-```
+```xml
 <svg height="100" width="100" xmlns="http://www.w3.org/2000/svg" style="font-family: DejaVu Sans;">
 ```
 
@@ -75,7 +75,7 @@ The SVG library used by Dompdf (SvgLib) does not yet support any kind of font ma
 With 3.1.1 additional support for features required by the zugferd / factur-x standard were added. To produce a document adhering to this standard enable PDF/A support, enhance the XMP metadata with the factur-x additions, and add your conforming XML invoice to the document.
 
 For example:
-```
+```php
 $cpdf = $dompdf->getCanvas()->get_cpdf();
 $cpdf->setAdditionalXmpRdf('...');
 $cpdf->addEmbeddedFile("path/to/invoice.xml", "invoice.xml", "Invoice for services (Factur-X)", "text/xml", [$cpdf->catalogId => "Data"]);
