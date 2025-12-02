@@ -52,7 +52,29 @@ Take note that the placement of absolute or fixed positioned elements is based o
 </html>
 ```
 
-Finally, Dompdf renders content as it is encountered in the HTML source and Dompdf does not rewind to previous pages during rendering. Content is rendered forward-only (current page plus future pages). Headers/footers that need to be rendered on all pages should be at the top of the HTML source.
+### Exclusion from a specific page
+
+There may be occasion to exclude headers and footers from certain pages of a document. For example, the first page may be a cover sheet that should not include headers or footers. The most reliable method of excluding an element from a page is to use callbacks to modify the element styling as it is being rendered.
+
+The following sample callback shows how you might achieve this, though the specific logic you would use in your own code may vary.
+
+```
+$dompdf->setCallbacks([
+    [
+        'event' => 'begin_frame',
+        'f' => function ($frame, $canvas, $fontMetrics) {
+            $style = $frame->get_style();
+            if ($canvas->get_page_number() === 1 && $style->position === "fixed") {
+                $style->set_used("display", "none");
+            }
+        }
+    ]
+]);
+```
+
+### Notes for older versions of Dompdf
+
+Note: In release 3.1.0 and prior Dompdf renders fixed-position content starting on either page 1 or page 2. The start page depends on whether or not the first page break was encountered before the element in the document flow. This is because of how fixed-position elements were captured and replicated across pages. Headers/footers that need to be rendered on all pages in those releases should be at the top of the HTML source.
 
 ```
 <html>
@@ -67,7 +89,7 @@ Finally, Dompdf renders content as it is encountered in the HTML source and Domp
   </head>
   <body>
     <p style="page-break-after: always;">some content</p>
-    <div id="header"></div>
+    <div id="header">starts on page 2</div>
   </body>
 </html>
 ```
