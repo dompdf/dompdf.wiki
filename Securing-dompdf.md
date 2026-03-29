@@ -52,12 +52,14 @@ into clicking specially crafted links that exploit dompdf
 vulnerabilities.
 
 
-## 4. Disable embedded script support
+## 4. Do not use embedded script support
 
-Embedded script (or inline script) is simply PHP code that dompdf
-evaluates during the rendering process. This feature can expose your
-system to arbitrary code execution, if you pass user-generated HTML
-to dompdf.
+Embedded script (or inline script) is simply PHP code that dompdf 
+evaluates during the rendering process. See the 
+[Options documentation](https://github.com/dompdf/dompdf/wiki/Usage#options) 
+for more information. This feature is disabled by default since it 
+can expose your system to arbitrary code execution if you pass user-generated 
+HTML to dompdf.
 
 Instead of relying on sanitizing user input we recommend using Dompdf 
 callbacks and Canvas class methods instead of embedded script. These 
