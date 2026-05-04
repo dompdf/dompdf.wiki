@@ -365,7 +365,7 @@ product functionality and remove the watermark.
 * `tempDir`: The location of a temporary directory.  
 The directory specified must be writable by the webserver process.
 The temporary directory is required to download remote images and when
-using the PFDLib back end.
+using the PDFLib back end.
 
 
 ## Dompdf API
