@@ -776,3 +776,39 @@ Remote resource will be rejected unless the `isRemoteEnabled` Option is set to t
 #### phar://
 The PHAR protocol is not enabled by default. If enabled using the default validation 
 rule the path to the PHAR file is validated using the same logic as file URIs.
+
+#### Sample validation
+
+The following samples show some ways you can use resource validation rules to help
+protect your systems. These are samples only and are not necessarily recommended for
+production usage. Your own implementation would need to vary based on the specific
+requirements of your environment.
+
+Prevent resource accessing on internal servers (IP 192.168.1.0/24):
+
+```
+$restrictInternal = function ($url) {
+    $parsed_url = \Dompdf\Helpers::explode_url($url);
+    $ip = gethostbyname($parsed_url['host']);
+    $subnet = '192.168.1.0';
+    $netmask = '24';
+    $ip_decimal = ip2long($ip);
+    $subnet_decimal = ip2long($subnet);
+    $wildcard = pow(2, (32 - $netmask)) - 1;
+    $netmask_decimal = ~$wildcard;
+
+    if (($ip_decimal & $netmask_decimal) === ($subnet_decimal & $netmask_decimal)) {
+        return [false, 'This host is not allowed.'];
+    }
+    
+    // fall back to allowed
+    return [true, null];
+}
+
+$options = new Dompdf\Options();
+$protocols = $options->getAllowedProtocols();
+$rules = $protocols['https://']['rules'];
+$rules[] = $restrictInternal;
+$options->addAllowedProtocol('https://', $rules);
+$dompdf = new Dompdf\Dompdf($options);
+```
