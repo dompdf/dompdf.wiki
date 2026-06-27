@@ -14,6 +14,8 @@ Older releases of Dompdf (0.6) had additional challenges to securing installatio
 - [Remove non-library code](#remove-non-library-code)
 - [Restrict access to dompdf](#restrict-access-to-dompdf)
 
+Also see the list of [previously disclosed vulnerabilities](#previously-disclosed-vulnerabilities).
+
 
 ## Install dompdf to a location outside your website's document root
 
