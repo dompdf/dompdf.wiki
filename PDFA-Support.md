@@ -79,9 +79,76 @@ For example:
 // Rendering must be done bedore adding the embedded file
 $dompdf->render($html);
 
+
+$xmp = <<<EOF
+<!-- The actual Factur-X properties; adjust if required -->
+<rdf:Description rdf:about="" xmlns:fx="urn:factur-x:pdfa:CrossIndustryDocument:invoice:1p0#">
+	<fx:DocumentType>INVOICE</fx:DocumentType>
+	<fx:DocumentFileName>factur-x.xml</fx:DocumentFileName>
+	<fx:Version>1.0</fx:Version>
+	<fx:ConformanceLevel>BASIC</fx:ConformanceLevel>
+</rdf:Description>
+
+<!-- PDF/A extension schema description for the Factur-X schema.
+It is crucial for PDF/A-3 conformance. Don't touch! -->
+<rdf:Description rdf:about=""
+	xmlns:pdfaExtension="http://www.aiim.org/pdfa/ns/extension/"
+	xmlns:pdfaSchema="http://www.aiim.org/pdfa/ns/schema#"
+	xmlns:pdfaProperty="http://www.aiim.org/pdfa/ns/property#">
+	<pdfaExtension:schemas>
+		<rdf:Bag>
+			<rdf:li rdf:parseType="Resource">
+				<pdfaSchema:schema>Factur-X PDFA Extension Schema</pdfaSchema:schema>
+				<pdfaSchema:namespaceURI>urn:factur-x:pdfa:CrossIndustryDocument:invoice:1p0#</pdfaSchema:namespaceURI>
+				<pdfaSchema:prefix>fx</pdfaSchema:prefix>
+				<pdfaSchema:property>
+				<rdf:Seq>
+					<rdf:li rdf:parseType="Resource">
+						<pdfaProperty:name>DocumentFileName</pdfaProperty:name>
+						<pdfaProperty:valueType>Text</pdfaProperty:valueType>
+						<pdfaProperty:category>external</pdfaProperty:category>
+						<pdfaProperty:description>name of the embedded XML invoice file</pdfaProperty:description>
+					</rdf:li>
+					<rdf:li rdf:parseType="Resource">
+						<pdfaProperty:name>DocumentType</pdfaProperty:name>
+						<pdfaProperty:valueType>Text</pdfaProperty:valueType>
+						<pdfaProperty:category>external</pdfaProperty:category>
+						<pdfaProperty:description>INVOICE</pdfaProperty:description>
+					</rdf:li>
+					<rdf:li rdf:parseType="Resource">
+						<pdfaProperty:name>Version</pdfaProperty:name>
+						<pdfaProperty:valueType>Text</pdfaProperty:valueType>
+						<pdfaProperty:category>external</pdfaProperty:category>
+						<pdfaProperty:description>The actual version of the Factur-X XML schema</pdfaProperty:description>
+					</rdf:li>
+					<rdf:li rdf:parseType="Resource">
+						<pdfaProperty:name>ConformanceLevel</pdfaProperty:name>
+						<pdfaProperty:valueType>Text</pdfaProperty:valueType>
+						<pdfaProperty:category>external</pdfaProperty:category>
+						<pdfaProperty:description>The conformance level of the embedded Factur-X data</pdfaProperty:description>
+					</rdf:li>
+				</rdf:Seq>
+				</pdfaSchema:property>
+			</rdf:li>
+		</rdf:Bag>
+	</pdfaExtension:schemas>
+</rdf:Description>
+EOF;
+
 $cpdf = $dompdf->getCanvas()->get_cpdf();
-$cpdf->setAdditionalXmpRdf('...');
-$cpdf->addEmbeddedFile("path/to/invoice.xml", "invoice.xml", "Invoice for services (Factur-X)", "text/xml", [$cpdf->catalogId => "Data"]);
+// The setAdditionalXmpRdf method does not expect a complete RDF file, but just the subset as specified above
+$cpdf->setAdditionalXmpRdf($xmp);
+$cpdf->addEmbeddedFile(
+  // Set the path to your XML invoice (Factur-X compliant CII)
+  "path/to/invoice.xml",
+  // Do not change this filename, unless you are producing XRechnung, the filename is part of the spec and cannot be changed
+  "factur-x.xml",
+  // Not used in Factur-X
+  "Invoice (Factur-X)",
+  // Do not change the mimetype, text/xml is mandatory
+  "text/xml",
+  [$cpdf->catalogId => "Data"]
+);
 
 file_put_contents('path/to/facturx.pdf', $dompdf->output());
 ```
