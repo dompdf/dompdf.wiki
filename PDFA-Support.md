@@ -76,9 +76,14 @@ With 3.1.1 additional support for features required by the zugferd / factur-x st
 
 For example:
 ```php
+// Rendering must be done bedore adding the embedded file
+$dompdf->render($html);
+
 $cpdf = $dompdf->getCanvas()->get_cpdf();
 $cpdf->setAdditionalXmpRdf('...');
 $cpdf->addEmbeddedFile("path/to/invoice.xml", "invoice.xml", "Invoice for services (Factur-X)", "text/xml", [$cpdf->catalogId => "Data"]);
+
+file_put_contents('path/to/facturx.pdf', $dompdf->output());
 ```
 
 ## Known limitations
